@@ -1,0 +1,367 @@
+<div class="u-page space-y-8">
+
+  <!-- HEADER -->
+  <header class="u-header">
+
+    <div class="u-corner u-corner--tl"></div>
+    <div class="u-corner u-corner--br"></div>
+
+    <div class="u-header__inner">
+
+      <div class="u-header__meta">
+        <div class="u-header__breadcrumb">
+          <span class="u-tag">K3RNEL</span>
+          <span class="u-tag u-tag--sep">//</span>
+          <span class="u-tag">PROFESSIONAL_REGISTRY</span>
+          <span class="u-tag u-tag--sep">//</span>
+          <span class="u-tag u-tag--active">
+            {{ isEdit() ? 'EDIT_NODE' : 'CREATE_NODE' }}
+          </span>
+        </div>
+
+        <div class="u-header__status">
+          <span class="u-pulse-dot"></span>
+          <span class="u-tag">
+            {{ isEdit() ? 'PATCHING RECORD' : 'AWAITING INPUT' }}
+          </span>
+        </div>
+      </div>
+
+      <h1 class="u-headline">
+        {{ isEdit() ? 'Update Professional' : 'Create Professional' }}
+        <span class="u-headline__accent">_</span>
+      </h1>
+
+      <div class="u-header__foot">
+        <p class="u-desc">
+          {{ isEdit()
+          ? 'Modify the parameters of an existing professional node in the network.'
+          : 'Register a new professional operator into the network.' }}
+        </p>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- IDENTITY CORE -->
+  <section class="relative border border-[#2A3138] bg-[#181C20] p-8">
+    <div class="u-corner u-corner--tl"></div>
+    <div class="absolute inset-y-0 left-0 w-[2px] bg-[#00E5FF]/40"></div>
+
+    <h2 class="mb-8 font-[Orbitron,sans-serif] text-sm uppercase tracking-widest text-[#00E5FF]">
+      Identity Core
+    </h2>
+
+    <div class="grid gap-6 md:grid-cols-2">
+
+      <!-- NAME -->
+      <mat-form-field appearance="outline" class="u-mat-field">
+        <mat-label>Full Name</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput [formField]="professionalProfileForm.user.name">
+
+        @if (professionalProfileForm.user.name().touched()
+        && professionalProfileForm.user.name().invalid()) {
+        <span class="font-mono text-[10px] text-[#EF4444] mt-1 block">
+          {{ professionalProfileForm.user.name().errors()[0]?.message }}
+        </span>
+        }
+      </mat-form-field>
+
+      <!-- EMAIL -->
+      <mat-form-field appearance="outline" class="u-mat-field">
+        <mat-label>Email</mat-label>
+        <mat-icon matPrefix>alternate_email</mat-icon>
+        <input matInput type="email" [formField]="professionalProfileForm.user.email">
+
+        @if (professionalProfileForm.user.email().touched()
+        && professionalProfileForm.user.email().invalid()) {
+        <span class="font-mono text-[10px] text-[#EF4444] mt-1 block">
+          {{ professionalProfileForm.user.email().errors()[0]?.message }}
+        </span>
+        }
+      </mat-form-field>
+
+      <!-- PHONE -->
+      <mat-form-field appearance="outline" class="u-mat-field">
+        <mat-label>Phone</mat-label>
+        <mat-icon matPrefix>call</mat-icon>
+        <input matInput [formField]="professionalProfileForm.user.phone">
+
+        @if (professionalProfileForm.user.phone().touched()
+        && professionalProfileForm.user.phone().invalid()) {
+        <span class="font-mono text-[10px] text-[#EF4444] mt-1 block">
+          {{ professionalProfileForm.user.phone().errors()[0]?.message }}
+        </span>
+        }
+      </mat-form-field>
+
+      <!-- PASSWORD -->
+      <mat-form-field appearance="outline" class="u-mat-field">
+        <mat-label>Password</mat-label>
+        <mat-icon matPrefix>lock</mat-icon>
+        <input matInput type="password" [formField]="professionalProfileForm.user.password">
+
+        @if (professionalProfileForm.user.password().touched()
+        && professionalProfileForm.user.password().invalid()) {
+        <span class="font-mono text-[10px] text-[#EF4444] mt-1 block">
+          {{ professionalProfileForm.user.password().errors()[0]?.message }}
+        </span>
+        }
+      </mat-form-field>
+
+    </div>
+  </section>
+
+
+  <!-- PROFESSIONAL CONFIGURATION -->
+  <section class="relative border border-[#2A3138] bg-[#181C20] p-8">
+    <div class="u-corner u-corner--tl"></div>
+    <div class="absolute inset-y-0 left-0 w-[2px] bg-[#C8FF17]/40"></div>
+
+    <h2 class="mb-8 font-[Orbitron,sans-serif] text-sm uppercase tracking-widest text-[#C8FF17]">
+      Professional Configuration
+    </h2>
+
+    <div class="grid gap-6 md:grid-cols-2">
+
+      <!-- TITLE -->
+      <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
+        <mat-label>Professional Title</mat-label>
+        <mat-icon matPrefix>badge</mat-icon>
+        <input matInput [formField]="professionalProfileForm.title">
+
+        @if (professionalProfileForm.title().touched()
+        && professionalProfileForm.title().invalid()) {
+        <span class="font-mono text-[10px] text-[#EF4444] mt-1 block">
+          {{ professionalProfileForm.title().errors()[0]?.message }}
+        </span>
+        }
+      </mat-form-field>
+
+      <!-- DESCRIPTION -->
+      <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
+        <mat-label>Description</mat-label>
+        <mat-icon matPrefix>description</mat-icon>
+        <textarea matInput rows="5" [formField]="professionalProfileForm.description">
+        </textarea>
+
+        @if (professionalProfileForm.description().touched()
+        && professionalProfileForm.description().invalid()) {
+        <span class="font-mono text-[10px] text-[#EF4444] mt-1 block">
+          {{ professionalProfileForm.description().errors()[0]?.message }}
+        </span>
+        }
+      </mat-form-field>
+
+      <!-- YEARS OF EXPERIENCE -->
+      <mat-form-field appearance="outline" class="u-mat-field">
+        <mat-label>Years Experience</mat-label>
+        <mat-icon matPrefix>schedule</mat-icon>
+        <input matInput type="number" [formField]="professionalProfileForm.yearsOfExperience">
+
+        @if (professionalProfileForm.yearsOfExperience().touched()
+        && professionalProfileForm.yearsOfExperience().invalid()) {
+        <span class="font-mono text-[10px] text-[#EF4444] mt-1 block">
+          {{ professionalProfileForm.yearsOfExperience().errors()[0]?.message }}
+        </span>
+        }
+      </mat-form-field>
+
+      <!-- MODE -->
+      <mat-form-field appearance="outline" class="u-mat-field">
+        <mat-label>Modality</mat-label>
+        <mat-icon matPrefix>tune</mat-icon>
+        <mat-select [formField]="professionalProfileForm.mode">
+          <mat-option class="mat-option" value="PRESENTIAL">PRESENTIAL</mat-option>
+          <mat-option class="mat-option" value="VIRTUAL">VIRTUAL</mat-option>
+          <mat-option class="mat-option" value="HYBRID">HYBRID</mat-option>
+        </mat-select>
+
+        @if (professionalProfileForm.mode().touched()
+        && professionalProfileForm.mode().invalid()) {
+        <span class="font-mono text-[10px] text-[#EF4444] mt-1 block">
+          {{ professionalProfileForm.mode().errors()[0]?.message }}
+        </span>
+        }
+      </mat-form-field>
+
+      <!-- LOCATION: PROVINCIA / CANTON / DISTRITO -->
+      <div class="md:col-span-2 space-y-4">
+
+        <div class="flex items-center gap-2">
+          <mat-icon class="!text-[16px] text-[#C8FF17]">travel_explore</mat-icon>
+          <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#97A0AA]">
+            Location Coordinates
+          </p>
+        </div>
+
+        <div class="grid gap-4 md:grid-cols-3">
+
+          <!-- PROVINCIA -->
+          <mat-form-field appearance="outline" class="u-mat-field">
+            <mat-label>Provincia</mat-label>
+            <mat-icon matPrefix>public</mat-icon>
+            <mat-select [value]="selectedProvinciaId()" (selectionChange)="onProvinciaChange($event.value)">
+              @for (p of provincias(); track p.id) {
+              <mat-option class="mat-option" [value]="p.id">{{ p.name }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+
+          <!-- CANTON -->
+          <mat-form-field appearance="outline" class="u-mat-field">
+            <mat-label>Cantón</mat-label>
+            <mat-icon matPrefix>map</mat-icon>
+            <mat-select [value]="selectedCantonId()" [disabled]="!selectedProvinciaId() || loadingCantones()"
+              (selectionChange)="onCantonChange($event.value)">
+              @for (c of cantones(); track c.id) {
+              <mat-option class="mat-option"  [value]="c.id">{{ c.name }}</mat-option>
+              }
+            </mat-select>
+
+            @if (loadingCantones()) {
+            <mat-icon matSuffix class="animate-spin !text-[16px] text-[#00E5FF]">autorenew</mat-icon>
+            }
+          </mat-form-field>
+
+          <!-- DISTRITO -->
+          <mat-form-field appearance="outline" class="u-mat-field">
+            <mat-label>Distrito</mat-label>
+            <mat-icon matPrefix>my_location</mat-icon>
+            <mat-select [value]="selectedDistritoId()" [disabled]="!selectedCantonId() || loadingDistritos()"
+              (selectionChange)="onDistritoChange($event.value)">
+              @for (d of distritos(); track d.id) {
+              <mat-option class="mat-option" [value]="d.id">{{ d.name }}</mat-option>
+              }
+            </mat-select>
+
+            @if (loadingDistritos()) {
+            <mat-icon matSuffix class="animate-spin !text-[16px] text-[#00E5FF]">autorenew</mat-icon>
+            }
+          </mat-form-field>
+
+        </div>
+
+        @if (locationTouched() && locationInvalid()) {
+        <span class="flex items-center gap-2 font-mono text-[10px] text-[#EF4444]">
+          <mat-icon class="!text-[14px]">error_outline</mat-icon>
+          No address selected.
+        </span>
+        }
+
+        <!-- ADDRESS PREVIEW (readout tipo terminal, buen contraste) -->
+        <div class="flex items-center gap-3 border border-[#2A3138] bg-[#111317] px-4 py-3">
+
+          <mat-icon class="!text-[18px] shrink-0"
+            [class.text-[#C8FF17]]="professionalProfileForm.address().value()"
+            [class.text-[#97A0AA]]="!professionalProfileForm.address().value()">
+            location_on
+          </mat-icon>
+
+          <div class="min-w-0">
+            <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#97A0AA]">
+              Final Address
+            </p>
+            <p class="mt-1 truncate font-mono text-sm text-[#F5F7FA]">
+              {{ professionalProfileForm.address().value() || 'No address selected yet' }}
+            </p>
+          </div>
+
+        </div>
+
+        @if (professionalProfileForm.address().touched()
+        && professionalProfileForm.address().invalid()) {
+        <span class="font-mono text-[10px] text-[#EF4444] block">
+          {{ professionalProfileForm.address().errors()[0]?.message }}
+        </span>
+        }
+      </div>
+
+      <!-- HOURLY RATE -->
+      <mat-form-field appearance="outline" class="u-mat-field">
+        <mat-label>Base Rate</mat-label>
+        <span class="pl-6" matTextPrefix>$&nbsp;</span>
+        <input matInput type="number" [formField]="professionalProfileForm.hourlyRate">
+
+        @if (professionalProfileForm.hourlyRate().touched()
+        && professionalProfileForm.hourlyRate().invalid()) {
+        <span class="font-mono text-[10px] text-[#EF4444] mt-1 block">
+          {{ professionalProfileForm.hourlyRate().errors()[0]?.message }}
+        </span>
+        }
+      </mat-form-field>
+
+      <!-- AVAILABLE -->
+      <div class="flex items-center">
+        <mat-checkbox [formField]="professionalProfileForm.isAvailable"
+          class="font-mono text-xs uppercase tracking-widest text-[#97A0AA]">
+          Available for appointments
+        </mat-checkbox>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- PROFILE IMAGE -->
+  <section class="relative border border-[#2A3138] bg-[#181C20] p-8">
+    <div class="u-corner u-corner--tl"></div>
+    <div class="absolute inset-y-0 left-0 w-[2px] bg-[#D600FF]/40"></div>
+
+    <h2 class="mb-6 font-[Orbitron,sans-serif] text-sm uppercase tracking-widest text-[#D600FF]">
+      Profile Image
+    </h2>
+
+    <div class="flex flex-wrap items-center gap-8">
+        
+      @if (imagePreview()) {
+      <img [src]="imagePreview()"
+        class="h-32 w-32 object-cover border border-[#D600FF]/50 shadow-[0_0_20px_rgba(214,0,255,0.15)]">
+      }
+
+      <label class="flex cursor-pointer items-center gap-2 border border-dashed border-[#2A3138]
+               px-8 py-6 font-mono text-xs uppercase tracking-widest text-[#97A0AA]
+               transition-colors hover:border-[#C8FF17] hover:text-[#C8FF17]">
+
+        <mat-icon>cloud_upload</mat-icon>
+        Upload Image
+
+        <input hidden type="file" accept="image/*" (change)="onImageSelected($event)">
+      </label>
+
+      @if (professionalProfileForm.image().touched()
+      && professionalProfileForm.image().invalid()) {
+      <span class="font-mono text-[10px] text-[#EF4444]">
+        {{ professionalProfileForm.image().errors()[0]?.message }}
+      </span>
+      }
+
+    </div>
+  </section>
+
+
+  <!-- ACTIONS -->
+  <div class="flex justify-end gap-4">
+
+    <button type="button" class="u-btn u-btn--ghost" (click)="cancelar.emit()">
+      Cancel
+    </button>
+
+    <button type="button" class="u-btn u-btn--primary" (click)="submit()" [disabled]="isSubmitting()">
+
+      @if (isSubmitting()) {
+      <mat-icon class="animate-spin">autorenew</mat-icon>
+      }
+
+      @if (uploadingImage()) {
+      Uploading Image...
+      } @else if (saving()) {
+      {{ isEdit() ? 'Updating...' : 'Creating...' }}
+      } @else {
+      {{ isEdit() ? 'Update Professional' : 'Create Professional' }}
+      }
+    </button>
+  </div>
+</div>

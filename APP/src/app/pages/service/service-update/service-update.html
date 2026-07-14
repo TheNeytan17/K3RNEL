@@ -1,0 +1,23 @@
+<section class="page-container">
+    @if (loading()) {
+        <p>Loading...</p>
+    } @else {
+        @if (error()) {
+            <p class="error-message">
+                {{ error() }}
+            </p>
+        }
+
+        @if (service()) {
+            <app-service-form
+                [professionals]="professionals()"
+                [categories]="categories()"
+                [specialties]="specialties()"
+                [service]="service()"
+                [saving]="saving()"
+                (guardar)="guardar($event)"
+                (cancelar)="cancelar()"
+            />
+        }
+    }
+</section>

@@ -1,0 +1,354 @@
+@keyframes rotateBorder {
+	from {
+		transform: rotate(0deg);
+	}
+
+	to {
+		transform: rotate(360deg);
+	}
+}
+
+@keyframes pulseDot {
+
+	0%,
+	100% {
+		box-shadow: 0 0 0 0 rgba(200, 255, 23, 0.6);
+	}
+
+	50% {
+		box-shadow: 0 0 0 6px rgba(200, 255, 23, 0);
+	}
+}
+
+@keyframes marquee {
+	from {
+		transform: translateX(0);
+	}
+
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+.site-header {
+	position: sticky;
+	top: 0;
+	z-index: 100;
+	background: rgba(8, 9, 11, 0.92);
+	backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--border);
+}
+
+.ticker {
+	background: var(--tertiary);
+	padding: 4px 0;
+	overflow: hidden;
+}
+
+.ticker-track {
+	display: flex;
+	animation: marquee 18s linear infinite;
+	white-space: nowrap;
+	width: max-content;
+}
+
+.ticker-track span {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 11px;
+	color: #08090b;
+	letter-spacing: 0.12em;
+	padding: 0 48px;
+}
+
+.header-inner {
+	max-width: 1400px;
+	margin: 0 auto;
+	padding: 0 24px;
+	display: flex;
+	align-items: center;
+	height: 64px;
+	gap: 48px;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	text-decoration: none;
+	flex-shrink: 0;
+}
+
+.brand-mark {
+	width: 32px;
+	height: 32px;
+	position: relative;
+}
+
+.brand-rotor {
+	position: absolute;
+	inset: 0;
+	border: 1px solid var(--primary);
+	transform: rotate(45deg);
+	animation: rotateBorder 12s linear infinite;
+	opacity: 0.5;
+}
+
+.brand-core {
+	position: absolute;
+	inset: 6px;
+	background: var(--primary);
+	transform: rotate(45deg);
+}
+
+.brand-title {
+	font-family: 'Orbitron', sans-serif;
+	font-weight: 900;
+	font-size: 18px;
+	letter-spacing: 0.08em;
+	color: var(--white);
+	line-height: 1;
+}
+
+.brand-subtitle {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 9px;
+	color: var(--muted);
+	letter-spacing: 0.2em;
+}
+
+.desktop-nav {
+	display: flex;
+	align-items: center;
+	gap: 32px;
+	flex: 1;
+}
+
+.nav-group {
+	display: flex;
+	gap: 4px;
+	align-items: center;
+}
+
+.nav-tag {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 10px;
+	color: var(--border);
+	margin-right: 8px;
+}
+
+.nav-link {
+	position: relative;
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 13px;
+	color: var(--muted);
+	letter-spacing: 0.1em;
+	transition: color 0.2s;
+	text-decoration: none;
+}
+
+.nav-link-spaced {
+	margin-left: 24px;
+}
+
+.nav-link:hover,
+.nav-link.active {
+	color: var(--primary);
+}
+
+/* ==========================================
+   COMPONENTES NUEVOS PARA EL DROPDOWN
+========================================== */
+
+.nav-dropdown {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+}
+
+.dropdown-trigger {
+	background: transparent;
+	border: none;
+	padding: 0;
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 13px;
+	color: var(--muted);
+	letter-spacing: 0.1em;
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	transition: color 0.2s ease;
+}
+
+.dropdown-trigger:hover,
+.nav-dropdown:hover .dropdown-trigger {
+	color: var(--primary);
+}
+
+.arrow-icon {
+	transition: transform 0.3s ease;
+	fill: currentColor;
+}
+
+.nav-dropdown:hover .arrow-icon {
+	transform: rotate(180deg);
+}
+
+/* Menú flotante estilo terminal/cyberpunk */
+.dropdown-menu {
+	position: absolute;
+	top: calc(100% + 16px);
+	left: 0;
+	min-width: 190px;
+	background: rgba(8, 9, 11, 0.96);
+	backdrop-filter: blur(12px);
+	border: 1px solid var(--border);
+	border-top: 2px solid var(--primary);
+	box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(200, 255, 23, 0.08);
+	padding: 6px 0;
+	opacity: 0;
+	visibility: hidden;
+	transform: translateY(-8px);
+	transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+	z-index: 110;
+	/* Recorte de esquina diagonal cyberpunk */
+	clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+}
+
+/* Espacio fantasma para evitar que se cierre el menú al mover el mouse */
+.dropdown-menu::before {
+	content: '';
+	position: absolute;
+	top: -16px;
+	left: 0;
+	right: 0;
+	height: 16px;
+}
+
+.nav-dropdown:hover .dropdown-menu {
+	opacity: 1;
+	visibility: visible;
+	transform: translateY(0);
+}
+
+.dropdown-item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 10px 16px;
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 12px;
+	color: var(--muted);
+	text-decoration: none;
+	letter-spacing: 0.1em;
+	transition: all 0.2s ease;
+	border-left: 2px solid transparent;
+}
+
+.dropdown-item:hover {
+	background: rgba(200, 255, 23, 0.06);
+	color: var(--white);
+	border-left-color: var(--primary);
+	padding-left: 20px;
+}
+
+.item-code {
+	font-size: 10px;
+	color: var(--primary);
+	opacity: 0.7;
+}
+
+/* ========================================== */
+
+.header-actions {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	margin-left: auto;
+}
+
+.status-inline {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.status-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--primary);
+	animation: pulseDot 2s ease-in-out infinite;
+}
+
+.status-inline span {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 11px;
+	color: var(--primary);
+}
+
+/* ── CTA button ── */
+.btn-primary {
+	font-family: 'Orbitron', sans-serif;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	background: var(--primary);
+	color: #08090B;
+	padding: 10px 22px;
+	border: none;
+	cursor: pointer;
+	position: relative;
+	overflow: hidden;
+	transition: box-shadow 0.3s, transform 0.15s;
+	clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.btn-primary::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+	transform: translateX(-100%);
+	transition: transform 0.5s ease;
+}
+
+.btn-primary:hover {
+	box-shadow: 0 0 32px rgba(200, 255, 23, 0.5);
+	transform: translateY(-2px);
+}
+
+.btn-primary:hover::before {
+	transform: translateX(100%);
+}
+
+.btn-ghost {
+	font-family: 'Orbitron', sans-serif;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.15em;
+	text-transform: uppercase;
+	background: transparent;
+	color: var(--secondary);
+	padding: 10px 22px;
+	cursor: pointer;
+	border: 1px solid var(--secondary);
+	transition: background 0.25s, box-shadow 0.25s;
+	clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+}
+
+.btn-ghost:hover {
+	background: rgba(0, 229, 255, 0.08);
+	box-shadow: 0 0 24px rgba(0, 229, 255, 0.3);
+}
+
+.hide-mobile {
+	display: flex;
+}
+
+@media (max-width: 768px) {
+	.hide-mobile {
+		display: none !important;
+	}
+}

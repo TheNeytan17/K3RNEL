@@ -1,0 +1,31 @@
+import { Router } from "express";
+import { ServicesController } from "../controllers/service.controller";
+import { asyncHandler } from "../middlewares/async-handler.middleware";
+import { createServiceSchema, updateServiceSchema } from "../dtos/service.dto";
+import { validateRequest } from "../middlewares/validate-request.middleware";
+
+export class ServicesRoutes {
+    static get routes(): Router {
+        const router = Router()
+        const controller = new ServicesController()
+        //Rutas
+        //locahost:3000/services/
+        router.get('/', asyncHandler(controller.listar))
+        router.get('/:id', asyncHandler(controller.obtenerPorId))
+        router.post(
+            "/",
+            validateRequest(createServiceSchema),
+            asyncHandler(controller.crear)
+        )
+        router.put(
+            "/:id",
+            validateRequest(updateServiceSchema),
+            asyncHandler(controller.actualizar)
+        )
+        router.put(
+            "/:id/state",
+            asyncHandler(controller.changeState)
+        )
+        return router
+    }
+}

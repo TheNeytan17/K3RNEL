@@ -1,0 +1,685 @@
+// ────────────────────────────────────────────────────────────
+// K3RNEL — Appointment Detail SCSS
+// ────────────────────────────────────────────────────────────
+
+$primary: #C8FF17;
+$secondary: #00E5FF;
+$tertiary: #D600FF;
+$bg: #181C20;
+$surface: #111317;
+$panel: #181C20;
+$white: #F5F7FA;
+$muted: #97A0AA;
+$border: #2A3138;
+$danger: #EF4444;
+
+:host {
+    display: block;
+    min-height: 100vh;
+    background-color: $bg;
+    color: $white;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+// ── Page Wrapper ─────────────────────────────────────────────
+.u-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+}
+
+// ── Utility: Tags & Labels ────────────────────────────────────
+.u-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: $muted;
+    text-transform: uppercase;
+
+    &--sep {
+        color: $border;
+        margin: 0 4px;
+    }
+
+    &--active {
+        color: $primary;
+    }
+
+    &--magenta {
+        color: $tertiary;
+    }
+
+    &--link {
+        color: $secondary;
+        text-decoration: none;
+        transition: color 0.2s;
+
+        &:hover {
+            color: $primary;
+            text-decoration: underline;
+        }
+    }
+}
+
+// ── Pulse Dot ─────────────────────────────────────────────────
+.u-pulse-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $primary;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+    0%, 100% {
+        box-shadow: 0 0 0 0 rgba($primary, 0.6);
+    }
+    50% {
+        box-shadow: 0 0 0 5px rgba($primary, 0);
+    }
+}
+
+// ── Page Header ───────────────────────────────────────────────
+.u-header {
+    position: relative;
+    background: $surface;
+    border: 1px solid $border;
+    padding: 40px;
+    margin-bottom: 32px;
+    overflow: hidden;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+    }
+
+    &__inner {
+        position: relative;
+        z-index: 1;
+    }
+
+    &__meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 16px;
+    }
+
+    &__breadcrumb {
+        display: flex;
+        align-items: center;
+    }
+
+    &__status {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    &__foot {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        flex-wrap: wrap;
+        padding-top: 20px;
+        border-top: 1px solid $border;
+    }
+}
+
+.u-corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: rgba($primary, 0.6);
+    border-style: solid;
+
+    &--tl {
+        top: 10px;
+        left: 10px;
+        border-width: 1px 0 0 1px;
+    }
+
+    &--br {
+        bottom: 10px;
+        right: 10px;
+        border-width: 0 1px 1px 0;
+    }
+}
+
+.u-headline {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: $white;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 16px;
+
+    &__accent {
+        color: $primary;
+        animation: blink 1s step-end infinite;
+    }
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.u-desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: $muted;
+    line-height: 1.7;
+    max-width: 520px;
+}
+
+// ── Price Badge ───────────────────────────────────────────────
+.u-price-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+    background: $panel;
+    border: 1px solid $secondary;
+    padding: 12px 20px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+
+    &__label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        color: $muted;
+        text-transform: uppercase;
+    }
+
+    &__num {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 1.8rem;
+        font-weight: 900;
+        color: $primary;
+        line-height: 1;
+        text-shadow: 0 0 16px rgba($primary, 0.4);
+    }
+}
+
+// ── Detail Grid & Sections ────────────────────────────────────
+.u-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+
+    @media (min-width: 768px) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.u-section {
+    position: relative;
+    background: $panel;
+    border: 1px solid $border;
+    padding: 24px;
+    overflow: hidden;
+
+    &--full {
+        grid-column: 1 / -1;
+        border-left: 3px solid $border;
+    }
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid $border;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+    }
+
+    &__title {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        color: $secondary;
+        text-transform: uppercase;
+    }
+}
+
+// ── Overview Bar ──────────────────────────────────────────────
+.u-overview-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 20px;
+}
+
+.u-overview-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.u-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: $muted;
+    text-transform: uppercase;
+}
+
+.u-value {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: $white;
+
+    &--cyan { color: $secondary; }
+    &--magenta { color: $tertiary; }
+}
+
+.u-value-status {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.u-status__dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+// ── Profiles (Client / Operator) ──────────────────────────────
+.u-profile-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.u-avatar {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    background: $surface;
+    border: 1px solid $secondary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: $secondary;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+
+    &--pro {
+        border-color: $primary;
+        color: $primary;
+    }
+}
+
+.u-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.u-profile-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: $white;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+.u-profile-title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $primary;
+    margin: 0;
+}
+
+.u-profile-meta {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $muted;
+    margin: 0;
+}
+
+// ── Service Box ───────────────────────────────────────────────
+.u-service-box {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    @media (min-width: 640px) {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    &__main {
+        flex: 1;
+    }
+}
+
+.u-service-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $white;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin: 0 0 8px 0;
+}
+
+.u-service-desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: $muted;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.u-service-meta {
+    display: flex;
+    gap: 20px;
+    background: $surface;
+    padding: 16px;
+    border: 1px solid $border;
+    align-self: flex-start;
+}
+
+.u-meta-block {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+// ── Comments Grid ─────────────────────────────────────────────
+.u-comments-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+
+    @media (min-width: 768px) {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.u-comment-box {
+    background: $surface;
+    border: 1px solid $border;
+    padding: 16px;
+
+    &--pro {
+        border-left: 2px solid $primary;
+    }
+}
+
+.u-comment-label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: $secondary;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.u-comment-text {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $muted;
+    line-height: 1.6;
+    margin: 0;
+}
+
+// ── Implants Grid ─────────────────────────────────────────────
+.u-implants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+}
+
+.u-implant-card {
+    background: $surface;
+    border: 1px solid $border;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    &__footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px dashed $border;
+        padding-top: 8px;
+    }
+}
+
+.u-implant-name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    color: $white;
+    letter-spacing: 0.04em;
+}
+
+.u-implant-qty {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: $primary;
+    background: rgba($primary, 0.08);
+    padding: 2px 8px;
+    border: 1px solid rgba($primary, 0.4);
+}
+
+.u-implant-desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $muted;
+    margin: 0;
+    line-height: 1.5;
+}
+
+.u-implant-price {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 14px;
+    font-weight: 700;
+    color: $secondary;
+}
+
+.u-empty-implants {
+    padding: 20px;
+    text-align: center;
+    background: $surface;
+    border: 1px dashed $border;
+}
+
+// ── Buttons ───────────────────────────────────────────────────
+.u-btn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: box-shadow 0.25s, transform 0.15s, background 0.2s;
+
+    &--primary {
+        background: $primary;
+        color: $bg;
+        padding: 11px 24px;
+        clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.4s;
+        }
+
+        &:hover {
+            box-shadow: 0 0 24px rgba($primary, 0.5);
+            transform: translateY(-1px);
+
+            &::before {
+                transform: translateX(100%);
+            }
+        }
+    }
+}
+
+// ── States: loading / error ───────────────────────────────────
+.u-state-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 96px 24px;
+    gap: 16px;
+}
+
+.u-state-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 64px 24px;
+    border: 1px solid rgba($danger, 0.3);
+    background: rgba($danger, 0.06);
+    text-align: center;
+
+    &__icon {
+        font-size: 40px;
+        color: $danger;
+    }
+
+    &__title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: $danger;
+        letter-spacing: 0.1em;
+    }
+
+    &__msg {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 13px;
+        color: $muted;
+        max-width: 400px;
+        line-height: 1.7;
+    }
+}
+
+// ── Spinner Ring ──────────────────────────────────────────────
+.u-spinner-ring {
+    position: relative;
+    width: 56px;
+    height: 56px;
+
+    div {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 2px solid transparent;
+        border-top-color: $primary;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+
+        &:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            border-top-color: $secondary;
+            animation-delay: -0.25s;
+        }
+
+        &:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border-top-color: $tertiary;
+            animation-delay: -0.5s;
+        }
+
+        &:nth-child(4) {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            border-top-color: $primary;
+            animation-delay: -0.75s;
+        }
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.u-implant-card__img {
+  width: 100%;
+  height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+
+  background: radial-gradient(
+    circle,
+    rgba(34, 211, 238, 0.12),
+    rgba(5, 8, 22, 0.8)
+  );
+
+  border-radius: 12px;
+  padding: 16px;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+  }
+}
+
+.u-implant-card:hover {
+  .u-implant-card__img img {
+    transform: scale(1.05);
+  }
+}

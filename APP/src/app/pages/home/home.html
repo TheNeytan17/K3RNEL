@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>K3RNEL // AUGMENTATION MARKETPLACE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;500;600;700&family=Orbitron:wght@400;700;900&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #08090B;
+            --surface: #111317;
+            --panel: #181C20;
+            --primary: #C8FF17;
+            --secondary: #00E5FF;
+            --tertiary: #D600FF;
+            --white: #F5F7FA;
+            --muted: #D600FF;
+            --border: #2A3138;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--white);
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .font-mono {
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .font-hud {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* ── SCANLINE overlay ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: repeating-linear-gradient(0deg,
+                    transparent,
+                    transparent 2px,
+                    rgba(0, 0, 0, 0.07) 2px,
+                    rgba(0, 0, 0, 0.07) 4px);
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* ── NOISE texture ── */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.5;
+        }
+
+        /* ── CORNER brackets ── */
+        .bracket::before,
+        .bracket::after {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-color: var(--primary);
+            border-style: solid;
+        }
+
+        .bracket::before {
+            top: 0;
+            left: 0;
+            border-width: 1px 0 0 1px;
+        }
+
+        .bracket::after {
+            bottom: 0;
+            right: 0;
+            border-width: 0 1px 1px 0;
+        }
+
+        /* ── GLITCH text ── */
+        @keyframes glitch {
+            0% {
+                clip-path: inset(0 0 95% 0);
+                transform: translateX(-4px);
+            }
+
+            10% {
+                clip-path: inset(20% 0 60% 0);
+                transform: translateX(4px);
+            }
+
+            20% {
+                clip-path: inset(50% 0 30% 0);
+                transform: translateX(-2px);
+            }
+
+            30% {
+                clip-path: inset(80% 0 5% 0);
+                transform: translateX(3px);
+            }
+
+            40% {
+                clip-path: inset(0 0 0 0);
+                transform: translateX(0);
+            }
+
+            100% {
+                clip-path: inset(0 0 0 0);
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes glitch2 {
+            0% {
+                clip-path: inset(40% 0 40% 0);
+                transform: translateX(4px);
+                color: var(--secondary);
+            }
+
+            10% {
+                clip-path: inset(10% 0 80% 0);
+                transform: translateX(-4px);
+                color: var(--tertiary);
+            }
+
+            20% {
+                clip-path: inset(70% 0 10% 0);
+                transform: translateX(2px);
+                color: var(--secondary);
+            }
+
+            30% {
+                clip-path: inset(0 0 0 0);
+                transform: translateX(0);
+                color: var(--primary);
+            }
+
+            100% {
+                clip-path: inset(0 0 0 0);
+                transform: translateX(0);
+                color: var(--primary);
+            }
+        }
+
+        .glitch-wrap {
+            position: relative;
+            display: inline-block;
+        }
+
+        .glitch-wrap::before,
+        .glitch-wrap::after {
+            content: attr(data-text);
+            position: absolute;
+            inset: 0;
+            color: var(--primary);
+        }
+
+        .glitch-wrap::before {
+            animation: glitch 3.5s infinite steps(1);
+        }
+
+        .glitch-wrap::after {
+            animation: glitch2 3.5s infinite steps(1) 0.1s;
+        }
+
+        /* ── FLICKER ── */
+        @keyframes flicker {
+
+            0%,
+            97%,
+            100% {
+                opacity: 1;
+            }
+
+            98% {
+                opacity: 0.4;
+            }
+
+            99% {
+                opacity: 0.9;
+            }
+        }
+
+        /* ── PULSE DOT ── */
+        @keyframes pulseDot {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(200, 255, 23, 0.6);
+            }
+
+            50% {
+                box-shadow: 0 0 0 6px rgba(200, 255, 23, 0);
+            }
+        }
+
+        /* ── SCAN LINE (horizontal) ── */
+        @keyframes scanH {
+            0% {
+                top: -2px;
+            }
+
+            100% {
+                top: 100%;
+            }
+        }
+
+        /* ── BLINK cursor ── */
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+        }
+
+        /* ── GRID FADE IN ── */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── NEON GLOW ── */
+        @keyframes neonPulse {
+
+            0%,
+            100% {
+                text-shadow: 0 0 8px var(--primary), 0 0 20px var(--primary);
+            }
+
+            50% {
+                text-shadow: 0 0 4px var(--primary), 0 0 10px var(--primary);
+            }
+        }
+
+        /* ── BORDER MARCH ── */
+        @keyframes borderMarch {
+            0% {
+                background-position: 0 0, 100% 0, 100% 100%, 0 100%;
+            }
+
+            100% {
+                background-position: 200px 0, 100% 200px, calc(100% - 200px) 100%, 0 calc(100% - 200px);
+            }
+        }
+
+        .marching-border {
+            background:
+                linear-gradient(90deg, var(--primary) 50%, transparent 50%) top / 8px 1px repeat-x,
+                linear-gradient(180deg, var(--primary) 50%, transparent 50%) right / 1px 8px repeat-y,
+                linear-gradient(90deg, var(--primary) 50%, transparent 50%) bottom / 8px 1px repeat-x,
+                linear-gradient(180deg, var(--primary) 50%, transparent 50%) left / 1px 8px repeat-y;
+            background-repeat: repeat, repeat, repeat, repeat;
+            animation: borderMarch 4s linear infinite;
+        }
+
+        /* ── NAV underline ── */
+        .nav-link {
+            position: relative;
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 13px;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            transition: color 0.2s;
+            text-decoration: none;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--white);
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+            background: var(--primary);
+        }
+
+        /* ── STATUS bar bottom ── */
+        .status-bar {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            border-top: 1px solid var(--border);
+            background: var(--surface);
+            animation: flicker 8s infinite;
+        }
+
+        /* ── HERO headline ── */
+        .hero-headline {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            line-height: 0.92;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+        }
+
+        /* ── TAG label ── */
+        .tag {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            color: var(--muted);
+        }
+
+        /* ── CARD hover lift ── */
+        .card-lift {
+            transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card-lift:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 0 20px rgba(200, 255, 23, 0.12);
+        }
+
+        /* ── CTA button ── */
+        .btn-primary {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: var(--primary);
+            color: #08090B;
+            padding: 14px 32px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: box-shadow 0.3s, transform 0.15s;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.3) 50%, transparent 100%);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 0 32px rgba(200, 255, 23, 0.5);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary:hover::before {
+            transform: translateX(100%);
+        }
+
+        .btn-ghost {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: transparent;
+            color: var(--secondary);
+            padding: 13px 31px;
+            cursor: pointer;
+            border: 1px solid var(--secondary);
+            transition: background 0.25s, box-shadow 0.25s;
+            clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+        }
+
+        .btn-ghost:hover {
+            background: rgba(0, 229, 255, 0.08);
+            box-shadow: 0 0 24px rgba(0, 229, 255, 0.3);
+        }
+
+        /* ── HEX grid bg ── */
+        .hex-bg {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='100'%3E%3Cpath d='M28 66L0 50V18L28 2l28 16v32L28 66zm0 34L0 84V52l28 14 28-14v32L28 100z' fill='none' stroke='%232A3138' stroke-width='0.5'/%3E%3C/svg%3E");
+        }
+
+        /* ── IMPLANT CARD ── */
+        .implant-card {
+            position: relative;
+            background: var(--panel);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .implant-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--primary), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .implant-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .implant-card:hover {
+            border-color: rgba(200, 255, 23, 0.4);
+            box-shadow: 0 0 30px rgba(200, 255, 23, 0.08), inset 0 0 30px rgba(200, 255, 23, 0.03);
+        }
+
+        /* ── SCAN LINE on hero ── */
+        .scan-line {
+            position: absolute;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(200, 255, 23, 0.4), transparent);
+            animation: scanH 4s linear infinite;
+            pointer-events: none;
+        }
+
+        /* ── COUNTER ── */
+        @keyframes countUp {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ── FOOTER link ── */
+        .footer-link {
+            font-family: 'Share Tech Mono', monospace;
+            font-size: 12px;
+            color: var(--muted);
+            text-decoration: none;
+            transition: color 0.2s;
+            letter-spacing: 0.08em;
+        }
+
+        .footer-link:hover {
+            color: var(--primary);
+        }
+
+        /* ── SCROLL REVEAL ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ── TYPEWRITER ── */
+        @keyframes typewriter {
+            from {
+                width: 0;
+            }
+
+            to {
+                width: 100%;
+            }
+        }
+
+        .typewriter {
+            overflow: hidden;
+            white-space: nowrap;
+            animation: typewriter 2.5s steps(40) 0.5s forwards;
+            width: 0;
+        }
+
+        /* ── ROTATING BORDER ── */
+        @keyframes rotateBorder {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* UTILITY */
+        .text-primary {
+            color: var(--primary);
+        }
+
+        .text-secondary {
+            color: var(--secondary);
+        }
+
+        .text-tertiary {
+            color: var(--tertiary);
+        }
+
+        .text-muted {
+            color: var(--muted);
+        }
+
+        .text-white {
+            color: var(--white);
+        }
+
+        .bg-bg {
+            background-color: var(--bg);
+        }
+
+        .bg-surface {
+            background-color: var(--surface);
+        }
+
+        .bg-panel {
+            background-color: var(--panel);
+        }
+
+        .border-k {
+            border-color: var(--border);
+        }
+
+        .border-primary {
+            border-color: var(--primary);
+        }
+
+        /* RESPONSIVE helpers */
+        @media (max-width: 768px) {
+            .hero-headline {
+                font-size: clamp(2.5rem, 10vw, 5rem);
+            }
+
+            .hide-mobile {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-bg">
+
+    <!-- ═══════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════ -->
+
+    <!-- ═══════════════════════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════════════════════ -->
+    <section style="position:relative;min-height:92vh;display:flex;align-items:center;overflow:hidden;" class="hex-bg">
+
+        <!-- Scan line -->
+        <div class="scan-line"></div>
+
+        <!-- Grid coordinates (decorative) -->
+        <div class="hide-mobile"
+            style="position:absolute;top:24px;right:24px;font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--border);line-height:2;text-align:right;">
+            <div>SYS_VER: 4.1.0</div>
+            <div>SECTOR: 07_ALPHA</div>
+            <div>LAT: N_09.4831</div>
+            <div>LON: W_84.0832</div>
+        </div>
+
+        <!-- Corner markers -->
+        <div
+            style="position:absolute;top:16px;left:16px;width:20px;height:20px;border-top:1px solid var(--primary);border-left:1px solid var(--primary);">
+        </div>
+        <div
+            style="position:absolute;bottom:16px;right:16px;width:20px;height:20px;border-bottom:1px solid var(--primary);border-right:1px solid var(--primary);">
+        </div>
+
+        <!-- Vertical accent bar -->
+        <div
+            style="position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,transparent,var(--primary),var(--secondary),transparent);">
+        </div>
+
+        <!-- Glowing orb -->
+        <div style="position:absolute;right:15%;top:50%;transform:translateY(-50%);width:500px;height:500px;border-radius:50%;background:radial-gradient(ellipse,rgba(200,255,23,0.06) 0%,transparent 70%);pointer-events:none;"
+            class="hide-mobile"></div>
+        <div style="position:absolute;right:20%;top:30%;width:300px;height:300px;border-radius:50%;background:radial-gradient(ellipse,rgba(0,229,255,0.05) 0%,transparent 70%);pointer-events:none;"
+            class="hide-mobile"></div>
+
+        <div style="max-width:1400px;margin:0 auto;padding:0 24px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;"
+            class="hide-mobile">
+            <!-- LEFT: copy -->
+            <div style="animation:fadeUp 0.8s ease forwards;">
+                <!-- Eyebrow -->
+                <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+                    <div style="width:40px;height:1px;background:var(--primary);"></div>
+                    <span class="tag" style="animation:flicker 5s infinite;">&lt;INIT_AUGMENTATION_SEQUENCE&gt;</span>
+                    <span
+                        style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--primary);animation:blink 1s infinite;">█</span>
+                </div>
+
+                <!-- Main headline -->
+                <h1 class="hero-headline"
+                    style="font-size:clamp(3rem,5.5vw,6rem);margin-bottom:16px;color:var(--white);">
+                    UPGRADE.<br />
+                    <span class="glitch-wrap text-primary" data-text="AUGMENT.">AUGMENT.</span><br />
+                    TRANSCEND.
+                </h1>
+
+                <!-- Sub -->
+                <p
+                    style="font-family:'Share Tech Mono',monospace;font-size:14px;color:var(--muted);line-height:1.8;max-width:420px;margin-bottom:40px;border-left:2px solid var(--border);padding-left:16px;">
+                    K3RNEL IS THE BLACK MARKET'S MOST TRUSTED AUGMENTATION PLATFORM. CONNECT WITH CERTIFIED OPERATORS.
+                    CHOOSE YOUR IMPLANTS. BECOME SOMETHING ELSE.
+                </p>
+
+                <!-- CTA row -->
+                <div style="display:flex;gap:16px;align-items:center;margin-bottom:48px;flex-wrap:wrap;">
+                    <button class="btn-primary">BOOK AN OPERATOR ↗</button>
+                    <button class="btn-ghost">BROWSE IMPLANTS</button>
+                </div>
+
+                <!-- Stats row -->
+                <div style="display:flex;gap:40px;padding-top:32px;border-top:1px solid var(--border);">
+                    <div>
+                        <div
+                            style="font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--primary);animation:neonPulse 3s ease-in-out infinite;">
+                            847</div>
+                        <div class="tag">OPERATORS ONLINE</div>
+                    </div>
+                    <div>
+                        <div
+                            style="font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--secondary);">
+                            2,341</div>
+                        <div class="tag">AUGMENTATIONS TODAY</div>
+                    </div>
+                    <div>
+                        <div
+                            style="font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--tertiary);">
+                            99.1%</div>
+                        <div class="tag">SURVIVAL RATE</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: HUD panel -->
+            <div style="position:relative;animation:fadeUp 0.8s ease 0.3s both;">
+                <div style="position:relative;background:var(--surface);border:1px solid var(--border);padding:32px;overflow:hidden;"
+                    class="bracket">
+
+                    <!-- Scan line inside panel -->
+                    <div
+                        style="position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--primary),transparent);animation:scanH 3s linear infinite;pointer-events:none;">
+                    </div>
+
+                    <div class="tag" style="margin-bottom:20px;">//&nbsp;OPERATOR_FEED&nbsp;// LIVE</div>
+
+                    <!-- Live ops list -->
+                    <div style="display:flex;flex-direction:column;gap:12px;">
+                        <div
+                            style="display:flex;align-items:center;gap:16px;padding:12px;background:var(--panel);border:1px solid var(--border);">
+                            <div
+                                style="width:8px;height:8px;border-radius:50%;background:var(--primary);animation:pulseDot 1.5s ease-in-out infinite;flex-shrink:0;">
+                            </div>
+                            <div style="flex:1;">
+                                <div style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--white);">
+                                    IGNACIO_S &nbsp;//&nbsp; <span style="color:var(--primary);">NEUROSURGEON</span>
+                                </div>
+                                <div class="tag" style="font-size:10px;margin-top:2px;">NEURAL AUGMENTATION · PRESENTIAL
+                                    · ₡350/hr</div>
+                            </div>
+                            <div style="font-family:'Orbitron',monospace;font-size:10px;color:var(--primary);">AVAILABLE
+                            </div>
+                        </div>
+
+                        <div
+                            style="display:flex;align-items:center;gap:16px;padding:12px;background:var(--panel);border:1px solid var(--border);">
+                            <div
+                                style="width:8px;height:8px;border-radius:50%;background:var(--secondary);animation:pulseDot 2s ease-in-out infinite;flex-shrink:0;">
+                            </div>
+                            <div style="flex:1;">
+                                <div style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--white);">
+                                    ALFONSO_P &nbsp;//&nbsp; <span style="color:var(--secondary);">PROSTHETICS</span>
+                                </div>
+                                <div class="tag" style="font-size:10px;margin-top:2px;">BIONIC PROSTHETICS · HYBRID ·
+                                    ₡420/hr</div>
+                            </div>
+                            <div style="font-family:'Orbitron',monospace;font-size:10px;color:var(--secondary);">
+                                AVAILABLE</div>
+                        </div>
+
+                        <div
+                            style="display:flex;align-items:center;gap:16px;padding:12px;background:var(--panel);border:1px solid var(--border);">
+                            <div style="width:8px;height:8px;border-radius:50%;background:var(--muted);flex-shrink:0;">
+                            </div>
+                            <div style="flex:1;">
+                                <div style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--white);">
+                                    RYX_C &nbsp;//&nbsp; <span style="color:var(--muted);">NANOTECH</span></div>
+                                <div class="tag" style="font-size:10px;margin-top:2px;">NANOTECHNOLOGY · VIRTUAL ·
+                                    ₡310/hr</div>
+                            </div>
+                            <div style="font-family:'Orbitron',monospace;font-size:10px;color:var(--muted);">OFFLINE
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System load bar -->
+                    <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);">
+                        <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+                            <span class="tag" style="font-size:10px;">NEURAL UPLINK LOAD</span>
+                            <span
+                                style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--primary);">73%</span>
+                        </div>
+                        <div style="height:3px;background:var(--border);border-radius:2px;overflow:hidden;">
+                            <div
+                                style="height:100%;width:73%;background:linear-gradient(90deg,var(--secondary),var(--primary));animation:neonPulse 2s ease-in-out infinite;">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bottom tag -->
+                    <div style="margin-top:16px;display:flex;justify-content:space-between;align-items:center;">
+                        <span class="tag" style="font-size:10px;">PING: 4ms</span>
+                        <span class="tag" style="font-size:10px;">ENC: AES-512</span>
+                        <span class="tag" style="font-size:10px;">NODE: CR-07</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE layout -->
+        <div style="max-width:1400px;margin:0 auto;padding:80px 24px;" class="reveal" id="mobile-hero"
+            style="display:none;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
+                <div style="width:32px;height:1px;background:var(--primary);"></div>
+                <span class="tag">&lt;INIT_AUGMENTATION&gt;</span>
+            </div>
+            <h1 class="hero-headline" style="font-size:clamp(2.5rem,12vw,4rem);margin-bottom:24px;color:var(--white);">
+                UPGRADE.<br /><span style="color:var(--primary);">AUGMENT.</span><br />TRANSCEND.
+            </h1>
+            <p
+                style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:32px;">
+                K3RNEL // THE AUGMENTATION MARKETPLACE. BOOK CERTIFIED OPERATORS. SELECT YOUR IMPLANTS.</p>
+            <div style="display:flex;flex-direction:column;gap:12px;">
+                <button class="btn-primary" style="width:100%;text-align:center;">BOOK AN OPERATOR ↗</button>
+                <button class="btn-ghost" style="width:100%;text-align:center;">BROWSE IMPLANTS</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     SECTION: FEATURED SERVICES
+═══════════════════════════════════════════════════════════ -->
+    <section style="padding:100px 0;position:relative;" class="reveal">
+        <div style="max-width:1400px;margin:0 auto;padding:0 24px;">
+
+            <!-- Section header -->
+            <div
+                style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;flex-wrap:wrap;gap:16px;">
+                <div>
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+                        <div style="width:24px;height:1px;background:var(--primary);"></div>
+                        <span class="tag">// AVAILABLE_PROCEDURES</span>
+                    </div>
+                    <h2
+                        style="font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.04em;">
+                        WHAT OPERATORS <span style="color:var(--primary);">PERFORM</span>
+                    </h2>
+                </div>
+                <a href="#"
+                    style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--secondary);letter-spacing:0.1em;text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:4px;">VIEW
+                    ALL SERVICES →</a>
+            </div>
+
+            <!-- Service cards grid -->
+            <div
+                style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1px;background:var(--border);">
+
+                <div class="implant-card" style="padding:32px;">
+                    <div
+                        style="font-family:'Orbitron',sans-serif;font-size:10px;color:var(--primary);letter-spacing:0.2em;margin-bottom:16px;">
+                        01 //</div>
+                    <div
+                        style="width:40px;height:40px;border:1px solid var(--primary);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                        <span style="font-size:18px;">⬡</span>
+                    </div>
+                    <h3
+                        style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">
+                        IMPLANT INSTALLATION</h3>
+                    <p
+                        style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:24px;">
+                        AI-guided surgical procedure for any implant in the K3RNEL catalog. Includes 48h recovery
+                        protocol and neural bonding verification.</p>
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border);">
+                        <span
+                            style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--primary);">₡
+                            400+</span>
+                        <span class="tag" style="font-size:10px;">3 OPERATORS</span>
+                    </div>
+                </div>
+
+                <div class="implant-card" style="padding:32px;border-top:2px solid var(--secondary);">
+                    <div
+                        style="font-family:'Orbitron',sans-serif;font-size:10px;color:var(--secondary);letter-spacing:0.2em;margin-bottom:16px;">
+                        02 //</div>
+                    <div
+                        style="width:40px;height:40px;border:1px solid var(--secondary);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                        <span style="font-size:18px;">◈</span>
+                    </div>
+                    <h3
+                        style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">
+                        FIRMWARE AUDIT</h3>
+                    <p
+                        style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:24px;">
+                        Deep-scan active implant firmware. Detects corporate backdoors, data leaks, and unauthorized
+                        telemetry. Security patch included.</p>
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border);">
+                        <span
+                            style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--secondary);">₡
+                            1,200</span>
+                        <span class="tag" style="font-size:10px;">HYBRID</span>
+                    </div>
+                </div>
+
+                <div class="implant-card" style="padding:32px;">
+                    <div
+                        style="font-family:'Orbitron',sans-serif;font-size:10px;color:var(--tertiary);letter-spacing:0.2em;margin-bottom:16px;">
+                        03 //</div>
+                    <div
+                        style="width:40px;height:40px;border:1px solid var(--tertiary);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                        <span style="font-size:18px;">⬥</span>
+                    </div>
+                    <h3
+                        style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">
+                        NANOBOT THERAPY</h3>
+                    <p
+                        style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:24px;">
+                        RF-activated nanobot swarm for tissue repair, implant seal restoration, and bone regeneration.
+                        Neutralized automatically in 72h.</p>
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border);">
+                        <span
+                            style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--tertiary);">₡
+                            2,100</span>
+                        <span class="tag" style="font-size:10px;">PRESENTIAL</span>
+                    </div>
+                </div>
+
+                <div class="implant-card" style="padding:32px;">
+                    <div
+                        style="font-family:'Orbitron',sans-serif;font-size:10px;color:var(--muted);letter-spacing:0.2em;margin-bottom:16px;">
+                        04 //</div>
+                    <div
+                        style="width:40px;height:40px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;margin-bottom:20px;">
+                        <span style="font-size:18px;">◇</span>
+                    </div>
+                    <h3
+                        style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">
+                        IMPLANT CALIBRATION</h3>
+                    <p
+                        style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:24px;">
+                        Precision fine-tuning of any installed implant. Sensory thresholds, latency, signal filters, and
+                        firmware updates. Full catalog support.</p>
+                    <div
+                        style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border);">
+                        <span
+                            style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--white);">₡
+                            750</span>
+                        <span class="tag" style="font-size:10px;">1HR SESSION</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     SECTION: FEATURED IMPLANTS
+═══════════════════════════════════════════════════════════ -->
+    <section style="padding:100px 0;background:var(--surface);position:relative;overflow:hidden;" class="reveal">
+
+        <!-- Background accent -->
+        <div
+            style="position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(ellipse,rgba(214,0,255,0.05),transparent 70%);pointer-events:none;">
+        </div>
+
+        <div style="max-width:1400px;margin:0 auto;padding:0 24px;">
+
+            <div
+                style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:56px;flex-wrap:wrap;gap:16px;">
+                <div>
+                    <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+                        <div style="width:24px;height:1px;background:var(--tertiary);"></div>
+                        <span class="tag">// CATALOG_HIGHLIGHTS</span>
+                    </div>
+                    <h2
+                        style="font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.04em;">
+                        TOP-TIER <span style="color:var(--tertiary);">IMPLANTS</span>
+                    </h2>
+                </div>
+                <a href="#"
+                    style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--tertiary);letter-spacing:0.1em;text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:4px;">FULL
+                    CATALOG →</a>
+            </div>
+
+            <!-- Implant cards -->
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;">
+
+                <!-- Card template -->
+                <div class="implant-card card-lift" style="padding:0;cursor:pointer;">
+                    <div
+                        style="height:160px;background:linear-gradient(135deg,var(--panel),#1a1f2a);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+                        <div style="font-size:64px;opacity:0.15;position:absolute;">⬡</div>
+                        <div
+                            style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--primary);text-align:center;position:relative;z-index:1;letter-spacing:0.1em;">
+                            <div style="font-size:32px;margin-bottom:4px;">🧠</div>
+                            FRONTAL CORTEX
+                        </div>
+                        <div
+                            style="position:absolute;top:8px;right:8px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--primary);background:rgba(200,255,23,0.1);padding:2px 6px;border:1px solid rgba(200,255,23,0.3);">
+                            MK4</div>
+                    </div>
+                    <div style="padding:20px;">
+                        <div class="tag" style="font-size:10px;color:var(--primary);margin-bottom:8px;">COGNITIVE
+                            ENHANCEMENT</div>
+                        <h4
+                            style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
+                            CAMILLO RAM MANAGER</h4>
+                        <p
+                            style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:16px;">
+                            Neural RAM redistribution for simultaneous multi-task optimization.</p>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span
+                                style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--primary);">₡
+                                1,200</span>
+                            <span class="tag" style="font-size:10px;">FRONTAL CORTEX</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="implant-card card-lift" style="padding:0;cursor:pointer;">
+                    <div
+                        style="height:160px;background:linear-gradient(135deg,var(--panel),#0f1a2a);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+                        <div style="font-size:64px;opacity:0.15;position:absolute;">◈</div>
+                        <div
+                            style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--secondary);text-align:center;position:relative;z-index:1;letter-spacing:0.1em;">
+                            <div style="font-size:32px;margin-bottom:4px;">👁</div>
+                            OCULAR SYSTEM
+                        </div>
+                        <div
+                            style="position:absolute;top:8px;right:8px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--secondary);background:rgba(0,229,255,0.1);padding:2px 6px;border:1px solid rgba(0,229,255,0.3);">
+                            MK3</div>
+                    </div>
+                    <div style="padding:20px;">
+                        <div class="tag" style="font-size:10px;color:var(--secondary);margin-bottom:8px;">OPTICAL SYSTEM
+                        </div>
+                        <h4
+                            style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
+                            OCULAR SYSTEM MK3</h4>
+                        <p
+                            style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:16px;">
+                            Quantum vision, 800m threat detection, AES-512 visual feed encryption.</p>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span
+                                style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--secondary);">₡
+                                4,800</span>
+                            <span class="tag" style="font-size:10px;">OCULAR</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="implant-card card-lift" style="padding:0;cursor:pointer;">
+                    <div
+                        style="height:160px;background:linear-gradient(135deg,var(--panel),#1a0f2a);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+                        <div style="font-size:64px;opacity:0.15;position:absolute;">⬥</div>
+                        <div
+                            style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--tertiary);text-align:center;position:relative;z-index:1;letter-spacing:0.1em;">
+                            <div style="font-size:32px;margin-bottom:4px;">⚔</div>
+                            ARMS
+                        </div>
+                        <div
+                            style="position:absolute;top:8px;left:8px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--tertiary);background:rgba(214,0,255,0.1);padding:2px 6px;border:1px solid rgba(214,0,255,0.3);">
+                            RARE</div>
+                    </div>
+                    <div style="padding:20px;">
+                        <div class="tag" style="font-size:10px;color:var(--tertiary);margin-bottom:8px;">COMBAT
+                            ENHANCEMENT</div>
+                        <h4
+                            style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
+                            MANTIS BLADES</h4>
+                        <p
+                            style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:16px;">
+                            Tungsten retractable blades. 40ms deploy. Monowire edge replaceable.</p>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span
+                                style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--tertiary);">₡
+                                4,700</span>
+                            <span class="tag" style="font-size:10px;">ARMS</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="implant-card card-lift" style="padding:0;cursor:pointer;position:relative;overflow:hidden;">
+                    <div
+                        style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(200,255,23,0.05),transparent);pointer-events:none;">
+                    </div>
+                    <div
+                        style="height:160px;background:linear-gradient(135deg,var(--panel),#1a1a0a);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+                        <div style="font-size:64px;opacity:0.15;position:absolute;">◇</div>
+                        <div
+                            style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--primary);text-align:center;position:relative;z-index:1;letter-spacing:0.1em;">
+                            <div style="font-size:32px;margin-bottom:4px;">⚡</div>
+                            OPERATING SYS
+                        </div>
+                        <div
+                            style="position:absolute;top:8px;left:8px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--white);background:rgba(200,255,23,0.8);padding:2px 6px;color:#08090B;">
+                            LEGENDARY</div>
+                    </div>
+                    <div style="padding:20px;">
+                        <div class="tag" style="font-size:10px;color:var(--primary);margin-bottom:8px;">COGNITIVE
+                            ENHANCEMENT</div>
+                        <h4
+                            style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
+                            QIANT SANDEVISTAN</h4>
+                        <p
+                            style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:16px;">
+                            Temporal dilation OS. 5x time stretch. 8 seconds. Most coveted implant on the market.</p>
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                            <span
+                                style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--primary);">₡
+                                8,500</span>
+                            <span class="tag" style="font-size:10px;">OPERATING SYS</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     SECTION: HOW IT WORKS
+═══════════════════════════════════════════════════════════ -->
+    <section style="padding:100px 0;position:relative;" class="reveal">
+        <div style="max-width:1400px;margin:0 auto;padding:0 24px;">
+
+            <div style="text-align:center;margin-bottom:72px;">
+                <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px;">
+                    <div style="width:40px;height:1px;background:var(--border);"></div>
+                    <span class="tag">// PROTOCOL_SEQUENCE</span>
+                    <div style="width:40px;height:1px;background:var(--border);"></div>
+                </div>
+                <h2
+                    style="font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.04em;">
+                    HOW THE <span style="color:var(--primary);">PROCESS</span> WORKS
+                </h2>
+            </div>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;position:relative;">
+
+                <!-- Connecting line -->
+                <div class="hide-mobile"
+                    style="position:absolute;top:40px;left:12.5%;right:12.5%;height:1px;background:linear-gradient(90deg,transparent,var(--border),var(--primary),var(--border),transparent);">
+                </div>
+
+                <div style="padding:32px 24px;text-align:center;position:relative;">
+                    <div style="width:80px;height:80px;border:1px solid var(--border);margin:0 auto 24px;display:flex;align-items:center;justify-content:center;position:relative;background:var(--surface);"
+                        class="marching-border">
+                        <span
+                            style="font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;color:var(--primary);">01</span>
+                    </div>
+                    <h4
+                        style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">
+                        SELECT OPERATOR</h4>
+                    <p
+                        style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;">
+                        Browse certified operators by specialty, modality, and availability. Check their profile and
+                        ratings.</p>
+                </div>
+
+                <div style="padding:32px 24px;text-align:center;position:relative;">
+                    <div
+                        style="width:80px;height:80px;border:1px solid var(--secondary);margin:0 auto 24px;display:flex;align-items:center;justify-content:center;background:var(--surface);">
+                        <span
+                            style="font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;color:var(--secondary);">02</span>
+                    </div>
+                    <h4
+                        style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">
+                        CHOOSE IMPLANTS</h4>
+                    <p
+                        style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;">
+                        Select implants from the K3RNEL catalog. Filter by body part, category, and performance specs.
+                    </p>
+                </div>
+
+                <div style="padding:32px 24px;text-align:center;position:relative;">
+                    <div
+                        style="width:80px;height:80px;border:1px solid var(--tertiary);margin:0 auto 24px;display:flex;align-items:center;justify-content:center;background:var(--surface);">
+                        <span
+                            style="font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;color:var(--tertiary);">03</span>
+                    </div>
+                    <h4
+                        style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">
+                        BOOK SESSION</h4>
+                    <p
+                        style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;">
+                        Schedule your appointment. Set date, time, and modality. System prevents scheduling conflicts
+                        automatically.</p>
+                </div>
+
+                <div style="padding:32px 24px;text-align:center;position:relative;">
+                    <div
+                        style="width:80px;height:80px;border:1px solid var(--primary);margin:0 auto 24px;display:flex;align-items:center;justify-content:center;background:var(--surface);">
+                        <span
+                            style="font-family:'Orbitron',sans-serif;font-size:24px;font-weight:900;color:var(--primary);">04</span>
+                    </div>
+                    <h4
+                        style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">
+                        TRANSCEND</h4>
+                    <p
+                        style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;">
+                        Your operator accepts, performs the procedure, and you become something more. Leave a rating.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════
+     SECTION: CTA BANNER
+═══════════════════════════════════════════════════════════ -->
+    <section
+        style="padding:80px 0;background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);position:relative;overflow:hidden;"
+        class="reveal">
+
+        <!-- Glitch background text -->
+        <div
+            style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;overflow:hidden;">
+            <div
+                style="font-family:'Orbitron',sans-serif;font-size:clamp(80px,15vw,160px);font-weight:900;color:rgba(200,255,23,0.03);letter-spacing:-0.05em;white-space:nowrap;animation:flicker 6s infinite;">
+                AUGMENT</div>
+        </div>
+
+        <div style="max-width:900px;margin:0 auto;padding:0 24px;text-align:center;position:relative;z-index:1;">
+            <div class="tag" style="margin-bottom:16px;">// READY_TO_INITIALIZE</div>
+            <h2
+                style="font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;color:var(--white);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:16px;">
+                YOUR BODY IS <span style="color:var(--primary);">HARDWARE.</span><br />
+                WE PROVIDE THE <span style="color:var(--secondary);">UPGRADES.</span>
+            </h2>
+            <p
+                style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--muted);margin-bottom:40px;line-height:1.8;">
+                JOIN 2,300+ OPERATORS AND CLIENTS ALREADY ON THE PLATFORM. NO CORPORATE RESTRICTIONS. NO WAITLISTS.</p>
+            <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
+                <button class="btn-primary">CREATE YOUR ACCOUNT ↗</button>
+                <button class="btn-ghost">EXPLORE THE CATALOG</button>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

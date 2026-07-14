@@ -1,0 +1,41 @@
+/* You can add global styles to this file, and also import other style files */
+
+@layer base {
+	:root {
+		--bg: #08090b;
+		--surface: #111317;
+		--panel: #181c20;
+		--primary: #c8ff17;
+		--secondary: #00e5ff;
+		--tertiary: #d600ff;
+		--white: #f5f7fa;
+		--muted: #97a0aa;
+		--border: #2a3138;
+	}
+}
+
+@import 'tailwindcss';
+
+@theme {
+	--color-bg: #08090b;
+	--color-surface: #111317;
+	--color-panel: #181c20;
+	--color-primary: #c8ff17;
+	--color-secondary: #00e5ff;
+	--color-tertiary: #d600ff;
+	--color-white: #f5f7fa;
+	--color-muted: #97a0aa;
+	--color-border: #2a3138;
+}
+
+html,
+body {
+	min-height: 100%;
+	margin: 0;
+	background: var(--bg);
+	color: var(--white);
+}
+
+body {
+	min-height: 100vh;
+}

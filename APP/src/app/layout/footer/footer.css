@@ -1,0 +1,342 @@
+/* ============================================================
+   K3RNEL — Footer styles
+   footer.css
+   ============================================================ */
+
+/* ── Variables ────────────────────────────────────────────── */
+:host {
+  --primary:   #C8FF17;
+  --secondary: #00E5FF;
+  --tertiary:  #D600FF;
+  --bg:        #08090B;
+  --surface:   #111317;
+  --panel:     #181C20;
+  --white:     #F5F7FA;
+  --muted:     #97A0AA;
+  --border:    #2A3138;
+}
+
+/* ── Root element ─────────────────────────────────────────── */
+.site-footer {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+  font-family: 'Share Tech Mono', monospace;
+}
+
+/* ── Main grid ────────────────────────────────────────────── */
+.footer-main {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 64px 24px 48px;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 56px;
+}
+
+@media (max-width: 1024px) {
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding: 48px 24px 32px;
+  }
+}
+
+/* ── Brand column ─────────────────────────────────────────── */
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Logo icon */
+.footer-mark {
+  width: 28px;
+  height: 28px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.brand-rotor {
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--primary);
+  transform: rotate(45deg);
+  opacity: 0.5;
+  animation: rotor-spin 12s linear infinite;
+}
+
+.brand-core {
+  position: absolute;
+  inset: 6px;
+  background: var(--primary);
+  transform: rotate(45deg);
+}
+
+@keyframes rotor-spin {
+  to { transform: rotate(405deg); }
+}
+
+.footer-title {
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 16px;
+  color: var(--white);
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.footer-subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.18em;
+  margin-top: 3px;
+}
+
+.footer-copy {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+  max-width: 280px;
+}
+
+.status-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--primary);
+  letter-spacing: 0.08em;
+}
+
+/* ── Kickers (section labels) ─────────────────────────────── */
+.footer-kicker {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  margin-bottom: 16px;
+}
+
+.footer-kicker--primary   { color: var(--primary); }
+.footer-kicker--secondary { color: var(--secondary); }
+.footer-kicker--tertiary  { color: var(--tertiary); }
+
+/* ── Link list ────────────────────────────────────────────── */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer-link {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.06em;
+  transition: color 0.2s;
+}
+
+.footer-link:hover { color: var(--primary); }
+
+/* ── Divider ──────────────────────────────────────────────── */
+.footer-divider {
+  border-top: 1px solid var(--border);
+}
+
+/* ── Bottom bar ───────────────────────────────────────────── */
+.footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 18px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.footer-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--border);
+  flex-wrap: wrap;
+}
+
+.footer-metrics {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* ── Pulse dot ────────────────────────────────────────────── */
+.status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+.status-dot--pulse {
+  animation: dot-pulse 2s ease-in-out infinite;
+}
+
+@keyframes dot-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(200, 255, 23, 0.6); }
+  50%       { box-shadow: 0 0 0 5px rgba(200, 255, 23, 0); }
+}
+
+/* ── Warning dot (tertiary) ───────────────────────────────── */
+.warning-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--tertiary);
+  flex-shrink: 0;
+  animation: dot-pulse-magenta 1.5s ease-in-out infinite;
+}
+
+@keyframes dot-pulse-magenta {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(214, 0, 255, 0.6); }
+  50%       { box-shadow: 0 0 0 4px rgba(214, 0, 255, 0); }
+}
+
+/* ══════════════════════════════════════════════════════════════
+   STATUS BAR — fixed layout so text never overlaps the clock
+   Layout: [warning-pill] [marquee — flex:1, overflow:hidden] [clock — shrink:0]
+══════════════════════════════════════════════════════════════ */
+.status-bar {
+  display: flex;
+  align-items: center;
+  /* No max-width: it spans full width */
+  padding: 7px 24px;
+  gap: 20px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  animation: flicker 8s infinite;
+
+  /* Prevent any child from causing the bar to grow taller */
+  min-height: 36px;
+  overflow: hidden;
+}
+
+/* Left: warning label — never shrinks */
+.warning-pill {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  color: var(--tertiary);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+/* Center: scrolling text — takes all remaining space, clips overflow */
+.warning-marquee {
+  flex: 1;
+  overflow: hidden;           /* ← clips the text so it never bleeds into the clock */
+  display: flex;
+  min-width: 0;               /* ← required for flex children to shrink below content size */
+}
+
+.warning-marquee span {
+  display: block;
+  white-space: nowrap;
+  padding-right: 80px;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+/* Duplicate span runs same animation — creates seamless loop */
+.warning-marquee span:nth-child(2) {
+  position: absolute;         /* pulled out of flow so the two spans overlay during scroll */
+  /* We keep both in the DOM for the JS-free loop trick but hide via clip on parent */
+}
+
+/*
+  Simpler approach: use a single track div with two copies of the text
+  animated together, like the header ticker.
+  The HTML already has two <span> children — we treat the parent as the track.
+*/
+.warning-marquee {
+  /* Override: treat the div itself as the animated track */
+  flex: 1;
+  overflow: hidden;
+  min-width: 0;
+}
+
+/* Reset the spans to inline so they sit side by side inside the track */
+.warning-marquee span {
+  display: inline;            /* side-by-side */
+  position: static;
+  animation: none;
+  white-space: nowrap;
+  padding-right: 0;
+}
+
+/* Animate the parent div as a single track (both spans move together) */
+.warning-marquee {
+  display: flex;
+  animation: marquee-scroll 32s linear infinite;
+  width: max-content;         /* shrinks to fit both spans */
+}
+
+/* Each span gets padding between copies */
+.warning-marquee span {
+  padding-right: 80px;
+}
+
+@keyframes marquee-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); } /* -50% because we have 2 identical copies */
+}
+
+/* Right: clock — never shrinks, never wraps */
+.status-clock {
+  flex-shrink: 0;
+  color: var(--primary);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  /* Monospaced digits so the width stays constant as seconds tick */
+  font-variant-numeric: tabular-nums;
+}
+
+.clock-cursor {
+  animation: blink-cursor 1s step-end infinite;
+}
+
+@keyframes blink-cursor {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ── Misc animations ──────────────────────────────────────── */
+@keyframes flicker {
+  0%, 97%, 100% { opacity: 1; }
+  98%            { opacity: 0.4; }
+  99%            { opacity: 0.9; }
+}

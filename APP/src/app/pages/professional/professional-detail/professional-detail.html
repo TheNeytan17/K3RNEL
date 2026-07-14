@@ -1,0 +1,490 @@
+<!-- BACK LINK -->
+<a routerLink="/professional" class="group mb-8 inline-flex items-center gap-3 font-mono text-[11px] uppercase
+          tracking-[0.2em] text-[#97A0AA] transition-all hover:text-[#C8FF17]">
+
+    <mat-icon class="!text-[18px] transition-transform group-hover:-translate-x-1">
+        arrow_back
+    </mat-icon>
+    Back To Professional Registry
+</a>
+
+
+<!-- LOADING -->
+@if (loading()) {
+
+<div class="flex flex-col items-center justify-center gap-4 py-32">
+
+    <div class="relative h-14 w-14">
+        <div class="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-[#C8FF17]"></div>
+        <div class="absolute inset-2 animate-spin rounded-full border-2 border-transparent border-t-[#00E5FF]"></div>
+        <div class="absolute inset-4 animate-spin rounded-full border-2 border-transparent border-t-[#D600FF]"></div>
+    </div>
+
+    <span class="font-mono text-[11px] tracking-[0.16em] text-[#C8FF17] uppercase">
+        Loading professional profile...
+    </span>
+
+</div>
+}
+
+@else if(error()) {
+<div class="border border-red-500/30 bg-red-500/5 p-16 text-center">
+    <p class="font-[Orbitron] text-xl text-red-400">
+        PROFILE ACCESS DENIED
+    </p>
+    <p class="mt-4 font-mono text-sm text-[#97A0AA]">
+        {{error()}}
+    </p>
+</div>
+
+}
+
+
+@else if(professionalProfile(); as professional) {
+
+
+<div class="u-page">
+    <!-- HEADER -->
+    <header class="relative overflow-hidden border border-[#2A3138] bg-[#111317] p-8">
+        <div class="absolute inset-y-0 left-0 w-[3px]
+bg-gradient-to-b from-transparent via-[#00E5FF] to-transparent">
+        </div>
+
+
+        <div class="mb-8 flex items-center justify-between">
+
+            <div class="font-mono text-[10px] uppercase tracking-[0.16em]">
+
+                <span class="text-[#97A0AA]">
+                    K3RNEL
+                </span>
+
+                <span class="text-[#2A3138]">
+                    //
+                </span>
+
+                <span class="text-[#97A0AA]">
+                    Professional Registry
+                </span>
+
+                <span class="text-[#2A3138]">
+                    //
+                </span>
+
+                <span class="text-[#00E5FF]">
+                    Profile
+                </span>
+
+            </div>
+
+
+            <span class="font-mono text-[10px] uppercase tracking-widest"
+                [class.text-[#C8FF17]]="professional.isAvailable" [class.text-[#97A0AA]]="!professional.isAvailable">
+
+                {{professional.isAvailable ? 'AVAILABLE' : 'OFFLINE'}}
+
+            </span>
+
+
+        </div>
+
+
+
+        <div class="flex flex-wrap gap-8 items-center">
+
+
+            <!-- IMAGE -->
+
+            <div class="relative">
+                <img [src]="getImageUrl(professional.image)"
+                    class="h-32 w-32 object-cover border border-[#00E5FF]/40 bg-[#08090B]">
+
+
+                <div class="absolute -bottom-2 -right-2 bg-[#00E5FF]
+px-2 py-1 text-xs font-black text-[#08090B]">
+
+                    #{{professional.id}}
+
+                </div>
+
+
+            </div>
+
+
+
+
+            <!-- NAME -->
+
+            <div>
+
+
+                <h1 class="font-[Orbitron] text-4xl font-black uppercase text-[#F5F7FA]">
+
+                    {{professional.user.name}}
+
+                    <span class="text-[#00E5FF]">
+                        _
+                    </span>
+
+                </h1>
+
+
+                <p class="mt-2 font-mono text-sm text-[#97A0AA]">
+
+                    {{professional.title}}
+
+                </p>
+
+
+
+                <div class="mt-4 flex flex-wrap gap-3">
+
+
+                    <span class="border border-[#00E5FF]/40 px-3 py-1
+font-mono text-xs text-[#00E5FF]">
+
+                        {{professional.mode}}
+
+                    </span>
+
+
+                    <span class="border border-[#C8FF17]/40 px-3 py-1
+font-mono text-xs text-[#C8FF17]">
+
+                        {{professional.yearsOfExperience}} YEARS EXP
+
+                    </span>
+
+
+                    <!-- SPECIALTY COUNT BADGE -->
+                    <span class="border border-[#D600FF]/40 px-3 py-1
+font-mono text-xs text-[#D600FF]">
+
+                        {{professional.specialties.length}} SPECIALT{{professional.specialties.length === 1 ? 'Y' :
+                        'IES'}}
+
+                    </span>
+
+
+                </div>
+
+
+            </div>
+
+
+        </div>
+
+    </header>
+
+
+
+
+
+    <div class="mt-6 grid gap-6 xl:grid-cols-[1.3fr_.7fr]">
+
+
+
+        <!-- LEFT -->
+
+        <div class="space-y-6">
+
+
+            <!-- DESCRIPTION -->
+
+            <section class="border border-[#2A3138] bg-[#181C20] p-8">
+
+                <h2 class="mb-6 font-[Orbitron] text-sm tracking-widest text-[#F5F7FA] uppercase">
+
+                    Professional Description
+
+                </h2>
+
+
+                <p class="font-mono text-sm leading-relaxed text-[#97A0AA]">
+
+                    {{professional.description}}
+
+                </p>
+
+
+            </section>
+
+
+
+
+            <!-- SPECIALTIES MATRIX -->
+
+            <section class="relative border border-[#2A3138] bg-[#181C20] p-8">
+
+                <div class="absolute inset-y-0 left-0 w-[2px] bg-[#D600FF]/40"></div>
+
+                <h2 class="mb-6 font-[Orbitron] text-sm tracking-widest uppercase text-[#D600FF]">
+                    Specialties Matrix
+                </h2>
+
+                @if (professional.specialties.length > 0) {
+
+                <div class="flex flex-wrap gap-3">
+
+                    @for (s of professional.specialties; track s.specialty.id) {
+
+                    <span class="border border-[#D600FF]/40 bg-[#D600FF]/5 px-4 py-2
+font-mono text-xs uppercase tracking-wider text-[#D600FF]
+transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
+
+                        {{s.specialty.name}}
+
+                    </span>
+
+                    }
+
+                </div>
+
+                } @else {
+
+                <p class="font-mono text-xs uppercase tracking-widest text-[#2A3138]">
+                    No specialties registered for this node.
+                </p>
+
+                }
+
+            </section>
+
+
+
+
+
+            <!-- PROFESSIONAL DATA -->
+
+
+            <section class="border border-[#2A3138] bg-[#181C20] p-8">
+
+
+                <h2 class="mb-6 font-[Orbitron] text-sm tracking-widest uppercase text-[#F5F7FA]">
+
+                    Service Configuration
+
+                </h2>
+
+
+
+                <div class="grid gap-6 md:grid-cols-2">
+
+
+                    <div>
+                        <p class="font-mono text-[10px] text-[#2A3138] uppercase">
+                            Title
+                        </p>
+                        <p class="mt-2 text-[#F5F7FA] font-bold">
+                            {{professional.title}}
+                        </p>
+                    </div>
+
+
+
+                    <div>
+
+                        <p class="font-mono text-[10px] text-[#2A3138] uppercase">
+                            Hourly Rate
+                        </p>
+
+
+                        <p class="mt-2 text-[#C8FF17] font-[Orbitron]">
+
+                            ₡{{professional.hourlyRate}}
+
+                        </p>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <p class="font-mono text-[10px] text-[#2A3138] uppercase">
+                            Location
+                        </p>
+
+
+                        <p class="mt-2 text-[#F5F7FA]">
+                            {{professional.address}}
+                        </p>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <p class="font-mono text-[10px] text-[#2A3138] uppercase">
+                            Operation Mode
+                        </p>
+
+
+                        <p class="mt-2 text-[#00E5FF]">
+                            {{professional.mode}}
+                        </p>
+
+                    </div>
+
+
+
+                </div>
+
+
+            </section>
+
+
+
+        </div>
+
+
+
+
+
+
+        <!-- RIGHT -->
+
+        <div class="space-y-6">
+
+
+
+            <section class="border border-[#2A3138] bg-[#181C20] p-8">
+
+
+                <h2 class="mb-6 font-[Orbitron] text-sm uppercase tracking-widest">
+                    User Identity
+                </h2>
+
+
+
+                <div class="space-y-5">
+
+
+
+                    <div>
+
+                        <p class="font-mono text-[10px] text-[#2A3138]">
+                            EMAIL
+                        </p>
+
+                        <p class="break-all text-[#F5F7FA]">
+                            {{professional.user.email}}
+                        </p>
+
+                    </div>
+
+
+
+                    <div>
+
+                        <p class="font-mono text-[10px] text-[#2A3138]">
+                            PHONE
+                        </p>
+
+                        <p>
+                            {{professional.user.phone}}
+                        </p>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+
+
+
+            <section class="border border-[#2A3138] bg-[#181C20] p-8">
+
+
+                <h2 class="mb-6 font-[Orbitron] uppercase tracking-widest">
+                    Professional Stats
+                </h2>
+
+
+
+                <div class="space-y-5">
+
+
+                    <div>
+
+                        <p class="font-mono text-xs text-[#97A0AA]">
+                            EXPERIENCE
+                        </p>
+
+                        <p class="text-3xl font-[Orbitron] text-[#00E5FF]">
+                            {{professional.yearsOfExperience}}
+                        </p>
+
+                    </div>
+
+
+                    <div>
+
+                        <p class="font-mono text-xs text-[#97A0AA]">
+                            SPECIALTIES
+                        </p>
+
+                        <p class="text-3xl font-[Orbitron] text-[#D600FF]">
+                            {{professional.specialties.length}}
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ── ADMIN ACTIONS ────────────────────────────────────────── -->
+    <section class="mt-6 relative overflow-hidden border border-[#2A3138] bg-[#181C20] p-8">
+
+        <!-- Marching border on hover — simulated with gradient -->
+        <div class="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#C8FF17]/40 to-transparent">
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-6">
+            <div>
+                <h2 class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em]
+                   uppercase text-[#F5F7FA]">Administrator Actions</h2>
+                <p class="mt-2 max-w-md font-mono text-[12px] leading-relaxed text-[#97A0AA]">
+                    Modify the professional profile, suspend the account, or change access privileges.
+                    All actions are logged and audited.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap gap-3">
+
+                <!-- Edit -->
+                <button [routerLink]="['/professional', professional.id, 'edit']" class="inline-flex cursor-pointer items-center gap-2 bg-[#C8FF17] px-5 py-3
+                 font-[Orbitron,sans-serif] text-[11px] font-bold tracking-[0.14em]
+                 uppercase text-[#08090B] transition-all duration-200
+                 hover:shadow-[0_0_24px_rgba(200,255,23,0.45)] hover:-translate-y-px
+                 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
+                    <mat-icon class="!text-[16px]">edit</mat-icon> Edit Profile
+                </button>
+
+                <!-- Toggle state -->
+                <button (click)="toggleState(professional.id)" class="inline-flex cursor-pointer items-center gap-2 border bg-transparent px-5 py-3
+                 font-[Orbitron,sans-serif] text-[11px] font-bold tracking-[0.14em] uppercase
+                 transition-all duration-200
+                 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]"
+                    [class.text-[#97A0AA]]="professional.isAvailable" [class.border-[#97A0AA]/40]="professional.isAvailable"
+                    [class.hover:bg-[#97A0AA]/8]="professional.isAvailable" [class.text-[#C8FF17]]="!professional.isAvailable"
+                    [class.border-[#C8FF17]/40]="!professional.isAvailable" [class.hover:bg-[#C8FF17]/8]="!professional.isAvailable">
+                    <mat-icon class="!text-[16px]">{{ professional.isAvailable ? 'block' : 'check_circle' }}</mat-icon>
+                    {{ professional.isAvailable ? 'Disable Node' : 'Enable Node' }}
+                </button>
+
+            </div>
+        </div>
+    </section>
+    <footer class="mt-8 border-t border-[#2A3138] pt-6
+font-mono text-[10px] uppercase tracking-[0.2em] text-[#2A3138]">
+        K3RNEL OS // PROFESSIONAL NODE {{professional.id}}
+    </footer>
+</div>
+}

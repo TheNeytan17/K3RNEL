@@ -1,0 +1,232 @@
+<section class="u-page">
+
+  <!-- ══════════════════════════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════════════════════ -->
+  <header class="u-header">
+    <div class="u-corner u-corner--tl"></div>
+    <div class="u-corner u-corner--br"></div>
+
+    <div class="u-header__inner">
+      <!-- Breadcrumb & Nav -->
+      <div class="u-header__meta">
+        <div class="u-header__breadcrumb">
+          <a routerLink="/appointments" class="u-tag u-tag--link">← Appointments</a>
+          <span class="u-tag u-tag--sep">//</span>
+          <span class="u-tag u-tag--active">Record #{{ appointment()?.id || '---' }}</span>
+        </div>
+        <div class="u-header__status">
+          <span class="u-pulse-dot" [style.background-color]="getStatusColor(appointment()?.status)"></span>
+          <span class="u-tag" [style.color]="getStatusColor(appointment()?.status)">
+            {{ appointment()?.status || 'UNKNOWN' }}
+          </span>
+        </div>
+      </div>
+
+      <!-- Headline & Price -->
+      <div class="u-header__foot">
+        <div>
+          <h1 class="u-headline">
+            NEURAL_CONSULT<span class="u-headline__accent">_</span>DETAIL
+          </h1>
+          <p class="u-desc">
+            Cybernetic appointment record, client requirements, service parameters, and hardware list.
+          </p>
+        </div>
+
+        <div class="u-price-badge" *ngIf="appointment()">
+          <span class="u-price-badge__label">Total Session Cost</span>
+          <span class="u-price-badge__num">₡ {{ appointment()?.totalPrice }}</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════════════════════
+       LOADING & ERROR STATES
+  ══════════════════════════════════════════════════════════ -->
+  @if (loading()) {
+  <div class="u-state-center">
+    <div class="u-spinner-ring">
+      <div></div>
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+    <span class="u-tag u-tag--active">Retrieving neural appointment matrix...</span>
+  </div>
+  }
+
+  @else if (error()) {
+  <div class="u-state-error">
+    <span class="u-state-error__icon">⚠</span>
+    <h2 class="u-state-error__title">Access Protocol Denied</h2>
+    <p class="u-state-error__msg">{{ error() }}</p>
+    <a routerLink="/appointments" class="u-btn u-btn--primary">Return to List</a>
+  </div>
+  }
+
+  <!-- ══════════════════════════════════════════════════════════
+       APPOINTMENT DETAILS CONTENT
+  ══════════════════════════════════════════════════════════ -->
+  @else if (appointment(); as app) {
+  <div class="u-detail-grid">
+
+    <!-- ── TOP STATUS & OVERVIEW BAR ───────────────────────── -->
+    <div class="u-section u-section--full" [style.border-left-color]="getStatusColor(app.status)">
+      <div class="u-overview-bar">
+
+        <div class="u-overview-item">
+          <span class="u-label">// Session_Date</span>
+          <span class="u-value">{{ app.appointmentDate | date:'yyyy-MM-dd' }}</span>
+        </div>
+
+        <div class="u-overview-item">
+          <span class="u-label">// Time_Window</span>
+          <span class="u-value u-value--cyan">
+            {{ formatTime(app.startTime.toString()) }}
+          </span>
+        </div>
+
+        <div class="u-overview-item">
+          <span class="u-label">// Modality</span>
+          <span class="u-value u-value--magenta">{{ app.mode }}</span>
+        </div>
+
+        <div class="u-overview-item">
+          <span class="u-label">// Status</span>
+          <span class="u-value-status" [style.color]="getStatusColor(app.status)">
+            <span class="u-status__dot" [style.background-color]="getStatusColor(app.status)"></span>
+            {{ app.status }}
+          </span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── CLIENT (CLIENTE) ────────────────────────────────── -->
+    <div class="u-section">
+      <div class="u-section__header">
+        <span class="u-section__title">// Client_Profile</span>
+        <span class="u-tag">ID: #{{ app.user.id }}</span>
+      </div>
+
+      <div class="u-profile-card">
+        <div class="u-avatar">
+          <span>{{ app.user.name.charAt(0).toUpperCase() }}</span>
+        </div>
+        <div class="u-profile-info">
+          <h3 class="u-profile-name">{{ app.user.name }}</h3>
+          <p class="u-profile-meta">{{ app.user.email }}</p>
+          <p class="u-profile-meta">{{ app.user.phone }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROFESSIONAL (OPERADOR) ─────────────────────────── -->
+    <div class="u-section">
+      <div class="u-section__header">
+        <span class="u-section__title">// Operator_Profile</span>
+        <span class="u-tag u-tag--active">Available</span>
+      </div>
+
+      <div class="u-profile-card">
+        <div class="u-avatar u-avatar--pro">
+          <span>{{ app.professional.user.name.charAt(0).toUpperCase() }}</span>
+        </div>
+        <div class="u-profile-info">
+          <h3 class="u-profile-name">{{ app.professional.user.name }}</h3>
+          <p class="u-profile-title">{{ app.professional.title }}</p>
+          <p class="u-profile-meta">{{ app.professional.address }}</p>
+          <p class="u-profile-meta">{{ app.professional.yearsOfExperience }} Yrs Experience</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SERVICE DETAILS (SERVICIO) ──────────────────────── -->
+    <div class="u-section u-section--full">
+      <div class="u-section__header">
+        <span class="u-section__title">// Target_Service</span>
+        <span class="u-tag u-tag--magenta">Base: ₡ {{ app.service.basePrice }}</span>
+      </div>
+
+      <div class="u-service-box">
+        <div class="u-service-box__main">
+          <h2 class="u-service-name">{{ app.service.name }}</h2>
+          <p class="u-service-desc">{{ app.service.description }}</p>
+        </div>
+        <div class="u-service-meta">
+          <div class="u-meta-block">
+            <span class="u-label">Duration</span>
+            <span class="u-value">{{ app.endTime - app.startTime }} HRS</span>
+          </div>
+          <div class="u-meta-block">
+            <span class="u-label">Service Modality</span>
+            <span class="u-value">{{ app.service.mode }}</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── USER & PROFESSIONAL COMMENTS (DESCRIPCIÓN/NOTAS) ─── -->
+    <div class="u-section u-section--full">
+      <div class="u-section__header">
+        <span class="u-section__title">// Session_Notes & User_Query</span>
+      </div>
+
+      <div class="u-comments-grid">
+        <!-- Client Comment -->
+        <div class="u-comment-box">
+          <span class="u-comment-label">User Inquiry / Symptoms:</span>
+          <p class="u-comment-text">{{ app.userComment || 'No user comments registered for this session.' }}</p>
+        </div>
+
+        <!-- Professional Comment -->
+        <div class="u-comment-box u-comment-box--pro">
+          <span class="u-comment-label">Operator Observations:</span>
+          <p class="u-comment-text">{{ app.professionalComment || 'Pending operator assessment and notes.' }}</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── IMPLANTS LIST (LISTA DE IMPLANTES) ──────────────── -->
+    <div class="u-section u-section--full">
+      <div class="u-section__header">
+        <span class="u-section__title">// Required_Cyberware_Implants</span>
+        <span class="u-tag u-tag--active">{{ app.appointmentImplants?.length || 0 }} Units Assigned</span>
+      </div>
+
+      @if (app.appointmentImplants?.length === 0) {
+      <div class="u-empty-implants">
+        <span class="u-desc">No additional hardware implants configured for this procedure.</span>
+      </div>
+      } @else {
+      <div class="u-implants-grid">
+        @for (item of app.appointmentImplants; track item.idImplant) {
+        <div class="u-implant-card">
+
+          <div class="u-implant-card__img">
+            <img [src]="getImageUrl(item.implant.image)" loading="lazy">
+          </div>
+
+          <div class="u-implant-card__header">
+            <span class="u-implant-name">{{ item.implant.name }}</span>
+            <span class="u-implant-qty">x{{ item.quantity }}</span>
+          </div>
+
+          <p class="u-implant-desc">{{ item.implant.description }}</p>
+
+          <div class="u-implant-card__footer">
+            <span class="u-label">Unit Price</span>
+            <span class="u-implant-price">₡ {{ item.unitPrice }}</span>
+          </div>
+
+        </div>
+        }
+      </div>
+      }
+    </div>
+  </div>
+  }
+
+</section>

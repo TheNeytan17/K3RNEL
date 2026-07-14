@@ -1,0 +1,17 @@
+<section class="page-container">
+    @if (loading()) {
+        <p>Cargando datos del formulario...</p>
+    } @else {
+        @if (error()) {
+            <p class="error-message">
+                {{ error() }}
+            </p>
+        }
+
+        <app-professional-form
+            [saving]="saving()"
+            (guardar)="guardar($event)"
+            (cancelar)="cancelar()"
+        />
+    }
+</section>

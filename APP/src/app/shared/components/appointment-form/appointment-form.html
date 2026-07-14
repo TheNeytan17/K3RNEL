@@ -1,0 +1,275 @@
+<div class="min-h-screen bg-[#08090B] px-6 py-10 md:px-10 space-y-6">
+
+    <!-- ══════════════════════════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════════════════════ -->
+    <header class="relative overflow-hidden border border-[#2A3138] bg-[#111317] p-8">
+        <div class="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-transparent via-[#C8FF17] to-transparent">
+        </div>
+        <div class="absolute left-2.5 top-2.5 h-3 w-3 border-l border-t border-[#C8FF17]/60"></div>
+        <div class="absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#C8FF17]/60"></div>
+        <div class="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-[#C8FF17]/4 blur-3xl">
+        </div>
+
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em]">
+                <span class="text-[#97A0AA]">K3RNEL</span>
+                <span class="mx-1 text-[#2A3138]">//</span>
+                <span class="text-[#97A0AA]">Appointment Registry</span>
+                <span class="mx-1 text-[#2A3138]">//</span>
+                <span class="text-[#C8FF17]">{{ isEdit() ? 'Edit Appointment' : 'Book Appointment' }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#C8FF17]"></span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8FF17]">
+                    {{ isEdit() ? 'Updating Session' : 'Awaiting Booking' }}
+                </span>
+            </div>
+        </div>
+
+        <h1 class="font-[Orbitron,sans-serif] text-3xl font-black uppercase tracking-wider text-[#F5F7FA] md:text-4xl">
+            {{ isEdit() ? 'Update' : 'Schedule' }} Appointment<span class="animate-pulse text-[#C8FF17]">_</span>
+        </h1>
+        <p class="mt-3 max-w-lg border-l-2 border-[#2A3138] pl-4 font-mono text-[13px] leading-relaxed text-[#97A0AA]">
+            {{ isEdit() ? 'Modify an existing appointment slot in the K3RNEL network.' : 'Schedule a new service session
+            with an assigned professional.' }}
+        </p>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════════
+       TWO-COLUMN LAYOUT: Form Left, Real-time Summary Right
+  ══════════════════════════════════════════════════════════ -->
+    <div class="grid gap-6 xl:grid-cols-[1fr_380px]">
+
+        <!-- ════ LEFT: APPOINTMENT CONFIGURATION ════ -->
+        <section class="relative overflow-hidden border border-[#2A3138] bg-[#181C20] p-8">
+            <div class="absolute inset-y-0 left-0 w-[2px] bg-[#00E5FF]/40"></div>
+
+            <h2
+                class="mb-8 font-[Orbitron,sans-serif] text-[13px] font-bold uppercase tracking-[0.12em] text-[#00E5FF]">
+                Session Parameters
+            </h2>
+
+            <div class="grid gap-6 md:grid-cols-2">
+
+                <!-- SERVICE SELECTOR (Triggers Auto-Professional & Auto-Modality) -->
+                <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
+                    <mat-label>Select Service</mat-label>
+                    <mat-icon matPrefix>medical_services</mat-icon>
+                    <mat-select [formField]="AppointmentForm.idService"
+                        (selectionChange)="onServiceChange($event.value)">
+                        @for (srv of services(); track srv.id) {
+                        <mat-option class="mat-option" [value]="srv.id">
+                            {{ srv.name }}
+                            @if (srv.basePrice) {
+                            <span class="text-[#97A0AA] text-[11px]"> — {{ srv.professionalProfile.user.name }} — ₡{{
+                                srv.basePrice }} — {{ srv.mode }}</span>
+                            }
+                        </mat-option>
+                        }
+                    </mat-select>
+                    @if (AppointmentForm.idService().touched() && AppointmentForm.idService().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ AppointmentForm.idService().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- ASSIGNED PROFESSIONAL (READONLY / AUTO-FILLED) -->
+                <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
+                    <mat-label>Assigned Professional (Auto-Selected)</mat-label>
+                    <mat-icon matPrefix>badge</mat-icon>
+                    <input matInput
+                        [value]="selectedService() ? (selectedService()?.professionalProfile?.user?.name) : 'Select a service first'"
+                        readonly>
+                    <mat-hint class="font-mono text-[10px] text-[#00E5FF]">
+                        ★ Automatically loaded from selected service configuration
+                    </mat-hint>
+                </mat-form-field>
+
+                <!-- MODALITY (READONLY / AUTO-FILLED FROM SERVICE) -->
+                <mat-form-field appearance="outline" class="u-mat-field">
+                    <mat-label>Modality (Auto-Selected)</mat-label>
+                    <mat-icon matPrefix>tune</mat-icon>
+                    <input matInput [value]="selectedService() ? AppointmentModel().mode : 'Select a service first'"
+                        readonly>
+                    <mat-hint class="font-mono text-[10px] text-[#00E5FF]">
+                        ★ Loaded from service mode
+                    </mat-hint>
+                </mat-form-field>
+
+                <!-- APPOINTMENT DATE -->
+                <mat-form-field appearance="outline" class="u-mat-field">
+                    <mat-label>Appointment Date</mat-label>
+                    <input matInput class="mat-input" [matDatepicker]="picker" [formField]="AppointmentForm.appointmentDate">
+                    <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                    <mat-datepicker #picker></mat-datepicker>
+                    @if (AppointmentForm.appointmentDate().touched() && AppointmentForm.appointmentDate().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ AppointmentForm.appointmentDate().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- START TIME -->
+                <mat-form-field appearance="outline" class="u-mat-field">
+                    <mat-label>Start Time (24h)</mat-label>
+                    <mat-icon matPrefix>schedule</mat-icon>
+                    <input matInput type="number" placeholder="9" [formField]="AppointmentForm.startTime"
+                        (input)="onStartTimeChange($any($event.target).value)">
+                    @if (AppointmentForm.startTime().touched() && AppointmentForm.startTime().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ AppointmentForm.startTime().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- END TIME (AUTO-CALCULATED READONLY) -->
+                <mat-form-field appearance="outline" class="u-mat-field">
+                    <mat-label>End Time (Auto-Calculated)</mat-label>
+                    <mat-icon matPrefix>update</mat-icon>
+                    <input matInput type="text" [value]="formatTime(AppointmentModel().endTime)" readonly>
+                    <mat-hint class="font-mono text-[10px] text-[#00E5FF]">
+                        ★ Calculated (+{{ selectedService()?.estimatedDuration ?? 1 }}h duration)
+                    </mat-hint>
+                    @if (AppointmentForm.endTime().touched() && AppointmentForm.endTime().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ AppointmentForm.endTime().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+                <!-- USER COMMENT -->
+                <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
+                    <mat-label>Client Notes / Remarks</mat-label>
+                    <mat-icon matPrefix>chat</mat-icon>
+                    <textarea matInput rows="3" [formField]="AppointmentForm.userComment"></textarea>
+                </mat-form-field>
+
+            </div>
+        </section>
+
+        <!-- ════ RIGHT: APPOINTMENT SUMMARY ════ -->
+        <aside class="flex flex-col gap-4">
+
+            <section class="relative flex flex-col overflow-hidden border border-[#2A3138] bg-[#181C20]">
+                <div class="absolute inset-y-0 left-0 w-[2px] bg-[#D600FF]/40"></div>
+
+                <!-- Header -->
+                <div class="flex items-center justify-between border-b border-[#2A3138] px-6 py-4">
+                    <h2
+                        class="font-[Orbitron,sans-serif] text-[12px] font-bold uppercase tracking-[0.12em] text-[#D600FF]">
+                        Session Overview
+                    </h2>
+                    <span class="font-[Orbitron,sans-serif] text-[10px] font-black uppercase text-[#D600FF]">
+                        LIVE DATA
+                    </span>
+                </div>
+
+                <!-- Empty State -->
+                @if (!selectedService()) {
+                <div class="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
+                    <span class="text-4xl text-[#2A3138]">◈</span>
+                    <p
+                        class="font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-widest text-[#97A0AA]">
+                        No Service Selected
+                    </p>
+                    <p class="font-mono text-[11px] leading-relaxed text-[#2A3138]">
+                        Select a service from the form to load auto-assigned professional and modality details.
+                    </p>
+                </div>
+                }
+
+                <!-- Summary Content -->
+                @else {
+                <div class="p-6 space-y-4 font-mono text-[12px]">
+
+                    <div class="border-b border-[#2A3138] pb-3">
+                        <span class="text-[10px] uppercase text-[#97A0AA]">// Service</span>
+                        <p class="text-[#F5F7FA] font-bold text-[14px] mt-0.5">{{ selectedService()?.name }}</p>
+                    </div>
+
+                    <div class="border-b border-[#2A3138] pb-3">
+                        <span class="text-[10px] uppercase text-[#97A0AA]">// Assigned Professional</span>
+                        <p class="text-[#00E5FF] font-bold text-[13px] mt-0.5">
+                            {{ selectedService()?.professionalProfile?.user?.name }}
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 border-b border-[#2A3138] pb-3">
+                        <div class="border-b border-[#2A3138] pb-3">
+                            <span class="text-[10px] uppercase text-[#97A0AA]">// Schedule</span>
+                            <p class="text-[#F5F7FA] mt-0.5 font-bold">
+                                {{ formatTime(AppointmentModel().startTime) }} - {{
+                                formatTime(AppointmentModel().endTime) }}
+                            </p>
+                        </div>
+                        <div>
+                            <span class="text-[10px] uppercase text-[#97A0AA]">// Mode</span>
+                            <p class="text-[#C8FF17] mt-0.5 font-bold">
+                                {{ AppointmentModel().mode }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="text-[10px] uppercase text-[#97A0AA]">// Base Price</span>
+                        <p class="text-[#C8FF17] font-bold text-[16px] mt-0.5">
+                            ₡{{ selectedService()?.basePrice || '0.00' }}
+                        </p>
+                    </div>
+
+                </div>
+                }
+
+            </section>
+
+            <!-- Info Box -->
+            <div class="border border-[#2A3138] bg-[#111317] px-5 py-4">
+                <p class="font-mono text-[11px] leading-relaxed text-[#2A3138]">
+                    <span class="text-[#97A0AA]">// K3RNEL SCHEDULER</span><br />
+                    Professional assignment and session modality are directly driven by the selected service parameters.
+                </p>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+       ACTIONS
+  ══════════════════════════════════════════════════════════ -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border border-[#2A3138] bg-[#181C20] px-8 py-5">
+
+        <p class="font-mono text-[11px] text-[#2A3138]">
+            <span class="text-[#97A0AA]">// All fields marked are required.</span>
+            Verify operator slot before booking.
+        </p>
+
+        <div class="flex gap-3">
+
+            <!-- Cancel -->
+            <button type="button" (click)="cancelar.emit()"
+                class="cursor-pointer border border-[#00E5FF]/40 bg-transparent px-6 py-2.5 font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-[0.14em] text-[#00E5FF] transition-all hover:bg-[#00E5FF]/8 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
+                Cancel
+            </button>
+
+            <!-- Submit -->
+            <button type="button" (click)="submit()" [disabled]="isSubmitting()"
+                class="relative cursor-pointer overflow-hidden bg-[#C8FF17] px-8 py-2.5 font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-[0.14em] text-[#08090B] transition-all hover:shadow-[0_0_24px_rgba(200,255,23,0.5)] hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
+
+                <span
+                    class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-500 group-hover:translate-x-full"></span>
+
+                @if (isSubmitting()) {
+                <span class="flex items-center gap-2">
+                    <mat-icon class="animate-spin !text-[16px]">autorenew</mat-icon>
+                    {{ isEdit() ? 'Updating...' : 'Booking...' }}
+                </span>
+                } @else {
+                {{ isEdit() ? 'Update Appointment ↗' : 'Book Appointment ↗' }}
+                }
+
+            </button>
+        </div>
+    </div>
+
+</div>

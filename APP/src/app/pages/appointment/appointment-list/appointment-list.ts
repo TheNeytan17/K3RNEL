@@ -1,0 +1,153 @@
+import { Component, computed, inject, signal, OnInit } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { DatePipe } from '@angular/common';
+
+import { MatCardModule } from '@angular/material/card';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { MatFormFieldModule } from '@angular/material/form-field';
+import { MatInputModule } from '@angular/material/input';
+import { MatSelectModule } from '@angular/material/select';
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatNativeDateModule } from '@angular/material/core';
+
+import { Appointment } from '../../../core/models/appointment.model';
+import { AppointmentService } from '../../../core/services/appointment.service';
+import { ProfessionalProfileService } from '../../../core/services/professionalProfile.service';
+
+import { ProfessionalProfile } from '../../../core/models/professionalProfile.model';
+import { AppointmentStatus } from '../../../core/models/appointmentStatus.model';
+
+@Component({
+  selector: 'app-appointment-list',
+  standalone: true,
+  imports: [
+    DatePipe,
+    FormsModule,
+    RouterLink,
+    MatCardModule,
+    MatButtonModule,
+    MatIconModule,
+    MatProgressSpinnerModule,
+    MatFormFieldModule,
+    MatInputModule,
+    MatSelectModule,
+    MatDatepickerModule,
+    MatNativeDateModule,
+  ],
+  templateUrl: './appointment-list.html',
+  styleUrl: './appointment-list.scss',
+})
+export class AppointmentList implements OnInit {
+  private readonly appointmentService = inject(AppointmentService);
+  private readonly professionalProfileService = inject(ProfessionalProfileService);
+
+  // Listado de citas
+  appointments = signal<Appointment[]>([]);
+
+  // Lista de profesionales para el filtro
+  professionals = signal<ProfessionalProfile[]>([]);
+
+  // Opciones de estado para el filtro
+  statusOptions: AppointmentStatus[] = ['PENDING', 'ACCEPTED', 'REJECTED', 'CANCELLED', 'COMPLETED'];
+
+  // Estados de control UI
+  loading = signal(false);
+  error = signal<string | null>(null);
+
+  // Filtros
+  state = signal<AppointmentStatus | null>(null);
+  professional = signal<number | null>(null);
+  date = signal<string | null>(null); // Guardamos la fecha formateada YYYY-MM-DD
+
+  // Estado de Paginación y Datos
+  totalAppointments = signal<number>(0);
+  totalPages = signal<number>(1);
+  currentPage = signal<number>(1);
+  limit = signal<number>(10); // Tamaño de página por defecto
+
+  ngOnInit(): void {
+    this.loadAppointments();
+    this.loadProfessionals();
+  }
+
+  loadAppointments(): void {
+    this.loading.set(true);
+    this.error.set(null);
+
+    this.appointmentService.listar(this.currentPage(), this.limit()).subscribe({
+      next: (res) => {
+        this.appointments.set(res.data);
+        this.totalAppointments.set(res.meta.totalItems);
+        this.totalPages.set(res.meta.totalPages);
+        this.loading.set(false);
+      },
+      error: (err) => {
+        this.error.set(err.message || 'Error de conexión con la red');
+        this.loading.set(false);
+      }
+    });
+  }
+
+  private loadProfessionals(): void {
+    this.professionalProfileService.listar().subscribe({
+      next: (res) => this.professionals.set(res.data ?? res),
+      error: (err) => console.error('Error al cargar profesionales:', err)
+    });
+  }
+
+  onFilterChange(): void {
+    this.currentPage.set(1); // Reiniciar a página 1 cuando se cambia un filtro
+  }
+
+  cambiarPagina(page: number): void {
+    if (page < 1 || page > this.totalPages() || page === this.currentPage()) return;
+    this.currentPage.set(page);
+    this.loadAppointments();
+  }
+
+  // Lista numérica de páginas [1, 2, 3...]
+  pagesArray = computed(() => {
+    return Array.from({ length: this.totalPages() }, (_, i) => i + 1);
+  });
+
+  // Filtro computado de citas
+  FilterAppointments = computed(() => {
+    const stateSeleccionado = this.state();
+    const professionalSeleccionado = this.professional();
+    const dateSeleccionado = this.date();
+
+    return this.appointments().filter((appointment) => {
+      const coincideState = !stateSeleccionado || appointment.status === stateSeleccionado;
+
+      const coincideProfessional =
+        !professionalSeleccionado || appointment.idProfessional === professionalSeleccionado;
+
+      // Compara la fecha en formato YYYY-MM-DD
+      const appointmentDateStr = appointment.appointmentDate
+        ? appointment.appointmentDate.toString().substring(0, 10)
+        : '';
+      const coincideDate = !dateSeleccionado || appointmentDateStr === dateSeleccionado;
+
+      return coincideState && coincideProfessional && coincideDate;
+    });
+  });
+
+  formatTime(time: number): string {
+    const hours = Math.floor(time || 0);
+    const minutes = Math.round(((time || 0) - hours) * 60);
+
+    return `${hours.toString().padStart(2, '0')}:${minutes
+      .toString()
+      .padStart(2, '0')}`;
+  }
+
+  clearFilters(): void {
+    this.state.set(null);
+    this.professional.set(null);
+    this.date.set(null);
+    this.currentPage.set(1);
+  }
+}

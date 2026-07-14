@@ -1,0 +1,240 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "mysql"
+}
+
+// K3RNEL Database
+// Models
+
+enum Role {
+  USER
+  ADMIN
+  PROFESSIONAL
+}
+
+model User {
+  id       Int     @id @default(autoincrement())
+  name     String  @db.VarChar(255)
+  email    String  @unique @db.VarChar(150)
+  password String  @db.VarChar(255)
+  phone    String  @db.VarChar(20)
+  state    Boolean @default(true)
+  role     Role    @default(USER)
+
+  professionalProfile        ProfessionalProfile?
+  appointments               Appointment[]
+  reviews                    Review[]
+  appointmentStatusHistories AppointmentStatusHistory[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+enum Mode {
+  PRESENTIAL
+  VIRTUAL
+  HYBRID
+}
+
+model ProfessionalProfile {
+  id                Int     @id @default(autoincrement())
+  idUser            Int     @unique
+  title             String  @db.VarChar(100)
+  description       String  @db.Text
+  yearsOfExperience Int
+  mode              Mode    @default(PRESENTIAL)
+  address           String  @db.VarChar(255)
+  hourlyRate        Decimal @db.Decimal(10, 2)
+  isAvailable       Boolean @default(true)
+  image             String  @default("image-not-found.jpg") @db.VarChar(255)
+
+  user User @relation(fields: [idUser], references: [id])
+
+  services     Service[]
+  specialties  ProfessionalSpecialty[]
+  appointments Appointment[]
+  reviews      Review[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model Category {
+  id          Int     @id @default(autoincrement())
+  name        String  @db.VarChar(100)
+  description String? @db.VarChar(255)
+  state       Boolean @default(true)
+
+  services Service[]
+}
+
+model Specialty {
+  id          Int     @id @default(autoincrement())
+  name        String  @db.VarChar(100)
+  description String? @db.VarChar(255)
+  state       Boolean @default(true)
+
+  services      ServiceSpecialty[]
+  professionals ProfessionalSpecialty[]
+}
+
+model Service {
+  id                Int     @id @default(autoincrement())
+  idProfessional    Int
+  name              String  @db.VarChar(100)
+  description       String? @db.VarChar(255)
+  basePrice         Decimal @db.Decimal(10, 2)
+  estimatedDuration Decimal @db.Decimal(3, 2) //Horas
+  mode              Mode    @default(PRESENTIAL)
+  state             Boolean @default(true)
+  categoryId        Int
+
+  professionalProfile ProfessionalProfile @relation(fields: [idProfessional], references: [id])
+  category            Category            @relation(fields: [categoryId], references: [id])
+
+  specialties  ServiceSpecialty[]
+  appointments Appointment[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model ServiceSpecialty {
+  serviceId   Int
+  specialtyId Int
+
+  service   Service   @relation(fields: [serviceId], references: [id])
+  specialty Specialty @relation(fields: [specialtyId], references: [id])
+
+  @@id([serviceId, specialtyId])
+  @@map("service_specialty")
+}
+
+model ProfessionalSpecialty {
+  professionalId Int
+  specialtyId    Int
+
+  professional ProfessionalProfile @relation(fields: [professionalId], references: [id])
+  specialty    Specialty           @relation(fields: [specialtyId], references: [id])
+
+  @@id([professionalId, specialtyId])
+  @@map("professional_specialty")
+}
+
+enum AppointmentStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+  CANCELLED
+  COMPLETED
+}
+
+model Appointment {
+  id                  Int               @id @default(autoincrement())
+  idUser              Int
+  idService           Int
+  idProfessional      Int
+  appointmentDate     DateTime
+  startTime           Decimal           @db.Decimal(4, 2) //Horas
+  endTime             Decimal           @db.Decimal(4, 2) //Horas
+  mode                Mode              @default(PRESENTIAL)
+  status              AppointmentStatus @default(PENDING)
+  userComment         String?           @db.VarChar(255)
+  professionalComment String?           @db.VarChar(255)
+  totalPrice          Decimal           @db.Decimal(10, 2)
+
+  appointmentStatusHistory AppointmentStatusHistory[]
+  reviews                  Review[]
+
+  user                User                 @relation(fields: [idUser], references: [id])
+  service             Service              @relation(fields: [idService], references: [id])
+  professional        ProfessionalProfile  @relation(fields: [idProfessional], references: [id])
+  appointmentImplants AppointmentImplant[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+}
+
+model AppointmentStatusHistory {
+  id            Int                @id @default(autoincrement())
+  idAppointment Int
+  idUser        Int
+  comment       String?
+  oldStatus     AppointmentStatus?
+  status        AppointmentStatus
+
+  changedAt DateTime @default(now())
+
+  appointment Appointment @relation(fields: [idAppointment], references: [id])
+  user        User        @relation(fields: [idUser], references: [id])
+}
+
+model Review {
+  id             Int     @id @default(autoincrement())
+  idUser         Int
+  idProfessional Int
+  idAppointment  Int     @unique
+  rating         Int     @db.Int
+  comment        String? @db.VarChar(255)
+
+  user         User                @relation(fields: [idUser], references: [id])
+  professional ProfessionalProfile @relation(fields: [idProfessional], references: [id])
+  appointment  Appointment         @relation(fields: [idAppointment], references: [id])
+
+  createdAt DateTime @default(now())
+}
+
+model ImplantCategory {
+  id    Int     @id @default(autoincrement())
+  name  String  @db.VarChar(100)
+  state Boolean @default(true)
+
+  implants Implant[]
+}
+
+model BodyPart {
+  id   Int    @id @default(autoincrement())
+  name String @db.VarChar(100)
+
+  implants Implant[]
+}
+
+model Implant {
+  id          Int     @id @default(autoincrement())
+  name        String  @db.VarChar(150)
+  description String  @db.Text
+  image       String  @default("image-not-found.jpg") @db.VarChar(255)
+  state       Boolean @default(true)
+  basePrice   Decimal @db.Decimal(10, 2)
+  categoryId  Int
+  bodyPartId  Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  category ImplantCategory @relation(fields: [categoryId], references: [id])
+  bodyPart BodyPart        @relation(fields: [bodyPartId], references: [id])
+
+  appointmentImplants AppointmentImplant[]
+}
+
+model AppointmentImplant {
+  idAppointment Int
+  idImplant     Int
+  quantity      Int     @default(1)
+  unitPrice     Decimal @db.Decimal(10, 2)
+
+  appointment Appointment @relation(fields: [idAppointment], references: [id])
+  implant     Implant     @relation(fields: [idImplant], references: [id])
+
+  @@id([idAppointment, idImplant])
+}

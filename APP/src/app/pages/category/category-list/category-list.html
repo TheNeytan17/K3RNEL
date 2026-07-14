@@ -1,0 +1,183 @@
+<section class="u-page">
+
+    <!-- ══════════════════════════════════════════════════════════
+       PAGE HEADER
+  ══════════════════════════════════════════════════════════ -->
+    <header class="u-header">
+
+        <!-- Corner markers -->
+        <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+        <div class="u-corner u-corner--br" aria-hidden="true"></div>
+
+        <div class="u-header__inner">
+            <div class="u-header__meta">
+                <div class="u-header__breadcrumb">
+                    <span class="u-tag">K3RNEL</span>
+                    <span class="u-tag u-tag--sep">//</span>
+                    <span class="u-tag">DATABASE</span>
+                    <span class="u-tag u-tag--sep">//</span>
+                    <span class="u-tag u-tag--active">CATEGORIES</span>
+                </div>
+                <div class="u-header__status">
+                    <span class="u-pulse-dot"></span>
+                    <span class="u-tag">UPLINK ACTIVE</span>
+                </div>
+            </div>
+
+            <h1 class="u-headline">
+                CATEGORY<span class="u-headline__accent">_</span>MANAGEMENT
+            </h1>
+
+            <div class="u-header__foot">
+                <p class="u-desc">
+                    Registered nodes in the K3RNEL augmentation network.
+                    Manage access, roles, and connection status.
+                </p>
+                <!-- Live count -->
+                <div class="u-count-badge">
+                    <span class="u-count-badge__num">{{ FilterCategories().length }}</span>
+                    <span class="u-count-badge__label">NODES FOUND</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════════
+       FILTERS
+  ══════════════════════════════════════════════════════════ -->
+    <div class="u-filters">
+
+        <!-- Search -->
+        <div class="u-field">
+            <label class="u-field__label">// SEARCH_NODE</label>
+            <div class="u-field__wrap">
+                <span class="u-field__icon" aria-hidden="true">⌕</span>
+                <mat-form-field appearance="outline" class="u-mat-field">
+                    <mat-label class="mat-label">Search by name</mat-label>
+
+                    <input matInput class="mat-input" [ngModel]="search()" (ngModelChange)="search.set($event)" />
+                </mat-form-field>
+            </div>
+        </div>
+
+        <!-- Role -->
+        <div class="u-field">
+            <label class="u-field__label">// FILTER_STATE</label>
+            <mat-form-field appearance="outline" class="u-mat-field">
+                <mat-select  class="mat-select" placeholder="  All states" [ngModel]="state()" (ngModelChange)="state.set($event)">
+                    <mat-option class="mat-option" [value]="null">All states</mat-option>
+                    @for (stateItem of [true, false]; track stateItem) {
+                    <mat-option class="mat-option" [value]="stateItem">{{ stateItem ? 'Active' : 'Inactive' }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <!-- Clear -->
+        <button class="u-btn u-btn--ghost" (click)="clearFilters()">
+            <span>⌫</span> CLEAR FILTERS
+        </button>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+       LOADING
+  ══════════════════════════════════════════════════════════ -->
+    @if (loading()) {
+    <div class="u-state-center">
+        <div class="u-spinner-ring" aria-label="Loading...">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <span class="u-tag u-tag--active" style="margin-top:16px;">
+            RETRIEVING NODE DATA...
+        </span>
+    </div>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+       ERROR
+  ══════════════════════════════════════════════════════════ -->
+    @else if (error()) {
+    <div class="u-state-error">
+        <div class="u-state-error__icon" aria-hidden="true">⚠</div>
+        <p class="u-state-error__title">CONNECTION FAILED</p>
+        <p class="u-state-error__msg">{{ error() }}</p>
+        <button class="u-btn u-btn--primary" (click)="loadCategories()">
+            RETRY CONNECTION
+        </button>
+    </div>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+       EMPTY
+  ══════════════════════════════════════════════════════════ -->
+    @else if (FilterCategories().length === 0) {
+    <div class="u-state-center">
+        <div class="u-state-empty__icon" aria-hidden="true">◈</div>
+        <p class="u-state-empty__title">NO NODES MATCH QUERY</p>
+        <p class="u-tag">Adjust filters or clear the search to scan the full network.</p>
+    </div>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+       CATEGORY GRID
+  ══════════════════════════════════════════════════════════ -->
+    @else {
+    <ul class="u-grid" role="list">
+        @for (category of FilterCategories(); track category.id; let idx = $index) {
+        <li class="u-card" [class.u-card--online]="category.state" [class.u-card--offline]="!category.state">
+
+            <!-- Scan line sweep on hover -->
+            <div class="u-card__scan" aria-hidden="true"></div>
+
+            <!-- Row index -->
+            <span class="u-card__index" aria-hidden="true">
+                {{ (idx + 1).toString().padStart(2, '0') }}
+            </span>
+
+            <!-- LEFT: identity -->
+            <div class="u-card__identity">
+
+                <div>
+                    <h2 class="u-card__name">{{ category.name }}</h2>
+                </div>
+            </div>
+
+            <!-- CENTER: meta row -->
+            <div class="u-card__meta">
+
+
+                <!-- Status -->
+                <div class="u-card__field">
+                    <span class="u-card__field-label">STATUS</span>
+                    <span class="u-card__field-value" [class.u-status--online]="category.state"
+                        [class.u-status--offline]="!category.state">
+                        <span class="u-status__dot" aria-hidden="true"></span>
+                        {{ category.state ? 'ONLINE' : 'DISABLED' }}
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- RIGHT: actions -->
+            <div class="u-card__actions">
+                <a class="u-btn u-btn--primary u-btn--sm" [routerLink]="['/category', category.id]">
+                    VIEW NODE ↗
+                </a>
+
+                <button class="u-btn u-btn--ghost u-btn--sm u-btn--icon"
+                    [title]="category.state ? 'Disable user' : 'Enable user'" 
+                    (click)="toggleState(category.id)">
+                    {{ category.state ? '⏸' : '▶' }}
+                </button>
+
+            </div>
+
+        </li>
+        }
+    </ul>
+    }
+</section>

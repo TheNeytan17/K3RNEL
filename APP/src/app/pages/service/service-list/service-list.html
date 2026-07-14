@@ -1,0 +1,227 @@
+<section class="u-page">
+
+    <!-- ══════════════════════════════════════════════════════════
+       PAGE HEADER
+  ══════════════════════════════════════════════════════════ -->
+    <header class="u-header">
+        <div class="u-corner u-corner--tl"></div>
+        <div class="u-corner u-corner--br"></div>
+
+        <div class="u-header__inner">
+            <!-- Breadcrumb -->
+            <div class="u-header__meta">
+                <div class="u-header__breadcrumb">
+                    <span class="u-tag">K3RNEL</span>
+                    <span class="u-tag u-tag--sep">//</span>
+                    <span class="u-tag">Network</span>
+                    <span class="u-tag u-tag--sep">//</span>
+                    <span class="u-tag u-tag--active">Services</span>
+                </div>
+                <div class="u-header__status">
+                    <span class="u-pulse-dot"></span>
+                    <span class="u-tag u-tag--active">Uplink Active</span>
+                </div>
+            </div>
+
+            <!-- Headline + Count -->
+            <div class="u-header__foot">
+                <div>
+                    <h1 class="u-headline">
+                        SERVICES<span class="u-headline__accent">_</span>REGISTRY
+                    </h1>
+                    <p class="u-desc">
+                        Certified cybernetic services and neural modifications available in the K3RNEL network.
+                        Filter by category, modality, and price rate.
+                    </p>
+                </div>
+
+                <div class="flex flex-col gap-4">
+                    <!-- Live count (Alineado a la derecha) -->
+                    <div class="u-count-badge self-end">
+                        <span class="u-count-badge__num">{{ totalServices() }}</span>
+                        <span class="u-count-badge__label">Services Found</span>
+                    </div>
+
+                    <!-- Acciones (Alineado a la izquierda por defecto) -->
+                    <div class="u-header__actions self-end">
+                        <a [routerLink]="['/service', 'create']" class="u-btn u-btn--primary">
+                            + Add Service
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════════
+       FILTERS
+  ══════════════════════════════════════════════════════════ -->
+    <div class="u-filters">
+
+        <!-- Search by Service Name / Professional -->
+        <div class="u-field">
+            <label class="u-field__label">// Search_Service</label>
+            <mat-form-field appearance="outline" class="u-mat-field">
+                <input matInput class="mat-input" placeholder="Search service..." [ngModel]="search()"
+                    (ngModelChange)="search.set($event)" />
+                <mat-icon matSuffix class="!text-[#97A0AA]">search</mat-icon>
+            </mat-form-field>
+        </div>
+
+        <!-- Filter by Modality -->
+        <div class="u-field">
+            <label class="u-field__label">// Filter_Modality</label>
+            <mat-form-field appearance="outline" class="u-mat-field">
+                <mat-select class="mat-select" placeholder="All modalities" [ngModel]="mode()"
+                    (ngModelChange)="mode.set($event)">
+                    <mat-option class="mat-option" [value]="null">All modalities</mat-option>
+                    @for (m of ['PRESENTIAL', 'VIRTUAL', 'HYBRID']; track m) {
+                    <mat-option class="mat-option" [value]="m">{{ m }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <!-- Filter by Price -->
+        <div class="u-field">
+            <label class="u-field__label">// Filter_Max_Price</label>
+            <mat-form-field appearance="outline" class="u-mat-field">
+                <input matInput class="mat-input" type="number" placeholder="Enter max price..." [ngModel]="price()"
+                    (ngModelChange)="price.set($event)" />
+            </mat-form-field>
+        </div>
+
+        <!-- Clear -->
+        <button (click)="clearFilters()" class="u-btn u-btn--ghost">
+            ⌫ Clear
+        </button>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+       LOADING
+  ══════════════════════════════════════════════════════════ -->
+    @if (loading()) {
+    <div class="u-state-center">
+        <div class="u-spinner-ring">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <span class="u-tag u-tag--active">Scanning service matrix...</span>
+    </div>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+       ERROR
+  ══════════════════════════════════════════════════════════ -->
+    @else if (error()) {
+    <div class="u-state-error">
+        <span class="u-state-error__icon">⚠</span>
+        <h2 class="u-state-error__title">Network Connection Failed</h2>
+        <p class="u-state-error__msg">{{ error() }}</p>
+        <button (click)="loadServices()" class="u-btn u-btn--primary">
+            Retry Connection
+        </button>
+    </div>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+       EMPTY
+  ══════════════════════════════════════════════════════════ -->
+    @else if (FilterServices().length === 0) {
+    <div class="u-state-center">
+        <span class="u-state-empty__icon">◈</span>
+        <p class="u-state-empty__title">No Services Match Query</p>
+        <p class="u-desc">Adjust filters or clear the search to scan the full network.</p>
+    </div>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+       SERVICE LIST
+  ══════════════════════════════════════════════════════════ -->
+    @else {
+    <ul class="u-grid">
+        @for (service of FilterServices(); track service.id; let idx = $index) {
+        <li class="u-card" [class.u-card--online]="service.state" [class.u-card--offline]="!service.state">
+
+            <!-- Sweep effect on hover -->
+            <div class="u-card__scan"></div>
+
+            <!-- Index -->
+            <span class="u-card__index">{{ (idx + 1).toString().padStart(2, '0') }}</span>
+
+            <!-- 1. NOMBRE & 2. PROFESIONAL -->
+            <div class="u-card__identity">
+                <div class="u-avatar u-avatar--pro">
+                    <span>{{ service.name.charAt(0) }}</span>
+                    <div class="u-avatar__ring"></div>
+                </div>
+                <div style="min-width: 0;">
+                    <h2 class="u-card__name">{{ service.name }}</h2>
+                    <p class="u-card__email">
+                        <span style="color: #97A0AA;">Op:</span> {{ service.professionalProfile.user.name }}
+                    </p>
+                </div>
+            </div>
+
+            <!-- METADATA GRID (3. Categoría, 4. Precio, 5. Modalidad, 6. Estado) -->
+            <div class="u-card__meta">
+
+                <!-- 3. Categoría -->
+                <div class="u-card__field">
+                    <span class="u-card__field-label">Category</span>
+                    <span class="u-card__field-value">
+                        <span class="u-role-pill u-role-pill--pro">
+                            {{ service.category.name || 'Cybernetics' }}
+                        </span>
+                    </span>
+                </div>
+
+                <!-- 4. Precio -->
+                <div class="u-card__field">
+                    <span class="u-card__field-label">Rate / hr</span>
+                    <span class="u-card__field-value" style="color: #C8FF17; font-weight: 700;">
+                        ₡ {{ service.basePrice }}
+                    </span>
+                </div>
+
+                <!-- 5. Modalidad -->
+                <div class="u-card__field">
+                    <span class="u-card__field-label">Modality</span>
+                    <span class="u-card__field-value"
+                        [style.color]="service.mode === 'PRESENTIAL' ? '#C8FF17' : (service.mode === 'VIRTUAL' ? '#00E5FF' : '#D600FF')">
+                        {{ service.mode }}
+                    </span>
+                </div>
+
+                <!-- 6. Estado -->
+                <div class="u-card__field">
+                    <span class="u-card__field-label">Status</span>
+                    <span class="u-card__field-value" [class.u-status--online]="service.state"
+                        [class.u-status--offline]="!service.state">
+                        <span class="u-status__dot"></span>
+                        {{ service.state ? 'AVAILABLE' : 'OFFLINE' }}
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- ACTIONS -->
+            <div class="u-card__actions">
+                <a [routerLink]="['/service', service.id]" class="u-btn u-btn--primary u-btn--sm">
+                    View Service ↗
+                </a>
+
+                <button (click)="toggleState(service.id)"
+                    [title]="service.state ? 'Deactivate Service' : 'Activate Service'" class="u-btn u-btn--icon">
+                    {{ service.state ? '⏸' : '▶' }}
+                </button>
+            </div>
+
+        </li>
+        }
+    </ul>
+    }
+</section>

@@ -1,0 +1,2279 @@
+// ────────────────────────────────────────────────────────────
+// K3RNEL — Users page styles
+// ────────────────────────────────────────────────────────────
+
+$primary: #C8FF17;
+$secondary: #00E5FF;
+$tertiary: #D600FF;
+$bg: #181C20;
+$surface: #111317;
+$panel: #181C20;
+$white: #F5F7FA;
+$muted: #97A0AA;
+$border: #2A3138;
+$danger: #EF4444;
+
+
+// ── Page wrapper ─────────────────────────────────────────────
+.u-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+}
+
+// ── Utility: tags / labels ────────────────────────────────────
+.u-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: $muted;
+    text-transform: uppercase;
+
+    &--sep {
+        color: $border;
+        margin: 0 4px;
+    }
+
+    &--active {
+        color: $primary;
+    }
+}
+
+// ── Page header ───────────────────────────────────────────────
+.u-header {
+    position: relative;
+    background: $surface;
+    border: 1px solid $border;
+    padding: 40px;
+    margin-bottom: 32px;
+    overflow: hidden;
+
+    // Subtle vertical gradient accent on left edge
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+    }
+}
+
+.u-corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: rgba($primary, 0.6);
+    border-style: solid;
+
+    &--tl {
+        top: 10px;
+        left: 10px;
+        border-width: 1px 0 0 1px;
+    }
+
+    &--br {
+        bottom: 10px;
+        right: 10px;
+        border-width: 0 1px 1px 0;
+    }
+}
+
+.u-header__inner {
+    position: relative;
+    z-index: 1;
+}
+
+.u-header__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.u-header__breadcrumb {
+    display: flex;
+    align-items: center;
+}
+
+.u-header__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.u-headline {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: $white;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 16px;
+
+    &__accent {
+        color: $primary;
+        animation: blink 1s step-end infinite;
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.u-header__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    border-top: 1px solid $border;
+}
+
+.u-desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: $muted;
+    line-height: 1.7;
+    max-width: 520px;
+}
+
+// ── Count badge ───────────────────────────────────────────────
+.u-count-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+
+    &__num {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.4rem;
+        font-weight: 900;
+        color: $primary;
+        line-height: 1;
+        text-shadow: 0 0 20px rgba($primary, 0.4);
+    }
+
+    &__label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        color: $muted;
+    }
+}
+
+// ── Pulse dot ─────────────────────────────────────────────────
+.u-pulse-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $primary;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba($primary, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba($primary, 0);
+    }
+}
+
+// ── Filters ───────────────────────────────────────────────────
+.u-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 32px;
+
+    @media (max-width: 700px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.u-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &__label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        color: $muted;
+    }
+
+    &__wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    &__icon {
+        position: absolute;
+        left: 14px;
+        z-index: 2;
+        font-size: 16px;
+        color: $muted;
+        pointer-events: none;
+    }
+}
+
+// Angular Material field overrides — scoped to this page
+.u-mat-field {
+    width: 100%;
+
+    // Outlined border color
+    --mdc-outlined-text-field-outline-color: #{$border};
+    --mdc-outlined-text-field-focus-outline-color: #{$primary};
+    --mdc-outlined-text-field-label-text-color: #{$muted};
+    --mdc-outlined-text-field-input-text-color: #{$white};
+    --mdc-outlined-text-field-container-color: #{$panel};
+    .mat-mdc-text-field-wrapper,
+    .mat-mdc-form-field-flex {
+        background-color: $panel;
+    }
+
+    .mat-mdc-text-field-wrapper {
+        border-radius: 0;
+    }
+
+    .mat-mdc-form-field-infix {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .mat-option{
+        background-color: $surface;
+        padding-left: 8px;
+    }
+    .mat-select {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+    .mat-label {
+        padding-left: 10px !important;
+    }
+    .mat-input{
+        padding-left: 15px !important;
+        padding-right: 10px !important;
+    }
+}
+
+.u-mat-field {
+
+  .mdc-text-field__input,
+  .mat-mdc-input-element {
+    color: $white !important;
+    caret-color: $primary;
+    font-family: inherit;
+  }
+
+  .mdc-text-field__input::placeholder,
+  .mat-mdc-input-element::placeholder {
+    color: $muted !important;
+    opacity: 1 !important;
+    font-family: inherit;
+  }
+
+  .mat-mdc-floating-label {
+    color: $muted !important;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .mat-mdc-select-value-text {
+    color: $white !important;
+  }
+
+  .mat-mdc-select-placeholder {
+    color: $muted !important;
+    opacity: 1 !important;
+  }
+}
+
+// ── Buttons ───────────────────────────────────────────────────
+.u-btn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: box-shadow 0.25s, transform 0.15s, background 0.2s;
+
+    &--primary {
+        background: $primary;
+        color: $bg;
+        padding: 11px 24px;
+        clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.4s;
+        }
+
+        &:hover {
+            box-shadow: 0 0 24px rgba($primary, 0.5);
+            transform: translateY(-1px);
+
+            &::before {
+                transform: translateX(100%);
+            }
+        }
+    }
+
+    &--ghost {
+        background: transparent;
+        color: $secondary;
+        padding: 10px 23px;
+        border: 1px solid $secondary;
+        clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+
+        &:hover {
+            background: rgba($secondary, 0.07);
+            box-shadow: 0 0 16px rgba($secondary, 0.2);
+        }
+    }
+
+    &--sm {
+        font-size: 10px;
+        padding: 8px 16px;
+        clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    }
+
+    &--icon {
+        padding: 8px 12px;
+        font-size: 14px;
+        clip-path: none;
+        border-color: $border;
+        color: $muted;
+
+        &:hover {
+            border-color: $primary;
+            color: $primary;
+            background: rgba($primary, 0.06);
+            box-shadow: none;
+        }
+    }
+}
+
+// ── States: loading / error / empty ──────────────────────────
+.u-state-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 96px 24px;
+    gap: 16px;
+}
+
+.u-state-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 64px 24px;
+    border: 1px solid rgba($danger, 0.3);
+    background: rgba($danger, 0.06);
+    text-align: center;
+
+    &__icon {
+        font-size: 40px;
+        color: $danger;
+    }
+
+    &__title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: $danger;
+        letter-spacing: 0.1em;
+    }
+
+    &__msg {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 13px;
+        color: $muted;
+        max-width: 400px;
+        line-height: 1.7;
+    }
+}
+
+.u-state-empty__icon {
+    font-size: 48px;
+    color: $border;
+    margin-bottom: 8px;
+}
+
+.u-state-empty__title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: $muted;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+}
+
+// ── Spinner ───────────────────────────────────────────────────
+.u-spinner-ring {
+    position: relative;
+    width: 56px;
+    height: 56px;
+
+    div {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 2px solid transparent;
+        border-top-color: $primary;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+
+        &:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            border-top-color: $secondary;
+            animation-delay: -0.25s;
+        }
+
+        &:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border-top-color: $tertiary;
+            animation-delay: -0.5s;
+        }
+
+        &:nth-child(4) {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            border-top-color: $primary;
+            animation-delay: -0.75s;
+        }
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// ── User grid ─────────────────────────────────────────────────
+.u-grid {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px; // tight stack — feels like a HUD list
+}
+
+// ── User card ─────────────────────────────────────────────────
+.u-card {
+    position: relative;
+    background: $panel;
+    border: 1px solid $border;
+    border-left: 3px solid $border;
+    display: grid;
+    grid-template-columns: 40px 1fr auto auto;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 24px;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+
+    &:hover {
+        transform: translateX(4px);
+        border-color: rgba($primary, 0.35);
+        box-shadow: 0 0 28px rgba($primary, 0.08), inset 0 0 40px rgba($primary, 0.02);
+
+        .u-card__scan {
+            transform: translateX(110%);
+        }
+    }
+
+    // Online: green left bar
+    &--online {
+        border-left-color: rgba($primary, 0.5);
+    }
+
+    // Offline: muted left bar + dimmed
+    &--offline {
+        border-left-color: rgba($muted, 0.2);
+        opacity: 0.65;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 800px) {
+        grid-template-columns: 32px 1fr;
+        grid-template-rows: auto auto;
+
+        .u-card__meta {
+            grid-column: 1 / -1;
+            padding-top: 12px;
+            border-top: 1px solid $border;
+        }
+
+        .u-card__actions {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+// Sweep line
+.u-card__scan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba($primary, 0.06), transparent);
+    transform: translateX(-110%);
+    transition: transform 0.55s ease;
+    pointer-events: none;
+}
+
+.u-card__index {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: $border;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+}
+
+// ── Identity block ────────────────────────────────────────────
+.u-card__identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.u-avatar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: $surface;
+    border: 1px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: $muted;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    transition: color 0.25s;
+
+    &__ring {
+        position: absolute;
+        inset: -4px;
+        border: 1px solid transparent;
+        clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+        transition: border-color 0.25s;
+    }
+
+    &--admin {
+        color: $tertiary;
+        border-color: rgba($tertiary, 0.3);
+
+        .u-avatar__ring {
+            border-color: rgba($tertiary, 0.15);
+        }
+    }
+
+    &--pro {
+        color: $secondary;
+        border-color: rgba($secondary, 0.3);
+
+        .u-avatar__ring {
+            border-color: rgba($secondary, 0.15);
+        }
+    }
+}
+
+.u-card:hover .u-avatar {
+    color: $primary;
+    border-color: rgba($primary, 0.4);
+
+    .u-avatar__ring {
+        border-color: rgba($primary, 0.2);
+    }
+}
+
+.u-card__name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: $white;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.u-card__email {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $muted;
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+// ── Meta block ────────────────────────────────────────────────
+.u-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.u-card__field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    &-label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 9px;
+        letter-spacing: 0.16em;
+        color: $border;
+        text-transform: uppercase;
+    }
+
+    &-value {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 12px;
+        color: $white;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+}
+
+// ── Role pills ────────────────────────────────────────────────
+.u-role-pill {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 4px 10px;
+    border: 1px solid $border;
+    color: $muted;
+    white-space: nowrap;
+
+    &--admin {
+        color: $tertiary;
+        border-color: rgba($tertiary, 0.4);
+        background: rgba($tertiary, 0.07);
+    }
+
+    &--pro {
+        color: $secondary;
+        border-color: rgba($secondary, 0.4);
+        background: rgba($secondary, 0.07);
+    }
+
+    &--user {
+        color: $muted;
+        border-color: $border;
+        background: transparent;
+    }
+}
+
+// ── Status inline ─────────────────────────────────────────────
+.u-status--online {
+    color: $primary;
+}
+
+.u-status--offline {
+    color: $muted;
+}
+
+.u-status__dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+
+    .u-status--online & {
+        animation: pulse-dot 2s ease-in-out infinite;
+    }
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba($primary, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba($primary, 0);
+    }
+}
+
+// ── Actions ───────────────────────────────────────────────────
+.u-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}// ────────────────────────────────────────────────────────────
+// K3RNEL — Users page styles
+// ────────────────────────────────────────────────────────────
+
+$primary: #C8FF17;
+$secondary: #00E5FF;
+$tertiary: #D600FF;
+$bg: #181C20;
+$surface: #111317;
+$panel: #181C20;
+$white: #F5F7FA;
+$muted: #97A0AA;
+$border: #2A3138;
+$danger: #EF4444;
+
+
+// ── Page wrapper ─────────────────────────────────────────────
+.u-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+}
+
+// ── Utility: tags / labels ────────────────────────────────────
+.u-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: $muted;
+    text-transform: uppercase;
+
+    &--sep {
+        color: $border;
+        margin: 0 4px;
+    }
+
+    &--active {
+        color: $primary;
+    }
+}
+
+// ── Page header ───────────────────────────────────────────────
+.u-header {
+    position: relative;
+    background: $surface;
+    border: 1px solid $border;
+    padding: 40px;
+    margin-bottom: 32px;
+    overflow: hidden;
+
+    // Subtle vertical gradient accent on left edge
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+    }
+}
+
+.u-corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: rgba($primary, 0.6);
+    border-style: solid;
+
+    &--tl {
+        top: 10px;
+        left: 10px;
+        border-width: 1px 0 0 1px;
+    }
+
+    &--br {
+        bottom: 10px;
+        right: 10px;
+        border-width: 0 1px 1px 0;
+    }
+}
+
+.u-header__inner {
+    position: relative;
+    z-index: 1;
+}
+
+.u-header__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.u-header__breadcrumb {
+    display: flex;
+    align-items: center;
+}
+
+.u-header__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.u-headline {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: $white;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 16px;
+
+    &__accent {
+        color: $primary;
+        animation: blink 1s step-end infinite;
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.u-header__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    border-top: 1px solid $border;
+}
+
+.u-desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: $muted;
+    line-height: 1.7;
+    max-width: 520px;
+}
+
+// ── Count badge ───────────────────────────────────────────────
+.u-count-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+
+    &__num {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.4rem;
+        font-weight: 900;
+        color: $primary;
+        line-height: 1;
+        text-shadow: 0 0 20px rgba($primary, 0.4);
+    }
+
+    &__label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        color: $muted;
+    }
+}
+
+// ── Pulse dot ─────────────────────────────────────────────────
+.u-pulse-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $primary;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba($primary, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba($primary, 0);
+    }
+}
+
+// ── Filters ───────────────────────────────────────────────────
+.u-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 32px;
+
+    @media (max-width: 700px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.u-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &__label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        color: $muted;
+    }
+
+    &__wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    &__icon {
+        position: absolute;
+        left: 14px;
+        z-index: 2;
+        font-size: 16px;
+        color: $muted;
+        pointer-events: none;
+    }
+}
+
+// Angular Material field overrides — scoped to this page
+.u-mat-field {
+    width: 100%;
+
+    // Outlined border color
+    --mdc-outlined-text-field-outline-color: #{$border};
+    --mdc-outlined-text-field-focus-outline-color: #{$primary};
+    --mdc-outlined-text-field-label-text-color: #{$muted};
+    --mdc-outlined-text-field-input-text-color: #{$white};
+    --mdc-outlined-text-field-container-color: #{$panel};
+    .mat-mdc-text-field-wrapper,
+    .mat-mdc-form-field-flex {
+        background-color: $panel;
+    }
+
+    .mat-mdc-text-field-wrapper {
+        border-radius: 0;
+    }
+
+    .mat-mdc-form-field-infix {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+
+    .mat-option{
+        background-color: $surface;
+        padding-left: 8px;
+    }
+    .mat-select {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+    .mat-label {
+        padding-left: 10px !important;
+    }
+    .mat-input{
+        padding-left: 15px !important;
+        padding-right: 10px !important;
+    }
+}
+
+.u-mat-field {
+
+  .mdc-text-field__input,
+  .mat-mdc-input-element {
+    color: $white !important;
+    caret-color: $primary;
+    font-family: inherit;
+  }
+
+  .mdc-text-field__input::placeholder,
+  .mat-mdc-input-element::placeholder {
+    color: $muted !important;
+    opacity: 1 !important;
+    font-family: inherit;
+  }
+
+  .mat-mdc-floating-label {
+    color: $muted !important;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .mat-mdc-select-value-text {
+    color: $white !important;
+  }
+
+  .mat-mdc-select-placeholder {
+    color: $muted !important;
+    opacity: 1 !important;
+  }
+}
+
+// ── Buttons ───────────────────────────────────────────────────
+.u-btn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: box-shadow 0.25s, transform 0.15s, background 0.2s;
+
+    &--primary {
+        background: $primary;
+        color: $bg;
+        padding: 11px 24px;
+        clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.4s;
+        }
+
+        &:hover {
+            box-shadow: 0 0 24px rgba($primary, 0.5);
+            transform: translateY(-1px);
+
+            &::before {
+                transform: translateX(100%);
+            }
+        }
+    }
+
+    &--ghost {
+        background: transparent;
+        color: $secondary;
+        padding: 10px 23px;
+        border: 1px solid $secondary;
+        clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+
+        &:hover {
+            background: rgba($secondary, 0.07);
+            box-shadow: 0 0 16px rgba($secondary, 0.2);
+        }
+    }
+
+    &--sm {
+        font-size: 10px;
+        padding: 8px 16px;
+        clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    }
+
+    &--icon {
+        padding: 8px 12px;
+        font-size: 14px;
+        clip-path: none;
+        border-color: $border;
+        color: $muted;
+
+        &:hover {
+            border-color: $primary;
+            color: $primary;
+            background: rgba($primary, 0.06);
+            box-shadow: none;
+        }
+    }
+}
+
+// ── States: loading / error / empty ──────────────────────────
+.u-state-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 96px 24px;
+    gap: 16px;
+}
+
+.u-state-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 64px 24px;
+    border: 1px solid rgba($danger, 0.3);
+    background: rgba($danger, 0.06);
+    text-align: center;
+
+    &__icon {
+        font-size: 40px;
+        color: $danger;
+    }
+
+    &__title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: $danger;
+        letter-spacing: 0.1em;
+    }
+
+    &__msg {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 13px;
+        color: $muted;
+        max-width: 400px;
+        line-height: 1.7;
+    }
+}
+
+.u-state-empty__icon {
+    font-size: 48px;
+    color: $border;
+    margin-bottom: 8px;
+}
+
+.u-state-empty__title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: $muted;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+}
+
+// ── Spinner ───────────────────────────────────────────────────
+.u-spinner-ring {
+    position: relative;
+    width: 56px;
+    height: 56px;
+
+    div {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 2px solid transparent;
+        border-top-color: $primary;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+
+        &:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            border-top-color: $secondary;
+            animation-delay: -0.25s;
+        }
+
+        &:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border-top-color: $tertiary;
+            animation-delay: -0.5s;
+        }
+
+        &:nth-child(4) {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            border-top-color: $primary;
+            animation-delay: -0.75s;
+        }
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// ── User grid ─────────────────────────────────────────────────
+.u-grid {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px; // tight stack — feels like a HUD list
+}
+
+// ── User card ─────────────────────────────────────────────────
+.u-card {
+    position: relative;
+    background: $panel;
+    border: 1px solid $border;
+    border-left: 3px solid $border;
+    display: grid;
+    grid-template-columns: 40px 1fr auto auto;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 24px;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+
+    &:hover {
+        transform: translateX(4px);
+        border-color: rgba($primary, 0.35);
+        box-shadow: 0 0 28px rgba($primary, 0.08), inset 0 0 40px rgba($primary, 0.02);
+
+        .u-card__scan {
+            transform: translateX(110%);
+        }
+    }
+
+    // Online: green left bar
+    &--online {
+        border-left-color: rgba($primary, 0.5);
+    }
+
+    // Offline: muted left bar + dimmed
+    &--offline {
+        border-left-color: rgba($muted, 0.2);
+        opacity: 0.65;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 800px) {
+        grid-template-columns: 32px 1fr;
+        grid-template-rows: auto auto;
+
+        .u-card__meta {
+            grid-column: 1 / -1;
+            padding-top: 12px;
+            border-top: 1px solid $border;
+        }
+
+        .u-card__actions {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+// Sweep line
+.u-card__scan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba($primary, 0.06), transparent);
+    transform: translateX(-110%);
+    transition: transform 0.55s ease;
+    pointer-events: none;
+}
+
+.u-card__index {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: $border;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+}
+
+// ── Identity block ────────────────────────────────────────────
+.u-card__identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.u-avatar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: $surface;
+    border: 1px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: $muted;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    transition: color 0.25s;
+
+    &__ring {
+        position: absolute;
+        inset: -4px;
+        border: 1px solid transparent;
+        clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+        transition: border-color 0.25s;
+    }
+
+    &--admin {
+        color: $tertiary;
+        border-color: rgba($tertiary, 0.3);
+
+        .u-avatar__ring {
+            border-color: rgba($tertiary, 0.15);
+        }
+    }
+
+    &--pro {
+        color: $secondary;
+        border-color: rgba($secondary, 0.3);
+
+        .u-avatar__ring {
+            border-color: rgba($secondary, 0.15);
+        }
+    }
+}
+
+.u-card:hover .u-avatar {
+    color: $primary;
+    border-color: rgba($primary, 0.4);
+
+    .u-avatar__ring {
+        border-color: rgba($primary, 0.2);
+    }
+}
+
+.u-card__name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: $white;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.u-card__email {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $muted;
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+// ── Meta block ────────────────────────────────────────────────
+.u-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.u-card__field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    &-label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 9px;
+        letter-spacing: 0.16em;
+        color: $border;
+        text-transform: uppercase;
+    }
+
+    &-value {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 12px;
+        color: $white;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+}
+
+// ── Role pills ────────────────────────────────────────────────
+.u-role-pill {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 4px 10px;
+    border: 1px solid $border;
+    color: $muted;
+    white-space: nowrap;
+
+    &--admin {
+        color: $tertiary;
+        border-color: rgba($tertiary, 0.4);
+        background: rgba($tertiary, 0.07);
+    }
+
+    &--pro {
+        color: $secondary;
+        border-color: rgba($secondary, 0.4);
+        background: rgba($secondary, 0.07);
+    }
+
+    &--user {
+        color: $muted;
+        border-color: $border;
+        background: transparent;
+    }
+}
+
+// ── Status inline ─────────────────────────────────────────────
+.u-status--online {
+    color: $primary;
+}
+
+.u-status--offline {
+    color: $muted;
+}
+
+.u-status__dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+
+    .u-status--online & {
+        animation: pulse-dot 2s ease-in-out infinite;
+    }
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba($primary, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba($primary, 0);
+    }
+}
+
+// ── Actions ───────────────────────────────────────────────────
+.u-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}// ────────────────────────────────────────────────────────────
+// K3RNEL — Users page styles
+// ────────────────────────────────────────────────────────────
+
+$primary: #C8FF17;
+$secondary: #00E5FF;
+$tertiary: #D600FF;
+$bg: #181C20;
+$surface: #111317;
+$panel: #181C20;
+$white: #F5F7FA;
+$muted: #97A0AA;
+$border: #2A3138;
+$danger: #EF4444;
+
+
+// ── Page wrapper ─────────────────────────────────────────────
+.u-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 24px 96px;
+}
+
+// ── Utility: tags / labels ────────────────────────────────────
+.u-tag {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: $muted;
+    text-transform: uppercase;
+
+    &--sep {
+        color: $border;
+        margin: 0 4px;
+    }
+
+    &--active {
+        color: $primary;
+    }
+}
+
+// ── Page header ───────────────────────────────────────────────
+.u-header {
+    position: relative;
+    background: $surface;
+    border: 1px solid $border;
+    padding: 40px;
+    margin-bottom: 32px;
+    overflow: hidden;
+
+    // Subtle vertical gradient accent on left edge
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 3px;
+        background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+    }
+}
+
+.u-corner {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: rgba($primary, 0.6);
+    border-style: solid;
+
+    &--tl {
+        top: 10px;
+        left: 10px;
+        border-width: 1px 0 0 1px;
+    }
+
+    &--br {
+        bottom: 10px;
+        right: 10px;
+        border-width: 0 1px 1px 0;
+    }
+}
+
+.u-header__inner {
+    position: relative;
+    z-index: 1;
+}
+
+.u-header__meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.u-header__breadcrumb {
+    display: flex;
+    align-items: center;
+}
+
+.u-header__status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.u-headline {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 900;
+    color: $white;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1;
+    margin-bottom: 16px;
+
+    &__accent {
+        color: $primary;
+        animation: blink 1s step-end infinite;
+    }
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+.u-header__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 20px;
+    border-top: 1px solid $border;
+}
+
+.u-desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: $muted;
+    line-height: 1.7;
+    max-width: 520px;
+}
+
+// ── Count badge ───────────────────────────────────────────────
+.u-count-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+
+    &__num {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 2.4rem;
+        font-weight: 900;
+        color: $primary;
+        line-height: 1;
+        text-shadow: 0 0 20px rgba($primary, 0.4);
+    }
+
+    &__label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.18em;
+        color: $muted;
+    }
+}
+
+// ── Pulse dot ─────────────────────────────────────────────────
+.u-pulse-dot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: $primary;
+    animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba($primary, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 0 5px rgba($primary, 0);
+    }
+}
+
+// ── Filters ───────────────────────────────────────────────────
+.u-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 16px;
+    align-items: end;
+    margin-bottom: 32px;
+
+    @media (max-width: 700px) {
+        grid-template-columns: 1fr;
+    }
+}
+
+.u-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    &__label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 10px;
+        letter-spacing: 0.16em;
+        color: $muted;
+    }
+
+    &__wrap {
+        position: relative;
+        display: flex;
+        align-items: center;
+    }
+
+    &__icon {
+        position: absolute;
+        left: 14px;
+        z-index: 2;
+        font-size: 16px;
+        color: $muted;
+        pointer-events: none;
+    }
+}
+
+// Angular Material field overrides — scoped to this page
+.u-mat-field {
+    width: 100%;
+
+    // Outlined border color
+    --mdc-outlined-text-field-outline-color: #{$border};
+    --mdc-outlined-text-field-focus-outline-color: #{$primary};
+    --mdc-outlined-text-field-label-text-color: #{$muted};
+    --mdc-outlined-text-field-input-text-color: #{$white};
+    --mdc-outlined-text-field-container-color: #{$panel};
+    .mat-mdc-text-field-wrapper,
+    .mat-mdc-form-field-flex {
+        background-color: $panel;
+    }
+
+    .mat-mdc-text-field-wrapper {
+        border-radius: 0;
+    }
+
+    .mat-mdc-form-field-infix {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+    }
+    .mat-option{
+        background-color: $surface;
+        padding-left: 8px;
+        font-family: 'Share Tech Mono', monospace;
+    }
+    font-family: 'Share Tech Mono', monospace;
+    .mat-select {
+        padding-left: 10px !important;
+        padding-right: 10px !important;
+    }
+    .mat-label {
+        padding-left: 10px !important;
+    }
+    .mat-input{
+        padding-left: 15px !important;
+        padding-right: 10px !important;
+    }
+}
+
+.u-mat-field {
+
+  .mdc-text-field__input,
+  .mat-mdc-input-element {
+    color: $white !important;
+    caret-color: $primary;
+    font-family: inherit;
+  }
+
+  .mdc-text-field__input::placeholder,
+  .mat-mdc-input-element::placeholder {
+    color: $muted !important;
+    opacity: 1 !important;
+    font-family: inherit;
+  }
+
+  .mat-mdc-floating-label {
+    color: $muted !important;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .mat-mdc-select-value-text {
+    color: $white !important;
+  }
+
+  .mat-mdc-select-placeholder {
+    color: $muted !important;
+    opacity: 1 !important;
+  }
+}
+
+// ── Buttons ───────────────────────────────────────────────────
+.u-btn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    transition: box-shadow 0.25s, transform 0.15s, background 0.2s;
+
+    &--primary {
+        background: $primary;
+        color: $bg;
+        padding: 11px 24px;
+        clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+        position: relative;
+        overflow: hidden;
+
+        &::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.25), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.4s;
+        }
+
+        &:hover {
+            box-shadow: 0 0 24px rgba($primary, 0.5);
+            transform: translateY(-1px);
+
+            &::before {
+                transform: translateX(100%);
+            }
+        }
+    }
+
+    &--ghost {
+        background: transparent;
+        color: $secondary;
+        padding: 10px 23px;
+        border: 1px solid $secondary;
+        clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+
+        &:hover {
+            background: rgba($secondary, 0.07);
+            box-shadow: 0 0 16px rgba($secondary, 0.2);
+        }
+    }
+
+    &--sm {
+        font-size: 10px;
+        padding: 8px 16px;
+        clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    }
+
+    &--icon {
+        padding: 8px 12px;
+        font-size: 14px;
+        clip-path: none;
+        border-color: $border;
+        color: $muted;
+
+        &:hover {
+            border-color: $primary;
+            color: $primary;
+            background: rgba($primary, 0.06);
+            box-shadow: none;
+        }
+    }
+}
+
+// ── States: loading / error / empty ──────────────────────────
+.u-state-center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 96px 24px;
+    gap: 16px;
+}
+
+.u-state-error {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 64px 24px;
+    border: 1px solid rgba($danger, 0.3);
+    background: rgba($danger, 0.06);
+    text-align: center;
+
+    &__icon {
+        font-size: 40px;
+        color: $danger;
+    }
+
+    &__title {
+        font-family: 'Orbitron', sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: $danger;
+        letter-spacing: 0.1em;
+    }
+
+    &__msg {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 13px;
+        color: $muted;
+        max-width: 400px;
+        line-height: 1.7;
+    }
+}
+
+.u-state-empty__icon {
+    font-size: 48px;
+    color: $border;
+    margin-bottom: 8px;
+}
+
+.u-state-empty__title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: $muted;
+    letter-spacing: 0.1em;
+    margin-bottom: 8px;
+}
+
+// ── Spinner ───────────────────────────────────────────────────
+.u-spinner-ring {
+    position: relative;
+    width: 56px;
+    height: 56px;
+
+    div {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border: 2px solid transparent;
+        border-top-color: $primary;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+
+        &:nth-child(2) {
+            width: 80%;
+            height: 80%;
+            top: 10%;
+            left: 10%;
+            border-top-color: $secondary;
+            animation-delay: -0.25s;
+        }
+
+        &:nth-child(3) {
+            width: 60%;
+            height: 60%;
+            top: 20%;
+            left: 20%;
+            border-top-color: $tertiary;
+            animation-delay: -0.5s;
+        }
+
+        &:nth-child(4) {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            border-top-color: $primary;
+            animation-delay: -0.75s;
+        }
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+// ── User grid ─────────────────────────────────────────────────
+.u-grid {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px; // tight stack — feels like a HUD list
+}
+
+// ── User card ─────────────────────────────────────────────────
+.u-card {
+    position: relative;
+    background: $panel;
+    border: 1px solid $border;
+    border-left: 3px solid $border;
+    display: grid;
+    grid-template-columns: 40px 1fr auto auto;
+    align-items: center;
+    gap: 24px;
+    padding: 20px 24px;
+    overflow: hidden;
+    transition: border-color 0.25s, box-shadow 0.25s, transform 0.2s;
+
+    &:hover {
+        transform: translateX(4px);
+        border-color: rgba($primary, 0.35);
+        box-shadow: 0 0 28px rgba($primary, 0.08), inset 0 0 40px rgba($primary, 0.02);
+
+        .u-card__scan {
+            transform: translateX(110%);
+        }
+    }
+
+    // Online: green left bar
+    &--online {
+        border-left-color: rgba($primary, 0.5);
+    }
+
+    // Offline: muted left bar + dimmed
+    &--offline {
+        border-left-color: rgba($muted, 0.2);
+        opacity: 0.65;
+
+        &:hover {
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 800px) {
+        grid-template-columns: 32px 1fr;
+        grid-template-rows: auto auto;
+
+        .u-card__meta {
+            grid-column: 1 / -1;
+            padding-top: 12px;
+            border-top: 1px solid $border;
+        }
+
+        .u-card__actions {
+            grid-column: 1 / -1;
+        }
+    }
+}
+
+// Sweep line
+.u-card__scan {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent, rgba($primary, 0.06), transparent);
+    transform: translateX(-110%);
+    transition: transform 0.55s ease;
+    pointer-events: none;
+}
+
+.u-card__index {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: $border;
+    letter-spacing: 0.08em;
+    flex-shrink: 0;
+}
+
+// ── Identity block ────────────────────────────────────────────
+.u-card__identity {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+}
+
+.u-avatar {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    background: $surface;
+    border: 1px solid $border;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 18px;
+    color: $muted;
+    position: relative;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    transition: color 0.25s;
+
+    &__ring {
+        position: absolute;
+        inset: -4px;
+        border: 1px solid transparent;
+        clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+        transition: border-color 0.25s;
+    }
+
+    &--admin {
+        color: $tertiary;
+        border-color: rgba($tertiary, 0.3);
+
+        .u-avatar__ring {
+            border-color: rgba($tertiary, 0.15);
+        }
+    }
+
+    &--pro {
+        color: $secondary;
+        border-color: rgba($secondary, 0.3);
+
+        .u-avatar__ring {
+            border-color: rgba($secondary, 0.15);
+        }
+    }
+}
+
+.u-card:hover .u-avatar {
+    color: $primary;
+    border-color: rgba($primary, 0.4);
+
+    .u-avatar__ring {
+        border-color: rgba($primary, 0.2);
+    }
+}
+
+.u-card__name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: $white;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.u-card__email {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $muted;
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+// ── Meta block ────────────────────────────────────────────────
+.u-card__meta {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex-wrap: wrap;
+}
+
+.u-card__field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    &-label {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 9px;
+        letter-spacing: 0.16em;
+        color: $border;
+        text-transform: uppercase;
+    }
+
+    &-value {
+        font-family: 'Share Tech Mono', monospace;
+        font-size: 12px;
+        color: $white;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+}
+
+// ── Role pills ────────────────────────────────────────────────
+.u-role-pill {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    padding: 4px 10px;
+    border: 1px solid $border;
+    color: $muted;
+    white-space: nowrap;
+
+    &--admin {
+        color: $tertiary;
+        border-color: rgba($tertiary, 0.4);
+        background: rgba($tertiary, 0.07);
+    }
+
+    &--pro {
+        color: $secondary;
+        border-color: rgba($secondary, 0.4);
+        background: rgba($secondary, 0.07);
+    }
+
+    &--user {
+        color: $muted;
+        border-color: $border;
+        background: transparent;
+    }
+}
+
+// ── Status inline ─────────────────────────────────────────────
+.u-status--online {
+    color: $primary;
+}
+
+.u-status--offline {
+    color: $muted;
+}
+
+.u-status__dot {
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+
+    .u-status--online & {
+        animation: pulse-dot 2s ease-in-out infinite;
+    }
+}
+
+@keyframes pulse-dot {
+
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba($primary, 0.6);
+    }
+
+    50% {
+        box-shadow: 0 0 0 4px rgba($primary, 0);
+    }
+}
+
+// ── Actions ───────────────────────────────────────────────────
+.u-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}

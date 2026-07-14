@@ -1,0 +1,280 @@
+<div class="min-h-screen bg-[#08090B] px-6 py-10 md:px-10 space-y-6">
+
+    <!-- ══════════════════════════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════════════════════════ -->
+    <header class="relative overflow-hidden border border-[#2A3138] bg-[#111317] p-8">
+        <div class="absolute inset-y-0 left-0 w-[3px] bg-gradient-to-b from-transparent via-[#C8FF17] to-transparent">
+        </div>
+        <div class="absolute left-2.5 top-2.5 h-3 w-3 border-l border-t border-[#C8FF17]/60"></div>
+        <div class="absolute bottom-2.5 right-2.5 h-3 w-3 border-b border-r border-[#C8FF17]/60"></div>
+        <div class="pointer-events-none absolute -right-10 -top-10 h-48 w-48 rounded-full bg-[#C8FF17]/4 blur-3xl">
+        </div>
+
+        <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em]">
+                <span class="text-[#97A0AA]">K3RNEL</span>
+                <span class="mx-1 text-[#2A3138]">//</span>
+                <span class="text-[#97A0AA]">Service Registry</span>
+                <span class="mx-1 text-[#2A3138]">//</span>
+                <span class="text-[#C8FF17]">{{ isEdit() ? 'Edit Service' : 'Create Service' }}</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#C8FF17]"></span>
+                <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-[#C8FF17]">
+                    {{ isEdit() ? 'Patching Record' : 'Awaiting Input' }}
+                </span>
+            </div>
+        </div>
+
+        <h1 class="font-[Orbitron,sans-serif] text-3xl font-black uppercase tracking-wider text-[#F5F7FA] md:text-4xl">
+            {{ isEdit() ? 'Update' : 'Create' }} Service<span class="animate-pulse text-[#C8FF17]">_</span>
+        </h1>
+        <p class="mt-3 max-w-lg border-l-2 border-[#2A3138] pl-4 font-mono text-[13px] leading-relaxed text-[#97A0AA]">
+            {{ isEdit() ? 'Modify an existing professional service in the K3RNEL network.' : 'Register a new service available for augmentation operators.' }}
+        </p>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════════
+       TWO-COLUMN LAYOUT: form left, specialty list right
+  ══════════════════════════════════════════════════════════ -->
+    <div class="grid gap-6 xl:grid-cols-[1fr_380px]">
+
+        <!-- ════ LEFT: SERVICE CONFIGURATION ════ -->
+        <section class="relative overflow-hidden border border-[#2A3138] bg-[#181C20] p-8">
+            <div class="absolute inset-y-0 left-0 w-[2px] bg-[#00E5FF]/40"></div>
+
+            <h2 class="mb-8 font-[Orbitron,sans-serif] text-[13px] font-bold uppercase tracking-[0.12em] text-[#00E5FF]">
+                Service Configuration
+            </h2>
+
+            <div class="grid gap-6 md:grid-cols-2">
+
+                <!-- PROFESSIONAL SELECTOR -->
+                <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
+                    <mat-label>Assigned Professional</mat-label>
+                    <mat-icon matPrefix>badge</mat-icon>
+                    <mat-select [formField]="serviceForm.idProfessional">
+                        @for (prof of professionals(); track prof.id) {
+                        <mat-option class="mat-option" [value]="prof.id">
+                            {{ prof.user.name }}
+                            @if (prof.title) {
+                            <span class="text-[#97A0AA] text-[11px]"> — {{ prof.title }}</span>
+                            }
+                        </mat-option>
+                        }
+                    </mat-select>
+                    @if (serviceForm.idProfessional().touched() && serviceForm.idProfessional().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ serviceForm.idProfessional().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- NAME -->
+                <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
+                    <mat-label>Service Name</mat-label>
+                    <mat-icon matPrefix>medical_services</mat-icon>
+                    <input matInput [formField]="serviceForm.name">
+                    @if (serviceForm.name().touched() && serviceForm.name().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ serviceForm.name().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- DESCRIPTION -->
+                <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
+                    <mat-label>Description</mat-label>
+                    <mat-icon matPrefix>description</mat-icon>
+                    <textarea matInput rows="4" [formField]="serviceForm.description"></textarea>
+                    @if (serviceForm.description().touched() && serviceForm.description().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ serviceForm.description().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- BASE PRICE -->
+                <mat-form-field appearance="outline" class="u-mat-field">
+                    <mat-label>Base Price</mat-label>
+                    <span matTextPrefix class="pl-3 font-mono text-[#97A0AA]">₡&nbsp;</span>
+                    <input matInput type="number" placeholder="0.00" [formField]="serviceForm.basePrice">
+                    @if (serviceForm.basePrice().touched() && serviceForm.basePrice().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ serviceForm.basePrice().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- MODE -->
+                <mat-form-field appearance="outline" class="u-mat-field">
+                    <mat-label>Modality</mat-label>
+                    <mat-icon matPrefix>tune</mat-icon>
+                    <mat-select [formField]="serviceForm.mode">
+                        <mat-option class="mat-option" value="PRESENTIAL">PRESENTIAL</mat-option>
+                        <mat-option class="mat-option" value="VIRTUAL">VIRTUAL</mat-option>
+                        <mat-option class="mat-option" value="HYBRID">HYBRID</mat-option>
+                    </mat-select>
+                    @if (serviceForm.mode().touched() && serviceForm.mode().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ serviceForm.mode().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- CATEGORY -->
+                <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
+                    <mat-label>Category</mat-label>
+                    <mat-icon matPrefix>category</mat-icon>
+                    <mat-select [formField]="serviceForm.categoryId">
+                        @for (category of categories(); track category.id) {
+                        @if (category.state) {
+                        <mat-option class="mat-option" [value]="category.id">
+                            {{ category.name }}
+                        </mat-option>
+                        }
+                        }
+                    </mat-select>
+                    @if (serviceForm.categoryId().touched() && serviceForm.categoryId().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ serviceForm.categoryId().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+
+                <!-- SPECIALTIES SELECTOR -->
+                <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
+                    <mat-label>Add Specialty</mat-label>
+                    <mat-icon matPrefix>psychology</mat-icon>
+
+                    <mat-select [formField]="serviceForm.specialties" multiple [compareWith]="compareSpecialties">
+                        @for (specialty of specialties(); track specialty.id) {
+                        <mat-option class="mat-option" [value]="{ specialtyId: specialty.id }">
+                            {{ specialty.name }}
+                        </mat-option>
+                        }
+                    </mat-select>
+
+                    @if (serviceForm.specialties().touched() && serviceForm.specialties().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ serviceForm.specialties().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+            </div>
+        </section>
+
+        <!-- ════ RIGHT: SPECIALTY LIST ════ -->
+        <aside class="flex flex-col gap-4">
+
+            <!-- Selected specialties panel -->
+            <section class="relative flex flex-col overflow-hidden border border-[#2A3138] bg-[#181C20]">
+                <div class="absolute inset-y-0 left-0 w-[2px] bg-[#D600FF]/40"></div>
+
+                <!-- Panel header -->
+                <div class="flex items-center justify-between border-b border-[#2A3138] px-6 py-4">
+                    <h2 class="font-[Orbitron,sans-serif] text-[12px] font-bold uppercase tracking-[0.12em] text-[#D600FF]">
+                        Assigned Specialties
+                    </h2>
+                    <!-- Counter badge -->
+                    <span class="font-[Orbitron,sans-serif] text-[11px] font-black text-[#D600FF] [text-shadow:0_0_10px_rgba(214,0,255,0.4)]">
+                        {{ serviceModel().specialties.length }}
+                        <span class="font-mono text-[9px] font-normal text-[#97A0AA]">/ {{ specialties().length }}</span>
+                    </span>
+                </div>
+
+                <!-- Empty state -->
+                @if (serviceModel().specialties.length === 0) {
+                <div class="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
+                    <span class="text-4xl text-[#2A3138]">◈</span>
+                    <p class="font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-widest text-[#97A0AA]">
+                        No Specialties Assigned
+                    </p>
+                    <p class="font-mono text-[11px] leading-relaxed text-[#2A3138]">
+                        Select specialties from the dropdown to assign them to this service.
+                    </p>
+                </div>
+                }
+
+                <!-- Specialty tags -->
+                @else {
+                <ul class="flex flex-col gap-px bg-[#2A3138] p-0 m-0 list-none">
+                    @for (item of serviceModel().specialties; track item.specialtyId) {
+                    <li class="group flex items-center justify-between bg-[#181C20] px-5 py-3 transition-colors hover:bg-[#1c2128]">
+
+                        <div class="flex items-center gap-3 min-w-0">
+                            <span class="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#D600FF] animate-pulse"></span>
+                            <span class="truncate font-mono text-[12px] text-[#F5F7FA]">
+                                {{ getSpecialtyName(item) }}
+                            </span>
+                        </div>
+
+                        <button type="button" 
+                                (click)="serviceModel.set({ ...serviceModel(), specialties: serviceModel().specialties.filter(s => s.specialtyId !== item.specialtyId) })" 
+                                title="Remove specialty" 
+                                class="ml-3 shrink-0 cursor-pointer border border-transparent bg-transparent p-1 font-mono text-[11px] text-[#2A3138] transition-all hover:border-red-500/40 hover:text-red-400">
+                            ✕
+                        </button>
+                    </li>
+                    }
+                </ul>
+
+                <!-- Clear all -->
+                <button type="button" 
+                        (click)="serviceModel.set({ ...serviceModel(), specialties: [] })" 
+                        class="w-full cursor-pointer border-t border-[#2A3138] bg-transparent px-5 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[#97A0AA] transition-all hover:bg-red-500/6 hover:text-red-400">
+                    ✕ Clear all specialties
+                </button>
+                }
+
+            </section>
+
+            <!-- Info box -->
+            <div class="border border-[#2A3138] bg-[#111317] px-5 py-4">
+                <p class="font-mono text-[11px] leading-relaxed text-[#2A3138]">
+                    <span class="text-[#97A0AA]">// INFO</span><br />
+                    Specialties define the operator skills required for this service.
+                    They are used by clients to filter and discover services.
+                </p>
+            </div>
+
+        </aside>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+       ACTIONS
+  ══════════════════════════════════════════════════════════ -->
+    <div class="flex flex-wrap items-center justify-between gap-4 border border-[#2A3138] bg-[#181C20] px-8 py-5">
+
+        <p class="font-mono text-[11px] text-[#2A3138]">
+            <span class="text-[#97A0AA]">// All fields marked are required.</span>
+            Validate before submitting.
+        </p>
+
+        <div class="flex gap-3">
+
+            <!-- Cancel -->
+            <button type="button" (click)="cancelar.emit()" class="cursor-pointer border border-[#00E5FF]/40 bg-transparent px-6 py-2.5 font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-[0.14em] text-[#00E5FF] transition-all hover:bg-[#00E5FF]/8 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
+                Cancel
+            </button>
+
+            <!-- Submit -->
+            <button type="button" (click)="submit()" [disabled]="isSubmitting()" class="relative cursor-pointer overflow-hidden bg-[#C8FF17] px-8 py-2.5 font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-[0.14em] text-[#08090B] transition-all hover:shadow-[0_0_24px_rgba(200,255,23,0.5)] hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
+
+                <span class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-500 group-hover:translate-x-full"></span>
+
+                @if (isSubmitting()) {
+                <span class="flex items-center gap-2">
+                    <mat-icon class="animate-spin !text-[16px]">autorenew</mat-icon>
+                    {{ isEdit() ? 'Updating...' : 'Creating...' }}
+                </span>
+                } @else {
+                {{ isEdit() ? 'Update Service ↗' : 'Create Service ↗' }}
+                }
+
+            </button>
+        </div>
+    </div>
+
+</div>
