@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoModule } from '@jsverse/transloco';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -28,6 +29,7 @@ import { ServiceService } from '../../../core/services/service.service';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    TranslocoModule,
   ],
   templateUrl: './service-list.html',
   styleUrl: './service-list.scss',

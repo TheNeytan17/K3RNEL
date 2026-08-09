@@ -35,6 +35,17 @@ export const professionalService = {
         };
     },
 
+    async listarActivos() {
+        return await prisma.professionalProfile.findMany({
+            where: {
+                isAvailable: true
+            },
+            include: {
+                user: true,
+            }
+        });
+    },
+
     async obtenerPorId(id: number) {
         return await prisma.professionalProfile.findUnique({
             where: { id },

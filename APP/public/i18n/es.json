@@ -1,0 +1,260 @@
+{
+  "nav": {
+    "system alert": "⚠ ALERTA DEL SISTEMA // CONEXIÓN NEURAL ACTIVA — SECTOR 7 RESTRINGIDO — NUEVOS IMPLANTES DISPONIBLES: CUCHILLAS MANTIS MK3, SISTEMA OCULAR MK4 — COLA DE AUGMENTACIÓN: 847 OPERADORES EN LÍNEA ⚠ ",
+    "home": "INICIO",
+    "implants": "IMPLANTES",
+    "appointments": "CITAS",
+    "maintenances": "MANTENIMIENTOS",
+    "users": "USUARIOS",
+    "professionals": "PROFESIONALES",
+    "categories": "CATEGORÍAS",
+    "specialties": "ESPECIALIDADES",
+    "services": "SERVICIOS"
+  },
+  "actions": {
+    "login": "INICIAR SESIÓN",
+    "register": "REGISTRARSE",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "back": "Volver"
+  },
+  "notifications": {
+    "service": {
+      "createError": "No se pudo registrar el servicio. Intentalo nuevamente."
+    }
+  },
+  "pageTitles": {
+    "home": "K3RNEL",
+    "users": "K3RNEL - Usuarios",
+    "services": "K3RNEL - Servicios",
+    "serviceForm": "K3RNEL - Formulario de servicio",
+    "appointments": "K3RNEL - Citas"
+  },
+  "header": {
+    "profile": {
+      "show": "Ver perfil ↗",
+      "settings": "Configuración ↗",
+      "logout": "Cerrar sesión"
+    }
+  },
+  "footer": {
+    "brand": {
+      "title": "K3RNEL",
+      "subtitle": "// PLATAFORMA DE AUGMENTACIÓN",
+      "copy": "LA PLATAFORMA DONDE OPERADORES CERTIFICADOS Y BUSCADORES DE AUGMENTACIÓN SE CONECTAN. SIN INTERMEDIARIOS CORPORATIVOS."
+    },
+    "status": {
+      "operational": "EN LINEA"
+    },
+    "platform": {
+      "title": "// PLATAFORMA",
+      "links": {
+        "browseOperators": "Explorar Operadores",
+        "implantCatalog": "Catálogo de Implantes",
+        "bookAppointment": "Reservar Cita",
+        "myAppointments": "Mis Citas",
+        "myProfile": "Mi Perfil"
+      }
+    },
+    "operators": {
+      "title": "// OPERADORES",
+      "links": {
+        "createProfile": "Crear Perfil",
+        "manageServices": "Gestionar Servicios",
+        "appointmentQueue": "Cola de Citas",
+        "performanceReports": "Informes de Desempeño",
+        "specialtyRegistry": "Registro de Especialidades"
+      }
+    },
+    "system": {
+      "title": "// SISTEMA",
+      "links": {
+        "systemStatus": "Estado del Sistema",
+        "securityProtocols": "Protocolos de Seguridad",
+        "privacyPolicy": "Política de Privacidad",
+        "termsOfService": "Términos de Servicio",
+        "supportChannel": "Canal de Soporte"
+      }
+    },
+    "warning": {
+      "title": "ADVERTENCIA",
+      "message": "Los procedimientos de augmentación conllevan riesgos inherentes. K3RNEL no se hace responsable por incompatibilidades neurológicas, conflictos de firmware o crisis existenciales provocadas por la modificación corporal. Augmentar bajo su propia discreción."
+    },
+    "metrics": {
+      "node": "NODO: CR-07",
+      "latency": "LATENCIA: 4ms",
+      "encryption": "ENC: AES-512 ●"
+    }
+  },
+  "service": {
+    "form": {
+      "...": "...ya existente..."
+    },
+    "errors": {
+      "...": "...ya existente..."
+    },
+    "list": {
+      "breadcrumb": {
+        "active": "Servicios"
+      },
+      "uplinkActive": "Enlace activo",
+      "headline": {
+        "part1": "SERVICIOS",
+        "part2": "REGISTRO"
+      },
+      "description": "Servicios cibernéticos certificados y modificaciones neurales disponibles en la red K3RNEL. Filtrá por categoría, modalidad y tarifa.",
+      "countLabel": "Servicios encontrados",
+      "addService": "+ Agregar servicio",
+      "filters": {
+        "searchLabel": "// Buscar_Servicio",
+        "searchPlaceholder": "Buscar servicio...",
+        "modalityLabel": "// Filtrar_Modalidad",
+        "allModalities": "Todas las modalidades",
+        "priceLabel": "// Filtrar_Precio_Máx",
+        "pricePlaceholder": "Ingresá el precio máximo...",
+        "clear": "⌫ Limpiar"
+      },
+      "modalityOptions": {
+        "PRESENTIAL": "Presencial",
+        "VIRTUAL": "Virtual",
+        "HYBRID": "Híbrido"
+      },
+      "loading": "Escaneando matriz de servicios...",
+      "error": {
+        "title": "Falló la conexión de red",
+        "retry": "Reintentar conexión"
+      },
+      "empty": {
+        "title": "Ningún servicio coincide con la búsqueda",
+        "desc": "Ajustá los filtros o limpiá la búsqueda para escanear toda la red."
+      },
+      "card": {
+        "operatorLabel": "Op:",
+        "categoryFallback": "Cibernética",
+        "categoryLabel": "Categoría",
+        "rateLabel": "Tarifa / hr",
+        "modalityLabel": "Modalidad",
+        "statusLabel": "Estado",
+        "statusAvailable": "DISPONIBLE",
+        "statusOffline": "DESCONECTADO",
+        "viewService": "Ver servicio ↗",
+        "deactivateTitle": "Desactivar servicio",
+        "activateTitle": "Activar servicio"
+      }
+    },
+    "detail": {
+      "backToServices": "Volver a servicios",
+      "loading": "Recuperando archivo del servicio...",
+      "accessDenied": "Acceso al servicio denegado",
+      "breadcrumb": {
+        "network": "Red",
+        "registry": "Registro",
+        "profile": "Perfil de servicio"
+      },
+      "status": {
+        "online": "Servicio en línea",
+        "offline": "Servicio fuera de línea"
+      },
+      "noDescription": "No hay una descripción detallada disponible en el registro para este servicio.",
+      "metrics": {
+        "category": "Categoría asignada",
+        "modality": "Modalidad",
+        "basePrice": "Tarifa base",
+        "operator": "Operador a cargo"
+      },
+      "uncategorized": "Sin categoría",
+      "operatorFallback": "Operador #{{id}}",
+      "viewProfile": "Ver perfil ↗",
+      "specialties": "// Especialidades aplicadas",
+      "controls": {
+        "title": "Controles de enlace del servicio",
+        "description": "Modificá los parámetros del servicio, reasigná operadores o alterá el estado de disponibilidad en la red.",
+        "edit": "Editar servicio",
+        "takeOffline": "Desconectar",
+        "bringOnline": "Conectar"
+      },
+      "footer": {
+        "connectionSecure": "Conexión segura",
+        "nodeDisconnected": "Nodo desconectado",
+        "serviceDb": "Base de servicios // ID-{{id}}"
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "security_uplink": "SEC_UPLINK // CONTROL_DE_ACCESO",
+      "title": "ACCESO",
+      "subtitle": "AUTENTICACIÓN DEL OPERADOR REQUERIDA",
+      "email": {
+        "label": "ID DEL OPERADOR / CORREO",
+        "placeholder": "operador@k3rnel.net"
+      },
+      "password": {
+        "label": "CLAVE DE ACCESO",
+        "placeholder": "••••••••••••",
+        "show": "Mostrar contraseña",
+        "hide": "Ocultar contraseña",
+        "encrypted_channel": "SYS.AUTH — CANAL CIFRADO ACTIVO"
+      },
+      "submit": {
+        "authenticating": "AUTENTICANDO...",
+        "initiate_session": "INICIAR SESIÓN"
+      },
+      "footer": {
+        "request_access": "SOLICITAR ACCESO"
+      },
+      "system": {
+        "stable": "ESTABLE"
+      }
+    }
+  },
+  "validation": {
+    "email": {
+      "required": "El correo es obligatorio.",
+      "invalid": "Ingrese un correo válido."
+    },
+    "password": {
+      "required": "La contraseña es obligatoria.",
+      "min_length": "La contraseña debe tener al menos 6 caracteres."
+    }
+  },
+    "profile": {
+    "breadcrumb": {
+      "operator": "OPERADOR",
+      "profile": "PERFIL"
+    },
+    "status": {
+      "active": "SESIÓN ACTIVA"
+    },
+    "headline": "OPERADOR PERFIL",
+    "description": "// Información de identidad y acceso del operador autenticado en el sistema K3RNEL.",
+    "avatar_label": "Avatar del operador",
+    "personal": {
+      "title": "INFORMACIÓN PERSONAL",
+      "subtitle": "// Datos registrados en el sistema"
+    },
+    "fields": {
+      "full_name": "Nombre completo",
+      "email": "Correo electrónico",
+      "role": "Rol asignado",
+      "id": "Identificador"
+    },
+    "admin": {
+      "title": "PERMISOS ADMINISTRATIVOS",
+      "description": "// Esta cuenta tiene acceso completo a las funciones de administración habilitadas en el sistema K3RNEL."
+    },
+    "empty": {
+      "title": "OPERADOR NO IDENTIFICADO",
+      "description": "// No existe información de un operador autenticado en este momento.",
+      "action": "Ir al inicio de sesión"
+    }
+  },
+  "actions": {
+    "back": "Regresar",
+    "logout": "Cerrar sesión",
+    "login": "Iniciar sesión",
+    "register": "Registrarse"
+  }
+}

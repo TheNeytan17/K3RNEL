@@ -13,13 +13,13 @@
                 <div class="u-header__breadcrumb">
                     <span class="u-tag">K3RNEL</span>
                     <span class="u-tag u-tag--sep">//</span>
-                    <span class="u-tag">Network</span>
+                    <span class="u-tag">{{ 'service.detail.breadcrumb.network' | transloco }}</span>
                     <span class="u-tag u-tag--sep">//</span>
-                    <span class="u-tag u-tag--active">Services</span>
+                    <span class="u-tag u-tag--active">{{ 'service.list.breadcrumb.active' | transloco }}</span>
                 </div>
                 <div class="u-header__status">
                     <span class="u-pulse-dot"></span>
-                    <span class="u-tag u-tag--active">Uplink Active</span>
+                    <span class="u-tag u-tag--active">{{ 'service.list.uplinkActive' | transloco }}</span>
                 </div>
             </div>
 
@@ -27,11 +27,10 @@
             <div class="u-header__foot">
                 <div>
                     <h1 class="u-headline">
-                        SERVICES<span class="u-headline__accent">_</span>REGISTRY
+                        {{ 'service.list.headline.part1' | transloco }}<span class="u-headline__accent">_</span>{{ 'service.list.headline.part2' | transloco }}
                     </h1>
                     <p class="u-desc">
-                        Certified cybernetic services and neural modifications available in the K3RNEL network.
-                        Filter by category, modality, and price rate.
+                        {{ 'service.list.description' | transloco }}
                     </p>
                 </div>
 
@@ -39,13 +38,13 @@
                     <!-- Live count (Alineado a la derecha) -->
                     <div class="u-count-badge self-end">
                         <span class="u-count-badge__num">{{ totalServices() }}</span>
-                        <span class="u-count-badge__label">Services Found</span>
+                        <span class="u-count-badge__label">{{ 'service.list.countLabel' | transloco }}</span>
                     </div>
 
                     <!-- Acciones (Alineado a la izquierda por defecto) -->
                     <div class="u-header__actions self-end">
                         <a [routerLink]="['/service', 'create']" class="u-btn u-btn--primary">
-                            + Add Service
+                            {{ 'service.list.addService' | transloco }}
                         </a>
                     </div>
                 </div>
@@ -60,23 +59,23 @@
 
         <!-- Search by Service Name / Professional -->
         <div class="u-field">
-            <label class="u-field__label">// Search_Service</label>
+            <label class="u-field__label">{{ 'service.list.filters.searchLabel' | transloco }}</label>
             <mat-form-field appearance="outline" class="u-mat-field">
-                <input matInput class="mat-input" placeholder="Search service..." [ngModel]="search()"
-                    (ngModelChange)="search.set($event)" />
+                <input matInput class="mat-input" [placeholder]="'service.list.filters.searchPlaceholder' | transloco"
+                    [ngModel]="search()" (ngModelChange)="search.set($event)" />
                 <mat-icon matSuffix class="!text-[#97A0AA]">search</mat-icon>
             </mat-form-field>
         </div>
 
         <!-- Filter by Modality -->
         <div class="u-field">
-            <label class="u-field__label">// Filter_Modality</label>
+            <label class="u-field__label">{{ 'service.list.filters.modalityLabel' | transloco }}</label>
             <mat-form-field appearance="outline" class="u-mat-field">
-                <mat-select class="mat-select" placeholder="All modalities" [ngModel]="mode()"
-                    (ngModelChange)="mode.set($event)">
-                    <mat-option class="mat-option" [value]="null">All modalities</mat-option>
+                <mat-select class="mat-select" [placeholder]="'service.list.filters.allModalities' | transloco"
+                    [ngModel]="mode()" (ngModelChange)="mode.set($event)">
+                    <mat-option class="mat-option" [value]="null">{{ 'service.list.filters.allModalities' | transloco }}</mat-option>
                     @for (m of ['PRESENTIAL', 'VIRTUAL', 'HYBRID']; track m) {
-                    <mat-option class="mat-option" [value]="m">{{ m }}</mat-option>
+                    <mat-option class="mat-option" [value]="m">{{ ('service.list.modalityOptions.' + m) | transloco }}</mat-option>
                     }
                 </mat-select>
             </mat-form-field>
@@ -84,16 +83,16 @@
 
         <!-- Filter by Price -->
         <div class="u-field">
-            <label class="u-field__label">// Filter_Max_Price</label>
+            <label class="u-field__label">{{ 'service.list.filters.priceLabel' | transloco }}</label>
             <mat-form-field appearance="outline" class="u-mat-field">
-                <input matInput class="mat-input" type="number" placeholder="Enter max price..." [ngModel]="price()"
-                    (ngModelChange)="price.set($event)" />
+                <input matInput class="mat-input" type="number" [placeholder]="'service.list.filters.pricePlaceholder' | transloco"
+                    [ngModel]="price()" (ngModelChange)="price.set($event)" />
             </mat-form-field>
         </div>
 
         <!-- Clear -->
         <button (click)="clearFilters()" class="u-btn u-btn--ghost">
-            ⌫ Clear
+            {{ 'service.list.filters.clear' | transloco }}
         </button>
 
     </div>
@@ -109,7 +108,7 @@
             <div></div>
             <div></div>
         </div>
-        <span class="u-tag u-tag--active">Scanning service matrix...</span>
+        <span class="u-tag u-tag--active">{{ 'service.list.loading' | transloco }}</span>
     </div>
     }
 
@@ -119,10 +118,10 @@
     @else if (error()) {
     <div class="u-state-error">
         <span class="u-state-error__icon">⚠</span>
-        <h2 class="u-state-error__title">Network Connection Failed</h2>
+        <h2 class="u-state-error__title">{{ 'service.list.error.title' | transloco }}</h2>
         <p class="u-state-error__msg">{{ error() }}</p>
         <button (click)="loadServices()" class="u-btn u-btn--primary">
-            Retry Connection
+            {{ 'service.list.error.retry' | transloco }}
         </button>
     </div>
     }
@@ -133,8 +132,8 @@
     @else if (FilterServices().length === 0) {
     <div class="u-state-center">
         <span class="u-state-empty__icon">◈</span>
-        <p class="u-state-empty__title">No Services Match Query</p>
-        <p class="u-desc">Adjust filters or clear the search to scan the full network.</p>
+        <p class="u-state-empty__title">{{ 'service.list.empty.title' | transloco }}</p>
+        <p class="u-desc">{{ 'service.list.empty.desc' | transloco }}</p>
     </div>
     }
 
@@ -161,7 +160,7 @@
                 <div style="min-width: 0;">
                     <h2 class="u-card__name">{{ service.name }}</h2>
                     <p class="u-card__email">
-                        <span style="color: #97A0AA;">Op:</span> {{ service.professionalProfile.user.name }}
+                        <span style="color: #97A0AA;">{{ 'service.list.card.operatorLabel' | transloco }}</span> {{ service.professionalProfile.user.name }}
                     </p>
                 </div>
             </div>
@@ -171,17 +170,17 @@
 
                 <!-- 3. Categoría -->
                 <div class="u-card__field">
-                    <span class="u-card__field-label">Category</span>
+                    <span class="u-card__field-label">{{ 'service.list.card.categoryLabel' | transloco }}</span>
                     <span class="u-card__field-value">
                         <span class="u-role-pill u-role-pill--pro">
-                            {{ service.category.name || 'Cybernetics' }}
+                            {{ service.category.name || ('service.list.card.categoryFallback' | transloco) }}
                         </span>
                     </span>
                 </div>
 
                 <!-- 4. Precio -->
                 <div class="u-card__field">
-                    <span class="u-card__field-label">Rate / hr</span>
+                    <span class="u-card__field-label">{{ 'service.list.card.rateLabel' | transloco }}</span>
                     <span class="u-card__field-value" style="color: #C8FF17; font-weight: 700;">
                         ₡ {{ service.basePrice }}
                     </span>
@@ -189,20 +188,20 @@
 
                 <!-- 5. Modalidad -->
                 <div class="u-card__field">
-                    <span class="u-card__field-label">Modality</span>
+                    <span class="u-card__field-label">{{ 'service.list.card.modalityLabel' | transloco }}</span>
                     <span class="u-card__field-value"
                         [style.color]="service.mode === 'PRESENTIAL' ? '#C8FF17' : (service.mode === 'VIRTUAL' ? '#00E5FF' : '#D600FF')">
-                        {{ service.mode }}
+                        {{ ('service.list.modalityOptions.' + service.mode) | transloco }}
                     </span>
                 </div>
 
                 <!-- 6. Estado -->
                 <div class="u-card__field">
-                    <span class="u-card__field-label">Status</span>
+                    <span class="u-card__field-label">{{ 'service.list.card.statusLabel' | transloco }}</span>
                     <span class="u-card__field-value" [class.u-status--online]="service.state"
                         [class.u-status--offline]="!service.state">
                         <span class="u-status__dot"></span>
-                        {{ service.state ? 'AVAILABLE' : 'OFFLINE' }}
+                        {{ (service.state ? 'service.list.card.statusAvailable' : 'service.list.card.statusOffline') | transloco }}
                     </span>
                 </div>
 
@@ -211,11 +210,12 @@
             <!-- ACTIONS -->
             <div class="u-card__actions">
                 <a [routerLink]="['/service', service.id]" class="u-btn u-btn--primary u-btn--sm">
-                    View Service ↗
+                    {{ 'service.list.card.viewService' | transloco }}
                 </a>
 
                 <button (click)="toggleState(service.id)"
-                    [title]="service.state ? 'Deactivate Service' : 'Activate Service'" class="u-btn u-btn--icon">
+                    [title]="(service.state ? 'service.list.card.deactivateTitle' : 'service.list.card.activateTitle') | transloco"
+                    class="u-btn u-btn--icon">
                     {{ service.state ? '⏸' : '▶' }}
                 </button>
             </div>

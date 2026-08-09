@@ -25,6 +25,7 @@ export interface ServiceFormModel {
     name: string;
     description: string;
     basePrice: number;
+    estimatedDuration: number;
     mode : MODE;
     categoryId: number;
 
@@ -43,9 +44,11 @@ export interface ServiceCreateDto {
 }
 
 export interface ServiceUpdateDto {
-    name?: string;
+    idProfessional: number;
+    name: string;
     description: string;
     basePrice: number;
+    estimatedDuration: number;
     mode: MODE;
     categoryId: number;
 

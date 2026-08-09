@@ -1,0 +1,130 @@
+<div class="auth-page">
+
+  <!-- Background layers -->
+  <div class="auth-bg" aria-hidden="true">
+    <div class="auth-bg__grid"></div>
+    <div class="auth-bg__glow"></div>
+  </div>
+
+  <div class="auth-card-wrapper">
+
+    <!-- Tactical tag -->
+    <div class="auth-header-tag">
+      <span class="u-pulse-dot"></span>
+      {{ 'auth.login.security_uplink' | transloco }}
+    </div>
+
+    <div class="auth-card">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+      <div class="auth-scan-line" aria-hidden="true"></div>
+
+      <div class="auth-card-inner">
+
+        <!-- Card header -->
+        <div class="auth-card-header">
+          <div class="auth-avatar" aria-hidden="true">
+            <mat-icon>lock</mat-icon>
+          </div>
+          <div>
+            <h1 class="auth-title">{{ 'auth.login.title' | transloco }}<span class="auth-title__accent">_</span></h1>
+            <p class="auth-subtitle">{{ 'auth.login.subtitle' | transloco }}</p>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <form (submit)="$event.preventDefault(); submit()" class="auth-form" novalidate>
+
+          <!-- Email -->
+          <div class="auth-field">
+            <label class="auth-field__label" for="login-email">{{ 'auth.login.email.label' | transloco }}</label>
+            <div class="auth-field__wrap">
+              <mat-icon class="auth-field__icon" aria-hidden="true">mail</mat-icon>
+              <input
+                id="login-email"
+                class="auth-field__input"
+                type="email"
+                autocomplete="email"
+                [formField]="loginForm.email"
+                placeholder="operator@k3rnel.net"
+              />
+            </div>
+            @if (loginForm.email().touched() && loginForm.email().invalid()) {
+              <span class="auth-field__error" role="alert">
+                {{ loginForm.email().errors()[0].message }}
+              </span>
+            }
+          </div>
+
+          <!-- Password -->
+          <div class="auth-field">
+            <label class="auth-field__label" for="login-password">{{ 'auth.login.password.label' | transloco }}</label>
+            <div class="auth-field__wrap">
+              <mat-icon class="auth-field__icon" aria-hidden="true">key</mat-icon>
+              <input
+                id="login-password"
+                class="auth-field__input auth-field__input--password"
+                [type]="ocultarPassword() ? 'password' : 'text'"
+                autocomplete="current-password"
+                [formField]="loginForm.password"
+                placeholder="••••••••••••"
+              />
+              <button
+                type="button"
+                class="auth-field__toggle"
+                (click)="ocultarPassword.update(v => !v)"
+                [attr.aria-label]="ocultarPassword() ? 'Show password' : 'Hide password'"
+              >
+                <mat-icon>{{ ocultarPassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+              </button>
+            </div>
+            @if (loginForm.password().touched() && loginForm.password().invalid()) {
+              <span class="auth-field__error" role="alert">
+                {{ loginForm.password().errors()[0].message }}
+              </span>
+            }
+            <span class="auth-field__hint">// {{ 'auth.login.password.encrypted_channel' | transloco }}</span>
+          </div>
+
+          <!-- Server error -->
+          @if (errorServidor()) {
+            <div class="server-error" role="alert">
+              <mat-icon aria-hidden="true">warning</mat-icon>
+              <span>{{ errorServidor() }}</span>
+            </div>
+          }
+
+          <!-- Submit -->
+          <button
+            type="submit"
+            class="submit-btn"
+            [disabled]="enviando()"
+            [attr.aria-busy]="enviando()"
+          >
+            @if (enviando()) {
+              <mat-spinner diameter="16" strokeWidth="2" class="btn-spinner"></mat-spinner>
+              <span>{{ 'auth.login.submit.authenticating' | transloco }}</span>
+            } @else {
+              <mat-icon aria-hidden="true">login</mat-icon>
+              <span>{{ 'auth.login.submit.initiate_session' | transloco }}</span>
+            }
+          </button>
+
+        </form>
+
+        <!-- Footer -->
+        <div class="auth-footer">
+          <span class="auth-footer__tag">K3RNEL v2.1.0 // SEC-NODE</span>
+          <a routerLink="/register" class="auth-footer__link">{{ 'auth.login.footer.request_access' | transloco }} ›</a>
+        </div>
+
+        <!-- Sys readout -->
+        <div class="sys-readout" aria-hidden="true">
+          SYS.UPLINK: <span class="sys-readout__val">{{ 'auth.login.system.stable' | transloco }}</span>
+          &nbsp;|&nbsp; ENC: <span class="sys-readout__val">AES-256</span>
+          &nbsp;|&nbsp; NODE: <span class="sys-readout__val">CR-07</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

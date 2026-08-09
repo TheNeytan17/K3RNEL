@@ -8,6 +8,14 @@ export const specialtiesService = {
             orderBy: { name: "asc" }
         });
     },
+    
+    async listarActivos() {
+        return await prisma.specialty.findMany({
+            where: { state: true },
+            orderBy: { name: "asc" }
+        });
+    },
+
     async obtenerPorId(id: number) {
         return await prisma.specialty.findUnique({
             where: { id }

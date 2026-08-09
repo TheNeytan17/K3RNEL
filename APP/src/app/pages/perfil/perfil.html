@@ -1,0 +1,182 @@
+<main class="pp-page">
+    <div class="pp-container">
+
+        @if (usuario(); as u) {
+
+        <!-- ── Page header ──────────────────────────────────────── -->
+        <header class="pp-header">
+            <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+            <div class="u-corner u-corner--br" aria-hidden="true"></div>
+            <div class="pp-scan-line" aria-hidden="true"></div>
+
+            <div class="pp-header__inner">
+                <div class="pp-header__meta">
+                    <div class="pp-breadcrumb">
+                        <span class="pp-tag">K3RNEL</span>
+                        <span class="pp-tag pp-tag--sep">//</span>
+                        <span class="pp-tag">{{ 'profile.breadcrumb.operator' | transloco }}</span>
+                        <span class="pp-tag pp-tag--sep">//</span>
+                        <span class="pp-tag pp-tag--active">{{ 'profile.breadcrumb.profile' | transloco }}</span>
+                    </div>
+                    <div class="pp-status">
+                        <span class="u-pulse-dot" aria-hidden="true"></span>
+                        <span class="pp-tag pp-tag--active">{{ 'profile.status.active' | transloco }}</span>
+                    </div>
+                </div>
+
+                <h1 class="pp-headline">
+                    {{ 'profile.headline' | transloco }}<span class="pp-headline__accent">_</span>
+                </h1>
+
+                <div class="pp-header__foot">
+                    <p class="pp-desc">{{ 'profile.description' | transloco }}</p>
+                    <button type="button" class="pp-btn pp-btn--ghost" (click)="regresarAlInicio()">
+                        <mat-icon aria-hidden="true">arrow_back</mat-icon>
+                        {{ 'actions.back' | transloco }}
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ── Two-column layout ───────────────────────────────── -->
+        <div class="pp-layout">
+
+            <!-- LEFT: Identity card -->
+            <aside class="pp-identity-card">
+                <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+                <div class="u-corner u-corner--br" aria-hidden="true"></div>
+
+                <div class="pp-identity-banner" aria-hidden="true"></div>
+
+                <div class="pp-identity-body">
+                    <!-- Avatar -->
+                    <div class="pp-avatar-wrap">
+                        <div class="pp-avatar" [attr.aria-label]="'profile.avatar_label' | transloco">
+                            {{ iniciales() }}
+                            <div class="pp-avatar__ring" aria-hidden="true"></div>
+                        </div>
+                        <div class="pp-avatar__status" [attr.aria-label]="'profile.status.active' | transloco">
+                            <span class="u-pulse-dot"></span>
+                        </div>
+                    </div>
+
+                    <h2 class="pp-identity-name">{{ u.name }}</h2>
+                    <p class="pp-identity-email">{{ u.email }}</p>
+
+                    <div class="pp-role-pill" [class]="rolPillClass()">
+                        <mat-icon aria-hidden="true">{{ iconoRol() }}</mat-icon>
+                        {{ rolDescripcion() }}
+                    </div>
+
+                    <div class="pp-identity-divider"></div>
+
+                    <div class="pp-id-readout">
+                        <span class="pp-id-readout__label">SYS.ID</span>
+                        <span class="pp-id-readout__val">#OP-{{ u.id }}</span>
+                    </div>
+
+                    <div class="pp-identity-divider"></div>
+
+                    <button type="button" class="pp-btn pp-btn--danger pp-btn--full" (click)="cerrarSesion()">
+                        <mat-icon aria-hidden="true">logout</mat-icon>
+                        {{ 'actions.logout' | transloco }}
+                    </button>
+                </div>
+            </aside>
+
+            <!-- RIGHT: Detail panels -->
+            <section class="pp-details">
+
+                <!-- Personal info panel -->
+                <div class="pp-panel">
+                    <div class="pp-panel__header">
+                        <div class="pp-panel__icon">
+                            <mat-icon aria-hidden="true">badge</mat-icon>
+                        </div>
+                        <div>
+                            <div class="pp-panel__title">{{ 'profile.personal.title' | transloco }}</div>
+                            <div class="pp-panel__subtitle">{{ 'profile.personal.subtitle' | transloco }}</div>
+                        </div>
+                    </div>
+
+                    <div class="pp-fields-grid">
+                        <div class="pp-field">
+                            <span class="pp-field__label">{{ 'profile.fields.full_name' | transloco }}</span>
+                            <div class="pp-field__value">
+                                <mat-icon aria-hidden="true">person</mat-icon>
+                                {{ u.name }}
+                            </div>
+                        </div>
+
+                        <div class="pp-field">
+                            <span class="pp-field__label">{{ 'profile.fields.email' | transloco }}</span>
+                            <div class="pp-field__value">
+                                <mat-icon aria-hidden="true">mail</mat-icon>
+                                {{ u.email }}
+                            </div>
+                        </div>
+
+                        <div class="pp-field">
+                            <span class="pp-field__label">{{ 'profile.fields.role' | transloco }}</span>
+                            <div class="pp-field__value">
+                                <mat-icon aria-hidden="true">{{ iconoRol() }}</mat-icon>
+                                {{ rolDescripcion() }}
+                            </div>
+                        </div>
+
+                        <div class="pp-field">
+                            <span class="pp-field__label">{{ 'profile.fields.id' | transloco }}</span>
+                            <div class="pp-field__value">
+                                <mat-icon aria-hidden="true">tag</mat-icon>
+                                #{{ u.id }}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin permissions panel -->
+                @if (esAdministrador()) {
+                <div class="pp-panel pp-panel--admin">
+                    <div class="pp-panel__scan" aria-hidden="true"></div>
+                    <div class="pp-admin-content">
+                        <div class="pp-admin-icon" aria-hidden="true">
+                            <mat-icon>shield</mat-icon>
+                        </div>
+                        <div>
+                            <div class="pp-panel__title">{{ 'profile.admin.title' | transloco }}</div>
+                            <p class="pp-admin-desc">{{ 'profile.admin.description' | transloco }}</p>
+                        </div>
+                    </div>
+                </div>
+                }
+
+                <!-- Sys readout bar -->
+                <div class="pp-sys-bar" aria-hidden="true">
+                    <span>SYS.UPLINK: <span class="pp-sys-bar__val">STABLE</span></span>
+                    <span>ENC: <span class="pp-sys-bar__val">AES-256</span></span>
+                    <span>NODE: <span class="pp-sys-bar__val">CR-07</span></span>
+                    <span>VER: <span class="pp-sys-bar__val">2.1.0</span></span>
+                </div>
+
+            </section>
+        </div>
+
+        } @else {
+
+        <!-- ── Empty state ─────────────────────────────────────── -->
+        <div class="pp-empty">
+            <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+            <div class="u-corner u-corner--br" aria-hidden="true"></div>
+            <mat-icon class="pp-empty__icon" aria-hidden="true">person_off</mat-icon>
+            <h2 class="pp-empty__title">{{ 'profile.empty.title' | transloco }}</h2>
+            <p class="pp-empty__desc">{{ 'profile.empty.description' | transloco }}</p>
+            <button type="button" class="pp-btn pp-btn--primary" (click)="cerrarSesion()">
+                <mat-icon aria-hidden="true">login</mat-icon>
+                {{ 'profile.empty.action' | transloco }}
+            </button>
+        </div>
+
+        }
+
+    </div>
+</main>

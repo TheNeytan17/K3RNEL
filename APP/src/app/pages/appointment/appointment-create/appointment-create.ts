@@ -41,7 +41,7 @@ export class AppointmentCreatePage {
     this.error.set(null)
     //forkJoin agrupa todo y devuelve todos los resultados juntos
     forkJoin({
-      service: this.serviceService.listar(),
+      service: this.serviceService.listarActivos(),
     }).subscribe({
       next: ({ service }) => {
         this.service.set(service.data ?? [])

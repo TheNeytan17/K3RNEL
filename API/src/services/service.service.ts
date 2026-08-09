@@ -21,6 +21,27 @@ export const serviceService = {
             }
         });
     },
+    async listarActivos() {
+        return await prisma.service.findMany({
+            where: {
+                state: true
+            },
+            orderBy: { name: "asc" },
+            include: {
+                category: true,
+                specialties: {
+                    include: {
+                        specialty: true
+                    }
+                },
+                professionalProfile: {
+                    include: {
+                        user: true
+                    }
+                }
+            }
+        });
+    },
     async obtenerPorId(id: number) {
         return await prisma.service.findUnique({
             where: { id },
@@ -67,7 +88,7 @@ export const serviceService = {
                 professionalProfile: {
                     connect: { id: data.idProfessional }
                 },
-                Specialties: {
+                specialties: {
                     create: data.specialties?.map((s) => ({
                         specialty: {
                             connect: {

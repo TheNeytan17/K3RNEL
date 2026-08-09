@@ -2,12 +2,10 @@
     <div class="ticker">
         <div class="ticker-track">
             <span>
-                ⚠ SYSTEM ALERT // NEURAL UPLINK ACTIVE — SECTOR 7 RESTRICTED — NEW IMPLANTS AVAILABLE: MANTIS BLADES
-                MK3, OCULAR SYSTEM MK4 — AUGMENTATION QUEUE: 847 OPERATORS ONLINE ⚠
+                {{ 'nav.system alert' | transloco }}
             </span>
             <span>
-                ⚠ SYSTEM ALERT // NEURAL UPLINK ACTIVE — SECTOR 7 RESTRICTED — NEW IMPLANTS AVAILABLE: MANTIS BLADES
-                MK3, OCULAR SYSTEM MK4 — AUGMENTATION QUEUE: 847 OPERATORS ONLINE ⚠
+                {{ 'nav.system alert' | transloco }}
             </span>
         </div>
     </div>
@@ -27,33 +25,33 @@
         <nav class="desktop-nav hide-mobile">
             <div class="nav-group">
                 <span class="nav-tag">[NAV]</span>
-                <a href="#" class="nav-link active">HOME</a>
-                <a href="/implants" class="nav-link nav-link-spaced">IMPLANTS</a>
-                <a href="/appointment" class="nav-link nav-link-spaced">APPOINTMENTS</a>
+                <a href="#" class="nav-link active">{{ 'nav.home' | transloco }}</a>
+                <a href="/implants" class="nav-link nav-link-spaced">{{ 'nav.implants' | transloco }}</a>
+                <a href="/appointment" class="nav-link nav-link-spaced">{{ 'nav.appointments' | transloco }}</a>
 
                 <!-- NUEVO MENÚ DESPLEGABLE: MANTENIMIENTOS -->
                 <div class="nav-dropdown nav-link-spaced">
                     <button class="dropdown-trigger" type="button">
-                        <span>MAINTENANCES</span>
+                        <span>{{ 'nav.maintenances' | transloco }}</span>
                         <svg class="arrow-icon" viewBox="0 0 24 24" width="12" height="12">
-                            <path d="M7 10l5 5 5-5z" fill="currentColor"/>
+                            <path d="M7 10l5 5 5-5z" fill="currentColor" />
                         </svg>
                     </button>
                     <div class="dropdown-menu">
                         <a href="/users" class="dropdown-item">
-                            <span class="item-code">[01]</span> USERS
+                            <span class="item-code">[01]</span> {{ 'nav.users' | transloco }}
                         </a>
                         <a href="/professional" class="dropdown-item">
-                            <span class="item-code">[02]</span> PROFESSIONALS
+                            <span class="item-code">[02]</span> {{ 'nav.professionals' | transloco }}
                         </a>
                         <a href="/category" class="dropdown-item">
-                            <span class="item-code">[03]</span> CATEGORIES
+                            <span class="item-code">[03]</span> {{ 'nav.categories' | transloco }}
                         </a>
                         <a href="/specialty" class="dropdown-item">
-                            <span class="item-code">[04]</span> SPECIALTIES
+                            <span class="item-code">[04]</span> {{ 'nav.specialties' | transloco }}
                         </a>
                         <a href="/service" class="dropdown-item">
-                            <span class="item-code">[04]</span> SERVICES
+                            <span class="item-code">[04]</span> {{ 'nav.services' | transloco }}
                         </a>
                     </div>
                 </div>
@@ -65,9 +63,45 @@
                 <div class="status-dot"></div>
                 <span>SYS_ONLINE</span>
             </div>
+            @if (usuario()) {
+            <!-- Avatar trigger -->
+            <div class="avatar-trigger" (click)="toggleMenu()" [attr.aria-expanded]="menuAbierto()" aria-haspopup="true"
+                aria-label="Menú de usuario">
+                <!-- Sweep animation -->
+                <div class="at-sweep" aria-hidden="true"></div>
 
-            <button class="btn-ghost">LOG IN</button>
-            <button class="btn-primary">REGISTER &nbsp;↗</button>
+                <!-- Left accent bar -->
+                <div class="at-bar" aria-hidden="true"></div>
+
+                <!-- Avatar hex -->
+                <div class="at-avatar" aria-hidden="true">{{ iniciales() }}</div>
+
+                <!-- Name + email -->
+                <div class="at-identity">
+                    <div class="at-name">{{ usuario()?.name }}</div>
+                </div>
+
+                <!-- Role pill + chevron -->
+                <div class="at-right">
+                    
+                    <mat-icon class="at-chevron" aria-hidden="true"
+                        [style.transform]="menuAbierto() ? 'rotate(180deg)' : 'rotate(0deg)'">expand_more</mat-icon>
+                </div>
+            </div>
+
+            <!-- Dropdown panel -->
+            @if (menuAbierto()) {
+            <div class="menu-backdrop" (click)="cerrarMenu()"></div>
+            <div class="header-dropdown-anchor">
+                <app-profile-dropdown (logoutUser)="cerrarMenu(); cerrarSesion()" />
+            </div>
+            }
+            }
+            @else {
+            <button routerLink="/login" class="btn-ghost">{{ 'actions.login' | transloco }}</button>
+            <button class="btn-primary">{{ 'actions.register' | transloco }} &nbsp;↗</button>
+            }
+            <app-language-toggle />
         </div>
     </div>
 </header>

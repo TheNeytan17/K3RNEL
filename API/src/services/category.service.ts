@@ -7,6 +7,12 @@ export const categoryService = {
             orderBy: { name: "asc" }
         });
     },
+    async listarActivos() {
+        return await prisma.category.findMany({
+            where: { state: true },
+            orderBy: { name: "asc" }
+        });
+    },
     async obtenerPorId(id: number) {
         return await prisma.category.findUnique({
             where: { id }

@@ -14,6 +14,10 @@ export class ServiceService {
     return this.http.get<ApiPaginatedResponse<Service>>(this.apiUrl);
   }
 
+  listarActivos() {
+    return this.http.get<ApiPaginatedResponse<Service>>(`${this.apiUrl}/active`);
+  }
+
   obtenerPorId(id: number) {
     return this.http.get<ApiResponse<Service>>(`${this.apiUrl}/${id}`);
   }

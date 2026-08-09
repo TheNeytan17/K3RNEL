@@ -265,6 +265,7 @@
 	align-items: center;
 	gap: 16px;
 	margin-left: auto;
+	position: relative;
 }
 
 .status-inline {
@@ -351,4 +352,207 @@
 	.hide-mobile {
 		display: none !important;
 	}
+}
+
+.header-avatar-trigger {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+.header-dropdown-anchor {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1000;
+}
+
+/* ============================================================
+   AVATAR TRIGGER — agregar al header.css
+   ============================================================ */
+
+/* ── Wrapper ─────────────────────────────────────────────── */
+.avatar-trigger {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.25s;
+  height: 40px;
+}
+
+.avatar-trigger:hover {
+  border-color: rgba(200, 255, 23, 0.4);
+}
+
+.avatar-trigger:hover .at-sweep {
+  transform: translateX(110%);
+}
+
+.avatar-trigger:hover .at-chevron {
+  color: var(--primary);
+}
+
+/* ── Sweep animation ─────────────────────────────────────── */
+.at-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(200, 255, 23, 0.06), transparent);
+  transform: translateX(-110%);
+  transition: transform 0.45s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Left accent bar ─────────────────────────────────────── */
+.at-bar {
+  width: 3px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Avatar hex ──────────────────────────────────────────── */
+.at-avatar {
+  width: 36px;
+  height: 36px;
+  margin: auto 10px;
+  flex-shrink: 0;
+  background: rgba(200, 255, 23, 0.08);
+  border: 1px solid rgba(200, 255, 23, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 13px;
+  color: var(--primary);
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Identity block ──────────────────────────────────────── */
+.at-identity {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 4px;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.at-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--white);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+.at-role {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 140px;
+}
+
+/* ── Right section: pill + chevron ───────────────────────── */
+.at-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 4px;
+  padding: 0 10px 0 12px;
+  border-left: 1px solid var(--border);
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+}
+
+/* Role pill — color cambia según el rol vía clase en el componente */
+.at-pill {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 2px 7px;
+  text-transform: uppercase;
+  white-space: nowrap;
+
+  /* default: admin (tertiary) */
+  border: 1px solid rgba(214, 0, 255, 0.4);
+  background: rgba(214, 0, 255, 0.07);
+  color: var(--tertiary);
+}
+
+/* Variante profesional */
+.at-pill--pro {
+  border-color: rgba(0, 229, 255, 0.4);
+  background: rgba(0, 229, 255, 0.07);
+  color: var(--secondary);
+}
+
+/* Variante cliente */
+.at-pill--user {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--muted);
+}
+
+/* ── Chevron ─────────────────────────────────────────────── */
+.at-chevron {
+  font-size: 16px !important;
+  width: 16px !important;
+  height: 16px !important;
+  color: var(--muted);
+  transition: transform 0.25s ease, color 0.2s;
+  line-height: 1;
+}
+
+/* ── Backdrop (cierra el menú al click afuera) ───────────── */
+.menu-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+}
+
+/* ── Dropdown anchor ─────────────────────────────────────── */
+.header-dropdown-anchor {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 1000;
+}
+
+/* ── Responsive: ocultar email en móvil ──────────────────── */
+@media (max-width: 768px) {
+  .at-role {
+    display: none;
+  }
+
+  .at-name {
+    max-width: 90px;
+  }
+
+  .at-right {
+    display: none;
+  }
 }

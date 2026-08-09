@@ -14,6 +14,10 @@ export class ProfessionalProfileService {
     return this.http.get<ApiPaginatedResponse<ProfessionalProfile>>(this.apiUrl);
   }
 
+  listarActivos() {
+    return this.http.get<ApiPaginatedResponse<ProfessionalProfile>>(`${this.apiUrl}/active`);
+  }
+
   obtenerPorId(id: number) {
     return this.http.get<ApiResponse<ProfessionalProfile>>(`${this.apiUrl}/${id}`);
   }

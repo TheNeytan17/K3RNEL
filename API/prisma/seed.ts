@@ -1,3 +1,4 @@
+import bcrypt from "bcryptjs";
 import { AppointmentStatus, Mode, Role } from "../generated/prisma/enums";
 import { prisma } from "../src/config/prisma";
 
@@ -29,7 +30,8 @@ async function main() {
     // Includes: 1 admin, 3 professionals, 4 clients.
     // Includes 1 inactive user (state: false) for filter testing.
     // ============================================================
-    const PASSWORD = "K3rnel#2077";
+    const PASSWORD = await bcrypt.hash("K3rnel#2077", 10);
+    
     await prisma.user.createMany({
         data: [
             // Admin

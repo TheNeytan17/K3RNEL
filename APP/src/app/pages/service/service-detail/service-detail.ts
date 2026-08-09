@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TranslocoModule } from '@jsverse/transloco';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -19,6 +20,7 @@ import { Service } from '../../../core/models/service.model';
     MatChipsModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    TranslocoModule
   ],
   templateUrl: './service-detail.html',
   styleUrl: './service-detail.scss',

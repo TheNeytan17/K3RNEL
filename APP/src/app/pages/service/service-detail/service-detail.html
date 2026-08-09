@@ -2,7 +2,7 @@
 <a routerLink="/admin/services"
   class="group mb-8 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#97A0AA] transition-all hover:text-[#00E5FF]">
   <mat-icon class="!text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</mat-icon>
-  Back To Services
+  {{ 'service.detail.backToServices' | transloco }}
 </a>
 
 @if(loading()){
@@ -16,13 +16,14 @@
       class="absolute inset-4 animate-spin rounded-full border-2 border-transparent border-t-[#D600FF] [animation-delay:-0.5s]">
     </div>
   </div>
-  <span class="font-mono text-[11px] tracking-[0.16em] text-[#00E5FF] uppercase">Retrieving service file...</span>
+  <span class="font-mono text-[11px] tracking-[0.16em] text-[#00E5FF] uppercase">{{ 'service.detail.loading' | transloco }}</span>
 </div>
 }
 @else if(error()){
 <div class="flex flex-col items-center gap-4 border border-red-500/30 bg-red-500/6 p-16 text-center">
   <span class="text-5xl text-red-400">⚠</span>
-  <p class="font-[Orbitron,sans-serif] text-lg font-black tracking-widest text-red-400 uppercase">Service Access Denied
+  <p class="font-[Orbitron,sans-serif] text-lg font-black tracking-widest text-red-400 uppercase">
+    {{ 'service.detail.accessDenied' | transloco }}
   </p>
   <p class="max-w-sm font-mono text-[13px] leading-relaxed text-[#97A0AA]">{{ error() }}</p>
 </div>
@@ -47,18 +48,18 @@
       <div class="flex items-center gap-1 font-mono text-[10px] tracking-[0.16em] uppercase">
         <span class="text-[#97A0AA]">K3RNEL</span>
         <span class="mx-1 text-[#2A3138]">//</span>
-        <span class="text-[#97A0AA]">Network</span>
+        <span class="text-[#97A0AA]">{{ 'service.detail.breadcrumb.network' | transloco }}</span>
         <span class="mx-1 text-[#2A3138]">//</span>
-        <span class="text-[#97A0AA]">Registry</span>
+        <span class="text-[#97A0AA]">{{ 'service.detail.breadcrumb.registry' | transloco }}</span>
         <span class="mx-1 text-[#2A3138]">//</span>
-        <span class="text-[#00E5FF]">Service Profile</span>
+        <span class="text-[#00E5FF]">{{ 'service.detail.breadcrumb.profile' | transloco }}</span>
       </div>
       <div class="flex items-center gap-2">
         <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full" [class.bg-[#C8FF17]]="service.state"
           [class.bg-[#97A0AA]]="!service.state"></span>
         <span class="font-mono text-[10px] tracking-[0.14em] uppercase" [class.text-[#C8FF17]]="service.state"
           [class.text-[#97A0AA]]="!service.state">
-          {{ service.state ? 'SERVICE ONLINE' : 'SERVICE OFFLINE' }}
+          {{ (service.state ? 'service.detail.status.online' : 'service.detail.status.offline') | transloco }}
         </span>
       </div>
     </div>
@@ -82,7 +83,7 @@
           {{ service.name }}<span class="text-[#00E5FF] animate-pulse">_</span>
         </h1>
         <p class="mt-2 max-w-2xl font-mono text-[13px] text-[#97A0AA]">
-          {{ service.description || 'No detailed description available in the registry for this specific service.' }}
+          {{ service.description || ('service.detail.noDescription' | transloco) }}
         </p>
       </div>
     </div>
@@ -93,16 +94,16 @@
 
     <!-- Category -->
     <div class="bg-[#181C20] px-6 py-5">
-      <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase mb-2">Assigned Category</p>
+      <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase mb-2">{{ 'service.detail.metrics.category' | transloco }}</p>
       <div
         class="inline-block border border-[#D600FF]/40 bg-[#D600FF]/10 px-3 py-1 font-[Orbitron,sans-serif] text-[11px] font-bold text-[#D600FF] uppercase">
-        {{ service.category.name || 'Uncategorized' }}
+        {{ service.category.name || ('service.detail.uncategorized' | transloco) }}
       </div>
     </div>
 
     <!-- Modality -->
     <div class="bg-[#181C20] px-6 py-5">
-      <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase mb-2">Modality</p>
+      <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase mb-2">{{ 'service.detail.metrics.modality' | transloco }}</p>
       <p class="font-mono text-[14px] font-bold" [class.text-[#C8FF17]]="service.mode === 'PRESENTIAL'"
         [class.text-[#00E5FF]]="service.mode === 'VIRTUAL'" [class.text-[#D600FF]]="service.mode === 'HYBRID'">
         [{{ service.mode }}]
@@ -111,7 +112,7 @@
 
     <!-- Base Price -->
     <div class="bg-[#181C20] px-6 py-5">
-      <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase mb-2">Base Rate</p>
+      <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase mb-2">{{ 'service.detail.metrics.basePrice' | transloco }}</p>
       <p
         class="font-[Orbitron,sans-serif] text-xl font-black text-[#C8FF17] [text-shadow:0_0_12px_rgba(200,255,23,0.3)]">
         ₡ {{ service.basePrice }}
@@ -120,13 +121,13 @@
 
     <!-- Professional Assigned -->
     <div class="bg-[#181C20] px-6 py-5">
-      <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase mb-2">Lead Operator</p>
+      <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase mb-2">{{ 'service.detail.metrics.operator' | transloco }}</p>
       <p class="font-[Orbitron,sans-serif] text-[13px] text-[#F5F7FA] truncate">
         <!-- Ajusta esta variable dependiendo de la estructura de tu JSON (ej: service.professionalProfile.user.name) -->
-        {{ service.professionalProfile.user.name || 'Operator #' + service.idProfessional }}
+        {{ service.professionalProfile.user.name || ('service.detail.operatorFallback' | transloco: { id: service.idProfessional }) }}
       </p>
       <a routerLink="/professional/{{ service.idProfessional }}"
-        class="mt-1 inline-block font-mono text-[10px] text-[#00E5FF] hover:underline cursor-pointer">View Profile ↗</a>
+        class="mt-1 inline-block font-mono text-[10px] text-[#00E5FF] hover:underline cursor-pointer">{{ 'service.detail.viewProfile' | transloco }}</a>
     </div>
 
   </section>
@@ -135,7 +136,7 @@
   @if(service.specialties && service.specialties.length > 0) {
   <section class="mb-8 border border-[#2A3138] bg-[#111317] p-6">
     <h3 class="font-[Orbitron,sans-serif] text-[11px] font-bold tracking-[0.14em] text-[#97A0AA] uppercase mb-4">
-      // Applied Specialties
+      {{ 'service.detail.specialties' | transloco }}
     </h3>
     <div class="flex flex-wrap gap-2">
       @for (specialty of service.specialties; track specialty.specialty?.id) {
@@ -154,17 +155,18 @@
     </div>
     <div class="flex flex-wrap items-center justify-between gap-6">
       <div>
-        <h2 class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em] uppercase text-[#F5F7FA]">Service
-          Uplink Controls</h2>
+        <h2 class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em] uppercase text-[#F5F7FA]">
+          {{ 'service.detail.controls.title' | transloco }}
+        </h2>
         <p class="mt-2 max-w-md font-mono text-[12px] leading-relaxed text-[#97A0AA]">
-          Modify service parameters, reassign operators, or alter network availability status.
+          {{ 'service.detail.controls.description' | transloco }}
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
         <button
           [routerLink]="['/service', service.id, 'edit']"
           class="inline-flex cursor-pointer items-center gap-2 bg-[#00E5FF] px-5 py-3 font-[Orbitron,sans-serif] text-[11px] font-bold tracking-[0.14em] uppercase text-[#08090B] transition-all duration-200 hover:shadow-[0_0_24px_rgba(0,229,255,0.45)] hover:-translate-y-px [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
-          <mat-icon class="!text-[16px]">edit</mat-icon> Edit Service
+          <mat-icon class="!text-[16px]">edit</mat-icon> {{ 'service.detail.controls.edit' | transloco }}
         </button>
         <button (click)="toggleState(service.id)"
           class="inline-flex cursor-pointer items-center gap-2 border bg-transparent px-5 py-3 font-[Orbitron,sans-serif] text-[11px] font-bold tracking-[0.14em] uppercase transition-all duration-200 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]"
@@ -172,7 +174,7 @@
           [class.hover:bg-[#97A0AA]/8]="service.state" [class.text-[#C8FF17]]="!service.state"
           [class.border-[#C8FF17]/40]="!service.state" [class.hover:bg-[#C8FF17]/8]="!service.state">
           <mat-icon class="!text-[16px]">{{ service.state ? 'block' : 'check_circle' }}</mat-icon>
-          {{ service.state ? 'Take Offline' : 'Bring Online' }}
+          {{ (service.state ? 'service.detail.controls.takeOffline' : 'service.detail.controls.bringOnline') | transloco }}
         </button>
       </div>
     </div>
@@ -185,9 +187,9 @@
     <span class="flex items-center gap-2">
       <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full" [class.bg-[#C8FF17]]="service.state"
         [class.bg-[#97A0AA]]="!service.state"></span>
-      <span class="text-[#97A0AA]">{{ service.state ? 'Connection Secure' : 'Node Disconnected' }}</span>
+      <span class="text-[#97A0AA]">{{ (service.state ? 'service.detail.footer.connectionSecure' : 'service.detail.footer.nodeDisconnected') | transloco }}</span>
     </span>
-    <span>Service DB // ID-{{ service.id }}</span>
+    <span>{{ 'service.detail.footer.serviceDb' | transloco: { id: service.id } }}</span>
   </footer>
 </div>
 }

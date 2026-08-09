@@ -1,0 +1,49 @@
+<div class="pd-panel" role="menu" aria-label="Menú de perfil">
+
+  <!-- Top accent line -->
+  <div class="pd-accent-line" aria-hidden="true"></div>
+
+  <!-- Header: avatar + identity -->
+  <div class="pd-header">
+    <div class="pd-avatar" aria-hidden="true">{{ iniciales() }}</div>
+    <div class="pd-identity">
+      <div class="pd-name">{{ usuario()?.name ?? 'Operador' }}</div>
+      <div class="pd-email">{{ usuario()?.email }}</div>
+      <div class="pd-role-pill">◈ {{ nombreRol() }}</div>
+    </div>
+  </div>
+
+  <!-- Menu items -->
+  <nav class="pd-menu">
+    <a
+      class="pd-item"
+      routerLink="/perfil"
+      role="menuitem"
+    >
+      <mat-icon aria-hidden="true">person</mat-icon>
+      <span>{{ 'header.profile.show' | transloco }}</span>
+    </a>
+
+    <a
+      class="pd-item"
+      routerLink="/configuracion"
+      role="menuitem"
+    >
+      <mat-icon aria-hidden="true">settings</mat-icon>
+      <span>{{ 'header.profile.settings' | transloco }}</span>
+    </a>
+
+    <div class="pd-divider" role="separator"></div>
+
+    <button
+      type="button"
+      class="pd-item pd-item--danger"
+      role="menuitem"
+      (click)="cerrarSesion()"
+    >
+      <mat-icon aria-hidden="true">logout</mat-icon>
+      <span>{{ 'header.profile.logout' | transloco }}</span>
+    </button>
+  </nav>
+
+</div>

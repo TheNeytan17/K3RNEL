@@ -29,3 +29,18 @@ export interface UserUpdateDto {
     state: boolean;
     role: ROL;
 }
+
+export interface LoginRequest {
+    email: string;
+    password: string;
+}
+
+export interface LoginResult {
+    token: string;
+}
+
+export interface RegisterRequest {
+    nombre: string;
+    email: string;
+    password: string;
+}

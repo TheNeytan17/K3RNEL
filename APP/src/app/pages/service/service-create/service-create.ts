@@ -46,9 +46,9 @@ export class ServiceCreatePage {
     this.error.set(null)
     //forkJoin agrupa todo y devuelve todos los resultados juntos
     forkJoin({
-      categories: this.categoryService.listar(),
-      specialties: this.specialtyService.listar(),
-      professionalProfile: this.professionalProfileService.listar(),
+      categories: this.categoryService.listarActivos(),
+      specialties: this.specialtyService.listarActivos(),
+      professionalProfile: this.professionalProfileService.listarActivos(),
     }).subscribe({
       next: ({ categories, specialties, professionalProfile }) => {
         this.categories.set(categories.data ?? [])

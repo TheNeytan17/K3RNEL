@@ -11,6 +11,7 @@ export class CategoryRoutes {
         //Rutas
         //locahost:3000/services/
         router.get('/', asyncHandler(controller.listar))
+        router.get('/active', asyncHandler(controller.listarActivos))
         router.get('/:id', asyncHandler(controller.obtenerPorId))
         router.post(
             "/",

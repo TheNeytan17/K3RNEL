@@ -13,6 +13,10 @@ export class SpecialtyService {
   listar() {
     return this.http.get<ApiPaginatedResponse<Specialty>>(this.apiUrl);
   }
+  
+  listarActivos() {
+    return this.http.get<ApiPaginatedResponse<Specialty>>(`${this.apiUrl}/active`);
+  }
 
   obtenerPorId(id: number) {
     return this.http.get<ApiResponse<Specialty>>(`${this.apiUrl}/${id}`);

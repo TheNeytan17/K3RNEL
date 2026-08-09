@@ -31,7 +31,8 @@
             {{ isEdit() ? 'Update' : 'Create' }} Service<span class="animate-pulse text-[#C8FF17]">_</span>
         </h1>
         <p class="mt-3 max-w-lg border-l-2 border-[#2A3138] pl-4 font-mono text-[13px] leading-relaxed text-[#97A0AA]">
-            {{ isEdit() ? 'Modify an existing professional service in the K3RNEL network.' : 'Register a new service available for augmentation operators.' }}
+            {{ isEdit() ? 'Modify an existing professional service in the K3RNEL network.' : 'Register a new service
+            available for augmentation operators.' }}
         </p>
     </header>
 
@@ -44,7 +45,8 @@
         <section class="relative overflow-hidden border border-[#2A3138] bg-[#181C20] p-8">
             <div class="absolute inset-y-0 left-0 w-[2px] bg-[#00E5FF]/40"></div>
 
-            <h2 class="mb-8 font-[Orbitron,sans-serif] text-[13px] font-bold uppercase tracking-[0.12em] text-[#00E5FF]">
+            <h2
+                class="mb-8 font-[Orbitron,sans-serif] text-[13px] font-bold uppercase tracking-[0.12em] text-[#00E5FF]">
                 Service Configuration
             </h2>
 
@@ -107,6 +109,18 @@
                     }
                 </mat-form-field>
 
+                <!-- ESTIMATED DURATION -->
+                <mat-form-field appearance="outline" class="u-mat-field">
+                    <mat-label>Estimated Duration</mat-label>
+                    <span matTextPrefix class="pl-3 font-mono text-[#97A0AA]">hour&nbsp;</span>
+                    <input matInput type="number" [formField]="serviceForm.estimatedDuration">
+                    @if (serviceForm.estimatedDuration().touched() && serviceForm.estimatedDuration().invalid()) {
+                    <mat-error class="font-mono text-[10px]">
+                        {{ serviceForm.estimatedDuration().errors()[0]?.message }}
+                    </mat-error>
+                    }
+                </mat-form-field>
+
                 <!-- MODE -->
                 <mat-form-field appearance="outline" class="u-mat-field">
                     <mat-label>Modality</mat-label>
@@ -129,11 +143,9 @@
                     <mat-icon matPrefix>category</mat-icon>
                     <mat-select [formField]="serviceForm.categoryId">
                         @for (category of categories(); track category.id) {
-                        @if (category.state) {
                         <mat-option class="mat-option" [value]="category.id">
                             {{ category.name }}
                         </mat-option>
-                        }
                         }
                     </mat-select>
                     @if (serviceForm.categoryId().touched() && serviceForm.categoryId().invalid()) {
@@ -174,13 +186,16 @@
 
                 <!-- Panel header -->
                 <div class="flex items-center justify-between border-b border-[#2A3138] px-6 py-4">
-                    <h2 class="font-[Orbitron,sans-serif] text-[12px] font-bold uppercase tracking-[0.12em] text-[#D600FF]">
+                    <h2
+                        class="font-[Orbitron,sans-serif] text-[12px] font-bold uppercase tracking-[0.12em] text-[#D600FF]">
                         Assigned Specialties
                     </h2>
                     <!-- Counter badge -->
-                    <span class="font-[Orbitron,sans-serif] text-[11px] font-black text-[#D600FF] [text-shadow:0_0_10px_rgba(214,0,255,0.4)]">
+                    <span
+                        class="font-[Orbitron,sans-serif] text-[11px] font-black text-[#D600FF] [text-shadow:0_0_10px_rgba(214,0,255,0.4)]">
                         {{ serviceModel().specialties.length }}
-                        <span class="font-mono text-[9px] font-normal text-[#97A0AA]">/ {{ specialties().length }}</span>
+                        <span class="font-mono text-[9px] font-normal text-[#97A0AA]">/ {{ specialties().length
+                            }}</span>
                     </span>
                 </div>
 
@@ -188,7 +203,8 @@
                 @if (serviceModel().specialties.length === 0) {
                 <div class="flex flex-1 flex-col items-center justify-center gap-3 px-6 py-12 text-center">
                     <span class="text-4xl text-[#2A3138]">◈</span>
-                    <p class="font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-widest text-[#97A0AA]">
+                    <p
+                        class="font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-widest text-[#97A0AA]">
                         No Specialties Assigned
                     </p>
                     <p class="font-mono text-[11px] leading-relaxed text-[#2A3138]">
@@ -201,19 +217,21 @@
                 @else {
                 <ul class="flex flex-col gap-px bg-[#2A3138] p-0 m-0 list-none">
                     @for (item of serviceModel().specialties; track item.specialtyId) {
-                    <li class="group flex items-center justify-between bg-[#181C20] px-5 py-3 transition-colors hover:bg-[#1c2128]">
+                    <li
+                        class="group flex items-center justify-between bg-[#181C20] px-5 py-3 transition-colors hover:bg-[#1c2128]">
 
                         <div class="flex items-center gap-3 min-w-0">
-                            <span class="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#D600FF] animate-pulse"></span>
+                            <span
+                                class="inline-block h-1.5 w-1.5 shrink-0 rounded-full bg-[#D600FF] animate-pulse"></span>
                             <span class="truncate font-mono text-[12px] text-[#F5F7FA]">
                                 {{ getSpecialtyName(item) }}
                             </span>
                         </div>
 
-                        <button type="button" 
-                                (click)="serviceModel.set({ ...serviceModel(), specialties: serviceModel().specialties.filter(s => s.specialtyId !== item.specialtyId) })" 
-                                title="Remove specialty" 
-                                class="ml-3 shrink-0 cursor-pointer border border-transparent bg-transparent p-1 font-mono text-[11px] text-[#2A3138] transition-all hover:border-red-500/40 hover:text-red-400">
+                        <button type="button"
+                            (click)="serviceModel.set({ ...serviceModel(), specialties: serviceModel().specialties.filter(s => s.specialtyId !== item.specialtyId) })"
+                            title="Remove specialty"
+                            class="ml-3 shrink-0 cursor-pointer border border-transparent bg-transparent p-1 font-mono text-[11px] text-[#2A3138] transition-all hover:border-red-500/40 hover:text-red-400">
                             ✕
                         </button>
                     </li>
@@ -221,9 +239,8 @@
                 </ul>
 
                 <!-- Clear all -->
-                <button type="button" 
-                        (click)="serviceModel.set({ ...serviceModel(), specialties: [] })" 
-                        class="w-full cursor-pointer border-t border-[#2A3138] bg-transparent px-5 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[#97A0AA] transition-all hover:bg-red-500/6 hover:text-red-400">
+                <button type="button" (click)="serviceModel.set({ ...serviceModel(), specialties: [] })"
+                    class="w-full cursor-pointer border-t border-[#2A3138] bg-transparent px-5 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-[#97A0AA] transition-all hover:bg-red-500/6 hover:text-red-400">
                     ✕ Clear all specialties
                 </button>
                 }
@@ -255,14 +272,17 @@
         <div class="flex gap-3">
 
             <!-- Cancel -->
-            <button type="button" (click)="cancelar.emit()" class="cursor-pointer border border-[#00E5FF]/40 bg-transparent px-6 py-2.5 font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-[0.14em] text-[#00E5FF] transition-all hover:bg-[#00E5FF]/8 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
+            <button type="button" (click)="cancelar.emit()"
+                class="cursor-pointer border border-[#00E5FF]/40 bg-transparent px-6 py-2.5 font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-[0.14em] text-[#00E5FF] transition-all hover:bg-[#00E5FF]/8 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
                 Cancel
             </button>
 
             <!-- Submit -->
-            <button type="button" (click)="submit()" [disabled]="isSubmitting()" class="relative cursor-pointer overflow-hidden bg-[#C8FF17] px-8 py-2.5 font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-[0.14em] text-[#08090B] transition-all hover:shadow-[0_0_24px_rgba(200,255,23,0.5)] hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
+            <button type="button" (click)="submit()" [disabled]="isSubmitting()"
+                class="relative cursor-pointer overflow-hidden bg-[#C8FF17] px-8 py-2.5 font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-[0.14em] text-[#08090B] transition-all hover:shadow-[0_0_24px_rgba(200,255,23,0.5)] hover:-translate-y-px disabled:cursor-not-allowed disabled:opacity-50 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
 
-                <span class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-500 group-hover:translate-x-full"></span>
+                <span
+                    class="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/25 to-transparent transition-transform duration-500 group-hover:translate-x-full"></span>
 
                 @if (isSubmitting()) {
                 <span class="flex items-center gap-2">

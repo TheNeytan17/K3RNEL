@@ -13,6 +13,14 @@ export class CategoryController {
         });
 
     };
+    listarActivos = async (request: Request, response: Response, next: NextFunction) => {
+        const resultado = await categoryService.listarActivos();
+        return response.status(StatusCodes.OK).json({
+            success: true,
+            data: resultado,
+        });
+
+    };
     obtenerPorId = async (request: Request, response: Response, next: NextFunction) => {
         const id = parseId(request.params.id);
 

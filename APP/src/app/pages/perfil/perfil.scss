@@ -1,0 +1,653 @@
+// ────────────────────────────────────────────────────────────
+// K3RNEL — Profile page
+// ────────────────────────────────────────────────────────────
+
+$primary:   #C8FF17;
+$secondary: #00E5FF;
+$tertiary:  #D600FF;
+$bg:        #08090B;
+$surface:   #111317;
+$panel:     #181C20;
+$white:     #F5F7FA;
+$muted:     #97A0AA;
+$border:    #2A3138;
+$danger:    #EF4444;
+
+// ── Page ──────────────────────────────────────────────────────
+.pp-page {
+  min-height: 100vh;
+  background: $bg;
+}
+
+.pp-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+// ── Shared: corner brackets (same as users page) ──────────────
+.u-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba($primary, 0.6);
+  border-style: solid;
+
+  &--tl { top: 10px;    left: 10px;  border-width: 1px 0 0 1px; }
+  &--br { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+}
+
+// ── Shared: pulse dot ─────────────────────────────────────────
+.u-pulse-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $primary;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba($primary, 0.6); }
+  50%       { box-shadow: 0 0 0 5px rgba($primary, 0); }
+}
+
+// ── Tags ──────────────────────────────────────────────────────
+.pp-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: $muted;
+  text-transform: uppercase;
+
+  &--sep    { color: $border; margin: 0 4px; }
+  &--active { color: $primary; }
+}
+
+// ── Page header ───────────────────────────────────────────────
+.pp-header {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  padding: 40px;
+  margin-bottom: 32px;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+  }
+}
+
+.pp-scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba($primary, 0.12), transparent);
+  animation: scan-h 6s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes scan-h {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}
+
+.pp-header__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.pp-header__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.pp-breadcrumb,
+.pp-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pp-headline {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: $white;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+
+  &__accent {
+    color: $primary;
+    animation: blink 1s step-end infinite;
+  }
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.pp-header__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid $border;
+}
+
+.pp-desc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: $muted;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+// ── Layout ────────────────────────────────────────────────────
+.pp-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 24px;
+  align-items: start;
+
+  @media (max-width: 860px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// ── Identity card (left column) ───────────────────────────────
+.pp-identity-card {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, $primary, $secondary);
+    z-index: 1;
+  }
+}
+
+.pp-identity-banner {
+  height: 56px;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 8px,
+    rgba($primary, 0.03) 8px,
+    rgba($primary, 0.03) 9px
+  );
+  border-bottom: 1px solid $border;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba($primary, 0.3), transparent);
+  }
+}
+
+.pp-identity-body {
+  position: relative;
+  z-index: 1;
+  padding: 0 24px 24px;
+}
+
+// ── Avatar ────────────────────────────────────────────────────
+.pp-avatar-wrap {
+  position: relative;
+  display: inline-block;
+  margin-top: -28px;
+  margin-bottom: 16px;
+}
+
+.pp-avatar {
+  width: 56px;
+  height: 56px;
+  background: $panel;
+  border: 2px solid rgba($primary, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  color: $primary;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  position: relative;
+
+  &__ring {
+    position: absolute;
+    inset: -5px;
+    border: 1px solid rgba($primary, 0.2);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+}
+
+.pp-avatar__status {
+  position: absolute;
+  bottom: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  .u-pulse-dot {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+// ── Identity text ─────────────────────────────────────────────
+.pp-identity-name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: $white;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  margin: 0 0 4px;
+}
+
+.pp-identity-email {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: $muted;
+  letter-spacing: 0.04em;
+  margin: 0 0 12px;
+  word-break: break-all;
+}
+
+// ── Role pill ─────────────────────────────────────────────────
+.pp-role-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 4px 10px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+
+  mat-icon {
+    font-size: 13px;
+    width: 13px;
+    height: 13px;
+  }
+
+  // default: user
+  color: $muted;
+  border: 1px solid $border;
+  background: transparent;
+
+  &--admin {
+    color: $tertiary;
+    border-color: rgba($tertiary, 0.4);
+    background: rgba($tertiary, 0.07);
+  }
+
+  &--pro {
+    color: $secondary;
+    border-color: rgba($secondary, 0.4);
+    background: rgba($secondary, 0.07);
+  }
+}
+
+// ── Divider ───────────────────────────────────────────────────
+.pp-identity-divider {
+  height: 1px;
+  background: $border;
+  margin: 16px 0;
+}
+
+// ── ID readout ────────────────────────────────────────────────
+.pp-id-readout {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: $border;
+    text-transform: uppercase;
+  }
+
+  &__val {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: $primary;
+    letter-spacing: 0.08em;
+  }
+}
+
+// ── Buttons ───────────────────────────────────────────────────
+.pp-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  transition: box-shadow 0.25s, transform 0.15s, background 0.2s;
+  position: relative;
+  overflow: hidden;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  &--full { width: 100%; }
+
+  &--primary {
+    background: $primary;
+    color: $bg;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+
+    &::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transform: translateX(-100%);
+      transition: transform 0.4s;
+    }
+
+    &:hover {
+      box-shadow: 0 0 24px rgba($primary, 0.45);
+      transform: translateY(-1px);
+      &::before { transform: translateX(100%); }
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $secondary;
+    border: 1px solid $secondary;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+
+    &:hover {
+      background: rgba($secondary, 0.07);
+      box-shadow: 0 0 16px rgba($secondary, 0.2);
+    }
+  }
+
+  &--danger {
+    background: transparent;
+    color: rgba($danger, 0.8);
+    border: 1px solid rgba($danger, 0.3);
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+
+    &:hover {
+      background: rgba($danger, 0.06);
+      color: $danger;
+      border-color: rgba($danger, 0.5);
+      box-shadow: 0 0 16px rgba($danger, 0.15);
+    }
+  }
+}
+
+// ── Right column ──────────────────────────────────────────────
+.pp-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// ── Panel (card) ──────────────────────────────────────────────
+.pp-panel {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+  }
+
+  &--admin {
+    border-color: rgba($tertiary, 0.3);
+
+    &::before {
+      background: linear-gradient(180deg, transparent, $tertiary 40%, $primary, transparent);
+    }
+  }
+}
+
+.pp-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  border-bottom: 1px solid $border;
+}
+
+.pp-panel__icon {
+  width: 36px;
+  height: 36px;
+  background: rgba($primary, 0.08);
+  border: 1px solid rgba($primary, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: $primary;
+  }
+}
+
+.pp-panel__title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: $white;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pp-panel__subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: $muted;
+  letter-spacing: 0.08em;
+  margin-top: 3px;
+}
+
+// ── Fields grid ───────────────────────────────────────────────
+.pp-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: $border;
+  margin-left: 3px; // clear the left accent bar
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.pp-field {
+  background: $panel;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background 0.2s;
+
+  &:hover {
+    background: lighten($panel, 2%);
+  }
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: $border;
+    text-transform: uppercase;
+  }
+
+  &__value {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: $white;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    word-break: break-all;
+
+    mat-icon {
+      font-size: 15px;
+      width: 15px;
+      height: 15px;
+      color: $muted;
+      flex-shrink: 0;
+    }
+  }
+}
+
+// ── Admin panel ───────────────────────────────────────────────
+.pp-panel--admin .pp-panel__scan {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba($tertiary, 0.2), transparent);
+  animation: scan-h 4s linear infinite;
+  pointer-events: none;
+}
+
+.pp-admin-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.pp-admin-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba($tertiary, 0.08);
+  border: 1px solid rgba($tertiary, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: $tertiary;
+  }
+}
+
+.pp-admin-desc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: $muted;
+  line-height: 1.7;
+  margin-top: 6px;
+  letter-spacing: 0.04em;
+}
+
+// ── Sys readout bar ───────────────────────────────────────────
+.pp-sys-bar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba($bg, 0.6);
+  border: 1px solid $border;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: $border;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  &__val { color: rgba($primary, 0.5); }
+}
+
+// ── Empty state ───────────────────────────────────────────────
+.pp-empty {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 80px 24px;
+  background: $surface;
+  border: 1px solid $border;
+  text-align: center;
+
+  &__icon {
+    font-size: 48px !important;
+    width: 48px !important;
+    height: 48px !important;
+    color: $border;
+    margin-bottom: 8px;
+  }
+
+  &__title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: $muted;
+    letter-spacing: 0.1em;
+    margin: 0;
+  }
+
+  &__desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $muted;
+    max-width: 380px;
+    line-height: 1.7;
+    letter-spacing: 0.04em;
+  }
+}

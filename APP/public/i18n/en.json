@@ -1,0 +1,260 @@
+{
+  "nav": {
+    "system alert": "⚠ SYSTEM ALERT // NEURAL UPLINK ACTIVE — SECTOR 7 RESTRICTED — NEW IMPLANTS AVAILABLE: MANTIS BLADES MK3, OCULAR SYSTEM MK4 — AUGMENTATION QUEUE: 847 OPERATORS ONLINE ⚠  ",
+    "home": "HOME",
+    "implants": "IMPLANTS",
+    "appointments": "APPOINTMENTS",
+    "maintenances": "MAINTENANCES",
+    "users": "USERS",
+    "professionals": "PROFESSIONALS",
+    "categories": "CATEGORIES",
+    "specialties": "SPECIALTIES",
+    "services": "SERVICES"
+  },
+  "actions": {
+    "login": "LOG IN",
+    "register": "REGISTER",
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back"
+  },
+  "notifications": {
+    "service": {
+      "createError": "Could not register the service. Please try again."
+    }
+  },
+  "pageTitles": {
+    "home": "K3RNEL",
+    "users": "K3RNEL - Users",
+    "services": "K3RNEL - Services",
+    "serviceForm": "K3RNEL - Service Form",
+    "appointments": "K3RNEL - Appointments"
+  },
+  "header": {
+    "profile": {
+      "show": "Show Profile ↗",
+      "settings": "Settings ↗",
+      "logout": "Logout"
+    }
+  },
+  "footer": {
+    "brand": {
+      "title": "K3RNEL",
+      "subtitle": "// AUGMENTATION PLATFORM",
+      "copy": "THE PLATFORM WHERE CERTIFIED OPERATORS AND AUGMENTATION SEARCHERS CONNECT. WITHOUT CORPORATE MIDDLEMEN."
+    },
+    "status": {
+      "operational": "ONLINE"
+    },
+    "platform": {
+      "title": "// PLATFORM",
+      "links": {
+        "browseOperators": "Browse Operators",
+        "implantCatalog": "Implant Catalog",
+        "bookAppointment": "Book Appointment",
+        "myAppointments": "My Appointments",
+        "myProfile": "My Profile"
+      }
+    },
+    "operators": {
+      "title": "// OPERATORS",
+      "links": {
+        "createProfile": "Create Profile",
+        "manageServices": "Manage Services",
+        "appointmentQueue": "Appointment Queue",
+        "performanceReports": "Performance Reports",
+        "specialtyRegistry": "Specialty Registry"
+      }
+    },
+    "system": {
+      "title": "// SYSTEM",
+      "links": {
+        "systemStatus": "System Status",
+        "securityProtocols": "Security Protocols",
+        "privacyPolicy": "Privacy Policy",
+        "termsOfService": "Terms of Service",
+        "supportChannel": "Support Channel"
+      }
+    },
+    "warning": {
+      "title": "WARNING",
+      "message": "Augmentation procedures carry inherent risks. K3RNEL is not responsible for neurological incompatibilities, firmware conflicts or existential crises caused by body modification. Augment at your own discretion."
+    },
+    "metrics": {
+      "node": "NODE: CR-07",
+      "latency": "LATENCY: 4ms",
+      "encryption": "ENC: AES-512 ●"
+    }
+  },
+  "service": {
+    "form": {
+      "...": "...ya existente..."
+    },
+    "errors": {
+      "...": "...ya existente..."
+    },
+    "list": {
+      "breadcrumb": {
+        "active": "Services"
+      },
+      "uplinkActive": "Uplink Active",
+      "headline": {
+        "part1": "SERVICES",
+        "part2": "REGISTRY"
+      },
+      "description": "Certified cybernetic services and neural modifications available in the K3RNEL network. Filter by category, modality, and price rate.",
+      "countLabel": "Services Found",
+      "addService": "+ Add Service",
+      "filters": {
+        "searchLabel": "// Search_Service",
+        "searchPlaceholder": "Search service...",
+        "modalityLabel": "// Filter_Modality",
+        "allModalities": "All modalities",
+        "priceLabel": "// Filter_Max_Price",
+        "pricePlaceholder": "Enter max price...",
+        "clear": "⌫ Clear"
+      },
+      "modalityOptions": {
+        "PRESENTIAL": "Presential",
+        "VIRTUAL": "Virtual",
+        "HYBRID": "Hybrid"
+      },
+      "loading": "Scanning service matrix...",
+      "error": {
+        "title": "Network Connection Failed",
+        "retry": "Retry Connection"
+      },
+      "empty": {
+        "title": "No Services Match Query",
+        "desc": "Adjust filters or clear the search to scan the full network."
+      },
+      "card": {
+        "operatorLabel": "Op:",
+        "categoryFallback": "Cybernetics",
+        "categoryLabel": "Category",
+        "rateLabel": "Rate / hr",
+        "modalityLabel": "Modality",
+        "statusLabel": "Status",
+        "statusAvailable": "AVAILABLE",
+        "statusOffline": "OFFLINE",
+        "viewService": "View Service ↗",
+        "deactivateTitle": "Deactivate Service",
+        "activateTitle": "Activate Service"
+      }
+    },
+    "detail": {
+      "backToServices": "Back To Services",
+      "loading": "Retrieving service file...",
+      "accessDenied": "Service Access Denied",
+      "breadcrumb": {
+        "network": "Network",
+        "registry": "Registry",
+        "profile": "Service Profile"
+      },
+      "status": {
+        "online": "Service Online",
+        "offline": "Service Offline"
+      },
+      "noDescription": "No detailed description available in the registry for this specific service.",
+      "metrics": {
+        "category": "Assigned Category",
+        "modality": "Modality",
+        "basePrice": "Base Rate",
+        "operator": "Lead Operator"
+      },
+      "uncategorized": "Uncategorized",
+      "operatorFallback": "Operator #{{id}}",
+      "viewProfile": "View Profile ↗",
+      "specialties": "// Applied Specialties",
+      "controls": {
+        "title": "Service Uplink Controls",
+        "description": "Modify service parameters, reassign operators, or alter network availability status.",
+        "edit": "Edit Service",
+        "takeOffline": "Take Offline",
+        "bringOnline": "Bring Online"
+      },
+      "footer": {
+        "connectionSecure": "Connection Secure",
+        "nodeDisconnected": "Node Disconnected",
+        "serviceDb": "Service DB // ID-{{id}}"
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "security_uplink": "SEC_UPLINK // ACCESS_CONTROL",
+      "title": "ACCESS",
+      "subtitle": "OPERATOR AUTHENTICATION REQUIRED",
+      "email": {
+        "label": "OPERATOR ID / EMAIL",
+        "placeholder": "operator@k3rnel.net"
+      },
+      "password": {
+        "label": "ACCESS KEY",
+        "placeholder": "••••••••••••",
+        "show": "Show password",
+        "hide": "Hide password",
+        "encrypted_channel": "SYS.AUTH — ENCRYPTED CHANNEL ACTIVE"
+      },
+      "submit": {
+        "authenticating": "AUTHENTICATING...",
+        "initiate_session": "INITIATE SESSION"
+      },
+      "footer": {
+        "request_access": "REQUEST ACCESS"
+      },
+      "system": {
+        "stable": "STABLE"
+      }
+    }
+  },
+  "validation": {
+    "email": {
+      "required": "Email is required.",
+      "invalid": "Please enter a valid email address."
+    },
+    "password": {
+      "required": "Password is required.",
+      "min_length": "Password must be at least 6 characters long."
+    }
+  },
+  "profile": {
+    "breadcrumb": {
+      "operator": "OPERATOR",
+      "profile": "PROFILE"
+    },
+    "status": {
+      "active": "SESSION ACTIVE"
+    },
+    "headline": "OPERATOR PROFILE",
+    "description": "// Identity and access information for the authenticated operator in the K3RNEL system.",
+    "avatar_label": "Operator avatar",
+    "personal": {
+      "title": "PERSONAL INFORMATION",
+      "subtitle": "// Data registered in the system"
+    },
+    "fields": {
+      "full_name": "Full name",
+      "email": "Email address",
+      "role": "Assigned role",
+      "id": "Identifier"
+    },
+    "admin": {
+      "title": "ADMINISTRATIVE PERMISSIONS",
+      "description": "// This account has full access to the administration features enabled in the K3RNEL system."
+    },
+    "empty": {
+      "title": "OPERATOR NOT IDENTIFIED",
+      "description": "// No authenticated operator information exists at this time.",
+      "action": "Go to login"
+    }
+  },
+  "actions": {
+    "back": "Go back",
+    "logout": "Log out",
+    "login": "Log in",
+    "register": "Register"
+  }
+}

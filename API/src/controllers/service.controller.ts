@@ -15,6 +15,17 @@ export class ServicesController {
         });
 
     };
+
+    listarActivos = async (request: Request, response: Response, next: NextFunction) => {
+
+        const resultado = await serviceService.listarActivos();
+        return response.status(StatusCodes.OK).json({
+            success: true,
+            data: resultado,
+        });
+
+    };
+
     obtenerPorId = async (request: Request, response: Response, next: NextFunction) => {
         const id = parseId(request.params.id);
         if (isNaN(id)) {

@@ -17,6 +17,12 @@ import { ProfessionalUpdatePage } from './pages/professional/professional-update
 import { AppointmentList } from './pages/appointment/appointment-list/appointment-list';
 import { AppointmentDetail } from './pages/appointment/appointment-detail/appointment-detail';
 import { AppointmentCreatePage } from './pages/appointment/appointment-create/appointment-create';
+import { authGuard } from './core/guards/auth.guard';
+import { roleGuard } from './core/guards/role.guard';
+import { SinAutorizacion } from './pages/auth/sin-autorizacion/sin-autorizacion';
+import { Login } from './pages/user/login/login';
+import { Perfil } from './pages/perfil/perfil';
+
 
 
 export const routes: Routes = [
@@ -32,83 +38,131 @@ export const routes: Routes = [
             {
                 path: 'users',
                 component: UserAdminList,
-                title: 'K3RNEL - Users'
+                title: 'K3RNEL - Users',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN', 'PROFESSIONAL'] },
             },
             {
                 path: 'users/:id',
                 component: UserDetail,
-                title: 'K3RNEL - User Details'
+                title: 'K3RNEL - User Details',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN', 'PROFESSIONAL'] },
             },
             {
                 path: 'category',
                 component: CategoryList,
-                title: 'K3RNEL - Categories'
+                title: 'K3RNEL - Categories',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
             },
             {
                 path: 'category/:id',
                 component: CategoryDetail,
-                title: 'K3RNEL - Category Details'
+                title: 'K3RNEL - Category Details',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
             },
             {
                 path: 'specialty',
                 component: SpecialtyList,
-                title: 'K3RNEL - Specialties'
+                title: 'K3RNEL - Specialties',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
             },
             {
                 path: 'service',
                 component: ServiceList,
-                title: 'K3RNEL - Services'
+                title: 'K3RNEL - Services',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
             },
             {
                 path: 'service/create',
                 component: ServiceCreatePage,
-                title: 'K3RNEL - Service Form'
+                title: 'K3RNEL - Service Form',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN', 'PROFESSIONAL'] },
             },
             {
                 path: 'service/:id',
                 component: ServiceDetail,
-                title: 'K3RNEL - Service Details'
+                title: 'K3RNEL - Service Details',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN', 'PROFESSIONAL'] },
             },
             {
                 path: 'service/:id/edit',
                 component: ServiceUpdatePage,
-                title: 'K3RNEL - Edit Service'
+                title: 'K3RNEL - Edit Service',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN', 'PROFESSIONAL'] },
             },
             {
                 path: 'professional',
                 component: ProfessionalProfileList,
-                title: 'K3RNEL - Professional Profiles'
+                title: 'K3RNEL - Professional Profiles',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
             },
             {
                 path: 'professional/create',
                 component: ProfessionalProfileCreatePage,
-                title: 'K3RNEL - Professional Profile Form'
+                title: 'K3RNEL - Professional Profile Form',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
             },
             {
                 path: 'professional/:id/edit',
                 component: ProfessionalUpdatePage,
-                title: 'K3RNEL - Edit Professional Profile'
+                title: 'K3RNEL - Edit Professional Profile',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
             },
             {
                 path: 'professional/:id',
                 component: ProfessionalDetail,
-                title: 'K3RNEL - Professional Profile Details'
+                title: 'K3RNEL - Professional Profile Details',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
             },
             {
                 path: 'appointment',
                 component: AppointmentList,
-                title: 'K3RNEL - Appointments'
+                title: 'K3RNEL - Appointments',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
             },
             {
                 path: 'appointment/create',
                 component: AppointmentCreatePage,
-                title: 'K3RNEL - Create Appointment'
+                title: 'K3RNEL - Create Appointment',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN', 'USER'] },
             },
             {
                 path: 'appointment/:id',
                 component: AppointmentDetail,
-                title: 'K3RNEL - Appointment Details'
-            }
+                title: 'K3RNEL - Appointment Details',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
+            },
+            {
+                path: 'login',
+                component: Login,
+                title: 'K3RNEL - Login'
+            },
+            {
+                path: 'perfil',
+                component: Perfil,
+                title: 'K3RNEL - Profile',
+                canActivate: [authGuard],
+            },
+            {
+                path: 'sin-autorizacion',
+                component: SinAutorizacion,
+                title: 'K3RNEL - No Authorization',
+            },
         ]
     },
     {

@@ -1,40 +1,33 @@
 import { z } from "zod";
 import { Role } from "../../generated/prisma/enums";
 
-export const createUserSchema = z.object({
-    name: z
-        .string()
-        .trim()
-        .min(3, "Name must be at least 3 characters long.")
-        .max(255, "Name must not exceed 255 characters."),
-
+export const registerUserSchema = z.object({
     email: z
-        .email("Invalid email address.")
-        .max(255, "Email must not exceed 255 characters."),
-
+        .email({ error: "Debe ingresar un correo válido" }) // Zod v4: API de nivel superior 'z.email()' sin encadenar .string()
+        .max(100, { error: "El correo no puede superar 100 caracteres" }),
     password: z
         .string()
-        .trim()
-        .min(8, "Password must be at least 8 characters long.")
-        .max(20, "Password must not exceed 20 characters."),
-
-    phone: z
+        .min(6, { error: "La contraseña debe tener al menos 6 caracteres" })
+        .max(255, { error: "La contraseña no puede superar 255 caracteres" }),
+    fullName: z
         .string()
         .trim()
-        .regex(/^\d{8}$/, "Phone number must contain exactly 8 digits."),
-
-    state: z
-        .boolean()
-        .optional(),
-
+        .min(3, { error: "El nombre completo debe tener al menos 3 caracteres" })
+        .max(120, { error: "El nombre completo no puede superar 120 caracteres" }),
     role: z
-        .enum([Role.ADMIN, Role.USER, Role.PROFESSIONAL], {
-            message: "Role must be ADMIN, USER, or PROFESSIONAL.",
+        .enum(Role, { 
+            error: "El rol proporcionado no es válido (Debe ser USER o ADMIN)"
         })
         .optional(),
 });
 
-export const updateUserSchema = createUserSchema.partial();
+export const loginUserSchema = z.object({
+    email: z
+        .email({ error: "Debe ingresar un correo válido" }),
+    password: z
+        .string()
+        .min(6, { error: "La contraseña debe tener al menos 6 caracteres" }),
+});
 
-export type CreateUserDto = z.infer<typeof createUserSchema>;
-export type UpdateUserDto = z.infer<typeof updateUserSchema>;
+export type RegisterUserDto = z.infer<typeof registerUserSchema>;
+export type LoginUserDto = z.infer<typeof loginUserSchema>;

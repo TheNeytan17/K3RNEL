@@ -78,6 +78,7 @@ export class ServiceForm {
     name: '',
     description: '',
     basePrice: 0,
+    estimatedDuration: 0,
     mode: 'PRESENTIAL',
     categoryId: 0,
     specialties: [],
@@ -154,6 +155,24 @@ export class ServiceForm {
       return undefined
     })
 
+    //Estimated Duration
+    required(path.estimatedDuration, {
+      message: 'The estimated duration is required'
+    })
+    min(path.estimatedDuration, 0, {
+      message: 'The estimated duration cannot be negative'
+    })
+    validate(path.estimatedDuration, (ctx) => {
+      const estimatedDuration = Number(ctx.value())
+      if (!Number.isInteger(estimatedDuration)) {
+        return {
+          kind: 'estimatedDurationNotInteger',
+          message: 'The estimated duration must be an integer'
+        }
+      }
+      return undefined
+    })
+
     //Mode
     required(path.mode, {
       message: 'The mode is required'
@@ -214,6 +233,7 @@ export class ServiceForm {
         name: service.name ?? '',
         description: service.description ?? '',
         basePrice: service.basePrice ?? 0,
+        estimatedDuration: service.estimatedDuration ?? 0,
         mode: service.mode ?? '',
         categoryId: service.categoryId ?? 0,
         specialties: mappedSpecialties || [],
@@ -227,6 +247,7 @@ export class ServiceForm {
       name: '',
       description: '',
       basePrice: 0,
+      estimatedDuration: 0,
       mode: 'PRESENTIAL',
       categoryId: 0,
       specialties: [],
@@ -289,12 +310,13 @@ export class ServiceForm {
       name: value.name.trim(),
       description: value.description.trim(),
       basePrice: Number(value.basePrice),
+      estimatedDuration: Number(value.estimatedDuration),
       mode: value.mode,
       categoryId: value.categoryId,
       specialties: value.specialties.map((item: any) => {
         // Extrae el ID de forma segura sin importar la estructura del objeto
         const id = typeof item === 'object' && item !== null
-          ? (item.specialtyId ?? item.id ?? item.idSpecialty)
+          ? (item.specialtyId)
           : item;
 
         return {
