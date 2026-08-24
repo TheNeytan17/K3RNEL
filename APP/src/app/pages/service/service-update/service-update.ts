@@ -45,7 +45,7 @@ export class ServiceUpdatePage {
 
   cargarDatosFormulario() {
     if (!this.id) {
-      this.error.set('El identificador del videojuego no es válido')
+      this.error.set('El identificador del servicio no es válido')
       this.loading.set(false)
       return
     }
@@ -64,7 +64,7 @@ export class ServiceUpdatePage {
         this.professionals.set(professionalProfile.data ?? [])
       },
       error: () => {
-        this.error.set('No se pudo cargar la información del videojuego')
+        this.error.set('No se pudo cargar la información del servicio')
       },
       complete: () => {
         this.loading.set(false)

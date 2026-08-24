@@ -27,9 +27,16 @@
                 <span class="nav-tag">[NAV]</span>
                 <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">{{ 'nav.home' | transloco }}</a>
                 <a routerLink="/service" class="nav-link nav-link-spaced">{{ 'nav.implants' | transloco }}</a>
-                <a routerLink="/appointment" class="nav-link nav-link-spaced">{{ 'nav.appointments' | transloco }}</a>
+                <!-- CITAS: según rol lleva a su agenda correspondiente -->
+                @if (esAdmin()) {
+                  <a routerLink="/appointment/agenda" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.appointments' | transloco }}</a>
+                  <a routerLink="/reports" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.reports' | transloco }}</a>
+                } @else {
+                  <a routerLink="/professional/agenda" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.appointments' | transloco }}</a>
+                }
 
-                <!-- NUEVO MENÚ DESPLEGABLE: MANTENIMIENTOS -->
+                <!-- MANTENIMIENTOS: solo administradores con sesión activa -->
+                @if (esAdmin()) {
                 <div class="nav-dropdown nav-link-spaced">
                     <button class="dropdown-trigger" type="button">
                         <span>{{ 'nav.maintenances' | transloco }}</span>
@@ -55,6 +62,7 @@
                         </a>
                     </div>
                 </div>
+                }
             </div>
         </nav>
 

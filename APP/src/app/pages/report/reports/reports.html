@@ -1,0 +1,378 @@
+<div class="reports-page">
+  <div class="u-page">
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <div class="u-header">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+      <div class="u-header__inner">
+        <div class="u-header__meta">
+          <span class="u-tag">{{ 'report.reports.breadcrumb.admin' | transloco }}</span>
+          <span class="u-tag u-tag--sep">/</span>
+          <span class="u-tag u-tag--active">{{ 'report.reports.breadcrumb.active' | transloco }}</span>
+        </div>
+        <h1 class="u-headline">{{ 'report.reports.headline' | transloco }}<span class="u-headline__accent">_</span></h1>
+        <div class="u-header__foot">
+          <p class="u-desc">{{ 'report.reports.description' | transloco }}</p>
+          <div class="u-count-badge">
+            <div class="u-count-badge__num">{{ totalEstado() }}</div>
+            <div class="u-count-badge__label">{{ 'report.reports.countLabel' | transloco }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+
+    <!-- ── Filtros globales (fecha) ────────────────────────── -->
+    <div class="filters-bar">
+      <div class="filters-bar__label">
+        <mat-icon>tune</mat-icon>
+        <span>{{ 'report.reports.filters.title' | transloco }}</span>
+      </div>
+
+      <div class="filter-field">
+        <label class="filter-field__label" for="r-prof">{{ 'report.reports.filters.professional' | transloco }}</label>
+        <select class="filter-field__select" id="r-prof" [formControl]="filtroProfesional">
+          <option value="">{{ 'report.reports.filters.all' | transloco }}</option>
+          @for (p of profesionales(); track p.value) {
+          <option [value]="p.value">{{ p.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="filter-field">
+        <label class="filter-field__label" for="r-desde">{{ 'report.reports.filters.from' | transloco }}</label>
+        <input class="filter-field__input" type="date" id="r-desde" [formControl]="filtroDesde" />
+      </div>
+      <div class="filter-field">
+        <label class="filter-field__label" for="r-hasta">{{ 'report.reports.filters.to' | transloco }}</label>
+        <input class="filter-field__input" type="date" id="r-hasta" [formControl]="filtroHasta" />
+      </div>
+
+      <!-- Rangos rápidos -->
+      <div class="quick-ranges" role="group" [attr.aria-label]="'report.reports.filters.quickRanges' | transloco">
+        <button type="button" class="range-chip" [class.range-chip--active]="rangoActivo() === 'hoy'"
+          (click)="aplicarRango('hoy')">{{ 'report.reports.filters.today' | transloco }}</button>
+        <button type="button" class="range-chip" [class.range-chip--active]="rangoActivo() === '7'"
+          (click)="aplicarRango('7')">{{ 'report.reports.filters.last7' | transloco }}</button>
+        <button type="button" class="range-chip" [class.range-chip--active]="rangoActivo() === '30'"
+          (click)="aplicarRango('30')">{{ 'report.reports.filters.last30' | transloco }}</button>
+        <button type="button" class="range-chip" [class.range-chip--active]="rangoActivo() === 'todo'"
+          (click)="aplicarRango('todo')">{{ 'report.reports.filters.all' | transloco }}</button>
+      </div>
+
+      <button class="u-btn u-btn--ghost u-btn--sm" (click)="limpiarFiltros()">
+        <mat-icon>filter_alt_off</mat-icon>
+        {{ 'report.reports.filters.clear' | transloco }}
+      </button>
+
+      <button type="button" class="export-pdf" (click)="exportarPdf()" [disabled]="exportando()">
+        <mat-icon>{{ exportando() ? 'hourglass_top' : 'picture_as_pdf' }}</mat-icon>
+        {{ 'report.reports.export.pdf' | transloco }}
+      </button>
+    </div>
+
+    <!-- ── Tabs de reportes ────────────────────────────────── -->
+    <div class="tabs">
+      <button class="tab-btn" [class.tab-btn--active]="tabActiva() === 'estado'" (click)="cambiarTab('estado')">
+        <mat-icon>donut_large</mat-icon>
+        {{ 'report.reports.tabs.byStatus' | transloco }}
+      </button>
+      <button class="tab-btn" [class.tab-btn--active]="tabActiva() === 'profesional'"
+        (click)="cambiarTab('profesional')">
+        <mat-icon>bar_chart</mat-icon>
+        {{ 'report.reports.tabs.byProfessional' | transloco }}
+      </button>
+      <button class="tab-btn" [class.tab-btn--active]="tabActiva() === 'calificaciones'"
+        (click)="cambiarTab('calificaciones')">
+        <mat-icon>star</mat-icon>
+        {{ 'report.reports.tabs.ratings' | transloco }}
+      </button>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 1 — CITAS POR ESTADO
+    ══════════════════════════════════════════════════════ -->
+    @if (tabActiva() === 'estado') {
+    @if (cargandoEstado()) {
+    <div class="u-state-center">
+      <div class="u-spinner-ring">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+    } @else if (errorEstado()) {
+    <div class="u-state-error">
+      <mat-icon class="u-state-error__icon">error_outline</mat-icon>
+      <p class="u-state-error__title">{{ 'report.reports.error.title' | transloco }}</p>
+      <p class="u-state-error__msg">{{ errorEstado() }}</p>
+      <button class="u-btn u-btn--sm u-btn--ghost" (click)="cargarEstado()">
+        <mat-icon>refresh</mat-icon> {{ 'report.reports.error.retry' | transloco }}
+      </button>
+    </div>
+    } @else if (dataEstado()) {
+    <!-- Summary cards -->
+    <div class="stat-grid">
+      @for (key of estadosVisibles(); track key) {
+      <div class="stat-card" [style.border-top-color]="colorMap[key]" [style.--accent]="colorMap[key]">
+        <span class="stat-card__value" [style.color]="colorMap[key]">
+          {{ dataEstado()!.resumen[key] }}
+        </span>
+        <span class="stat-card__label">{{ 'report.reports.status.' + key | transloco }}</span>
+      </div>
+      }
+    </div>
+
+    <!-- Doughnut chart -->
+    <div class="chart-panel">
+      <h2 class="chart-panel__title">
+        <mat-icon>donut_large</mat-icon>
+        {{ 'report.reports.charts.distByStatus' | transloco }}
+      </h2>
+      @if (doughnutData()) {
+      <div class="chart-with-legend">
+        <div class="chart-canvas-wrap chart-canvas-wrap--doughnut">
+          <canvas baseChart [data]="doughnutData()!" type="doughnut" [options]="doughnutOptions">
+          </canvas>
+        </div>
+
+        <!-- Leyenda interactiva: click = excluir/incluir estado -->
+        <div class="status-chips status-chips--vertical" role="group"
+          [attr.aria-label]="'report.reports.tabs.byStatus' | transloco">
+          @for (key of estadoKeys; track key) {
+          <button type="button" class="status-chip" [class.status-chip--off]="excluidos()[key]"
+            [style.--chip-color]="colorMap[key]" (click)="toggleEstado(key)" [attr.aria-pressed]="!excluidos()[key]">
+            <span class="status-chip__dot" aria-hidden="true"></span>
+            {{ 'report.reports.status.' + key | transloco }}
+          </button>
+          }
+        </div>
+      </div>
+      }
+    </div>
+
+    <!-- Detail table -->
+    <div class="detail-table-wrap">
+      <table class="detail-table">
+        <thead>
+          <tr>
+            <th>{{ 'report.reports.table.status' | transloco }}</th>
+            <th>{{ 'report.reports.table.total' | transloco }}</th>
+            <th>{{ 'report.reports.table.pct' | transloco }}</th>
+            <th>{{ 'report.reports.table.bar' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (key of estadosVisibles(); track key) {
+          <tr>
+            <td>
+              <span class="status-dot" [style.background]="colorMap[key]"></span>
+              {{ 'report.reports.status.' + key | transloco }}
+            </td>
+            <td class="detail-table__num" [style.color]="colorMap[key]">
+              {{ dataEstado()!.resumen[key] }}
+            </td>
+            <td class="detail-table__pct">
+              {{ (totalEstado() > 0
+              ? ((dataEstado()!.resumen[key] / totalEstado()) * 100)
+              : 0) | number:'1.0-1'
+              }}%
+            </td>
+            <td>
+              <div class="mini-bar">
+                <div class="mini-bar__fill"
+                  [style.width]="totalEstado() > 0 ? ((dataEstado()!.resumen[key] / totalEstado()) * 100) + '%' : '0%'"
+                  [style.background]="colorMap[key]"></div>
+              </div>
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+    }
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 2 — CITAS POR PROFESIONAL
+    ══════════════════════════════════════════════════════ -->
+    @if (tabActiva() === 'profesional') {
+    @if (cargandoProf()) {
+    <div class="u-state-center">
+      <div class="u-spinner-ring">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+    } @else if (errorProf()) {
+    <div class="u-state-error">
+      <mat-icon class="u-state-error__icon">error_outline</mat-icon>
+      <p class="u-state-error__title">{{ 'report.reports.error.title' | transloco }}</p>
+      <p class="u-state-error__msg">{{ errorProf() }}</p>
+      <button class="u-btn u-btn--sm u-btn--ghost" (click)="cargarProfesional()">
+        <mat-icon>refresh</mat-icon> {{ 'report.reports.error.retry' | transloco }}
+      </button>
+    </div>
+    } @else if (dataProfFiltrada().length === 0) {
+    <div class="u-state-center">
+      <mat-icon class="u-state-empty__icon">bar_chart</mat-icon>
+      <p class="u-state-empty__title">{{ 'report.reports.empty.noData' | transloco }}</p>
+    </div>
+    } @else {
+    <!-- Chips: completadas / pendientes / canceladas -->
+    <div class="status-chips">
+      @for (key of ['COMPLETED', 'PENDING', 'CANCELLED']; track key) {
+      <button type="button" class="status-chip" [class.status-chip--off]="excluidos()[key]"
+        [style.--chip-color]="colorMap[key]" (click)="toggleEstado(key)" [attr.aria-pressed]="!excluidos()[key]">
+        <span class="status-chip__dot" aria-hidden="true"></span>
+        {{ 'report.reports.status.' + key | transloco }}
+      </button>
+      }
+    </div>
+
+    <!-- Stacked bar chart -->
+    <div class="chart-panel">
+      <h2 class="chart-panel__title">
+        <mat-icon>bar_chart</mat-icon>
+        {{ 'report.reports.charts.byOperator' | transloco }}
+      </h2>
+      @if (barProfData()) {
+      <div class="chart-canvas-wrap">
+        <canvas baseChart [data]="barProfData()!" type="bar" [options]="barProfOptions">
+        </canvas>
+      </div>
+      }
+    </div>
+
+    <!-- Detail table -->
+    <div class="detail-table-wrap">
+      <table class="detail-table">
+        <thead>
+          <tr>
+            <th>{{ 'report.reports.table.operator' | transloco }}</th>
+            <th>{{ 'report.reports.table.total' | transloco }}</th>
+            <th>{{ 'report.reports.table.completed' | transloco }}</th>
+            <th>{{ 'report.reports.table.pending' | transloco }}</th>
+            <th>{{ 'report.reports.table.cancelled' | transloco }}</th>
+            <th>{{ 'report.reports.table.estIncome' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of dataProfFiltrada(); track row.professionalId) {
+          <tr>
+            <td class="detail-table__name">{{ row.professionalName }}</td>
+            <td>{{ row.totalCitas }}</td>
+            <td style="color:#00E5FF">{{ row.citasCompletadas }}</td>
+            <td style="color:#C8FF17">{{ row.citasPendientes }}</td>
+            <td style="color:#6B7280">{{ row.citasCanceladas }}</td>
+            <td style="color:#22C55E">₡ {{ row.ingresoEstimado }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+    }
+
+    <!-- ══════════════════════════════════════════════════════
+         TAB 3 — CALIFICACIONES
+    ══════════════════════════════════════════════════════ -->
+    @if (tabActiva() === 'calificaciones') {
+    @if (cargandoCal()) {
+    <div class="u-state-center">
+      <div class="u-spinner-ring">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+    } @else if (errorCal()) {
+    <div class="u-state-error">
+      <mat-icon class="u-state-error__icon">error_outline</mat-icon>
+      <p class="u-state-error__title">{{ 'report.reports.error.title' | transloco }}</p>
+      <p class="u-state-error__msg">{{ errorCal() }}</p>
+      <button class="u-btn u-btn--sm u-btn--ghost" (click)="cargarCalificaciones()">
+        <mat-icon>refresh</mat-icon> {{ 'report.reports.error.retry' | transloco }}
+      </button>
+    </div>
+    } @else if (dataCalFiltrada().length === 0) {
+    <div class="u-state-center">
+      <mat-icon class="u-state-empty__icon">star_border</mat-icon>
+      <p class="u-state-empty__title">{{ 'report.reports.empty.noReviews' | transloco }}</p>
+    </div>
+    } @else {
+    <!-- Mejor calificado -->
+    @if (mejorProfesional(); as mejor) {
+    <div class="highlight-card">
+      <mat-icon class="highlight-card__icon">emoji_events</mat-icon>
+      <div>
+        <p class="highlight-card__label">{{ 'report.reports.highlight.bestOperator' | transloco }}</p>
+        <p class="highlight-card__name">{{ mejor.professionalName }}</p>
+        <p class="highlight-card__sub">
+          ★ {{ mejor.promedioCalificacion }} · {{ mejor.totalResenas }} {{ 'report.reports.highlight.reviewsSuffix' |
+          transloco }}
+        </p>
+      </div>
+    </div>
+    }
+
+    <!-- Bar chart de promedios -->
+    <div class="chart-panel">
+      <h2 class="chart-panel__title">
+        <mat-icon>star</mat-icon>
+        {{ 'report.reports.charts.avgByOperator' | transloco }}
+      </h2>
+      @if (barCalData()) {
+      <div class="chart-canvas-wrap">
+        <canvas baseChart [data]="barCalData()!" type="bar" [options]="barCalOptions">
+        </canvas>
+      </div>
+      }
+    </div>
+
+    <!-- Detail table -->
+    <div class="detail-table-wrap">
+      <table class="detail-table">
+        <thead>
+          <tr>
+            <th>{{ 'report.reports.table.operator' | transloco }}</th>
+            <th>{{ 'report.reports.table.avg' | transloco }}</th>
+            <th>{{ 'report.reports.table.reviewsCount' | transloco }}</th>
+            <th>★★★★★</th>
+            <th>★★★★</th>
+            <th>★★★</th>
+            <th>★★</th>
+            <th>★</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (row of dataCalFiltrada(); track row.professionalId) {
+          <tr [class.detail-table__row--low]="row.promedioCalificacion > 0 && row.promedioCalificacion < 3">
+            <td class="detail-table__name">{{ row.professionalName }}</td>
+            <td>
+              <span class="rating-badge"
+                [style.color]="row.promedioCalificacion >= 4 ? '#22C55E' : row.promedioCalificacion >= 3 ? '#C8FF17' : '#EF4444'">
+                ★ {{ row.promedioCalificacion || '—' }}
+              </span>
+            </td>
+            <td>{{ row.totalResenas }}</td>
+            <td>{{ row.distribucion[5] || 0 }}</td>
+            <td>{{ row.distribucion[4] || 0 }}</td>
+            <td>{{ row.distribucion[3] || 0 }}</td>
+            <td>{{ row.distribucion[2] || 0 }}</td>
+            <td>{{ row.distribucion[1] || 0 }}</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    }
+    }
+  </div>
+</div>

@@ -9,16 +9,14 @@
     "professionals": "PROFESIONALES",
     "categories": "CATEGORÍAS",
     "specialties": "ESPECIALIDADES",
-    "services": "SERVICIOS"
+    "services": "SERVICIOS",
+    "reports": "REPORTES"
   },
   "actions": {
-    "login": "INICIAR SESIÓN",
-    "register": "REGISTRARSE",
-    "save": "Guardar",
-    "cancel": "Cancelar",
-    "edit": "Editar",
-    "delete": "Eliminar",
-    "back": "Volver"
+    "back": "Regresar",
+    "logout": "Cerrar sesión",
+    "login": "Iniciar sesión",
+    "register": "Registrarse"
   },
   "notifications": {
     "service": {
@@ -346,10 +344,10 @@
     "adminAgenda": {
       "breadcrumb": {
         "admin": "ADMIN",
-        "active": "AGENDA GLOBAL"
+        "active": "AGENDA ADMIN"
       },
       "monitorActive": "MONITOR ACTIVO",
-      "headline": "AGENDA GLOBAL",
+      "headline": "AGENDA ADMIN",
       "description": "Vista completa de todas las citas del sistema. Usa los filtros para acotarlas por estado o rango de fechas.",
       "countLabel": "TOTAL CITAS",
       "filters": {
@@ -375,10 +373,78 @@
       }
     }
   },
-  "actions": {
-    "back": "Regresar",
-    "logout": "Cerrar sesión",
-    "login": "Iniciar sesión",
-    "register": "Registrarse"
+  "report": {
+    "reports": {
+      "breadcrumb": {
+        "admin": "ADMIN",
+        "active": "REPORTES"
+      },
+      "headline": "REPORTES",
+      "description": "Análisis del comportamiento del sistema K3RNEL. Datos en tiempo real desde la API.",
+      "countLabel": "TOTAL CITAS",
+      "filters": {
+        "from": "Desde",
+        "to": "Hasta",
+        "clear": "Limpiar",
+        "title": "Filtros",
+        "professional": "Profesional",
+        "all": "Todos",
+        "quickRanges": "Rangos rápidos",
+        "today": "Hoy",
+        "last7": "7 días",
+        "last30": "30 días"
+      },
+      "tabs": {
+        "byStatus": "Citas por Estado",
+        "byProfessional": "Por Profesional",
+        "ratings": "Calificaciones"
+      },
+      "error": {
+        "title": "Error",
+        "retry": "Reintentar",
+        "loadFailed": "Error al cargar reporte"
+      },
+      "status": {
+        "PENDING": "Pendientes",
+        "ACCEPTED": "Aceptadas",
+        "COMPLETED": "Completadas",
+        "CANCELLED": "Canceladas",
+        "REJECTED": "Rechazadas"
+      },
+      "table": {
+        "status": "ESTADO",
+        "total": "TOTAL",
+        "pct": "%",
+        "bar": "BARRA",
+        "operator": "OPERADOR",
+        "completed": "COMPLETADAS",
+        "pending": "PENDIENTES",
+        "cancelled": "CANCELADAS",
+        "estIncome": "INGRESO EST.",
+        "avg": "PROMEDIO",
+        "reviewsCount": "RESEÑAS"
+      },
+      "charts": {
+        "distByStatus": "Distribución por Estado",
+        "byOperator": "Citas por Operador",
+        "avgByOperator": "Promedio de Calificación por Operador",
+        "completed": "Completadas",
+        "pending": "Pendientes",
+        "cancelled": "Canceladas",
+        "average": "Promedio (1–5)"
+      },
+      "empty": {
+        "noData": "Sin datos para mostrar",
+        "noReviews": "Sin reseñas registradas"
+      },
+      "highlight": {
+        "bestOperator": "MEJOR OPERADOR",
+        "reviewsSuffix": "reseñas"
+      },
+      "export": {
+        "pdf": "Exportar PDF",
+        "generated": "Generado"
+      }
+    }
   }
 }

@@ -88,7 +88,7 @@ export class UserAdminList {
     });
   });
 
-  totalVideojuegos = computed(() => this.FilterUsers().length);
+  totalFiltrados = computed(() => this.FilterUsers().length);
 
   clearFilters(): void {
     this.search.set('');

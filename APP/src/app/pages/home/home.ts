@@ -19,19 +19,19 @@ export class Home implements AfterViewInit, OnDestroy {
 
   cards = signal<ContentCard[]>([
     {
-      title: 'Videojuegos',
-      description: 'Mantenimiento de catálogo, categorías, etiquetas y plataformas.',
-      icon: 'sports_esports',
+      title: 'Profesionales',
+      description: 'Red de operadores certificados listos para tu próxima augmentación.',
+      icon: 'engineering',
     },
     {
-      title: 'Órdenes',
-      description: 'Registro de compras y detalle de videojuegos vendidos.',
-      icon: 'receipt_long',
+      title: 'Servicios',
+      description: 'Catálogo de procedimientos cybernéticos con duración y precio estimados.',
+      icon: 'precision_manufacturing',
     },
     {
-      title: 'Usuarios',
-      description: 'Gestión de usuarios, roles y acceso al sistema.',
-      icon: 'group',
+      title: 'Citas',
+      description: 'Reserva, seguimiento y control de estados de cada sesión.',
+      icon: 'event_available',
     },
   ]);
 

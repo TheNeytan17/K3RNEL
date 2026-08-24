@@ -1,4 +1,4 @@
-// core/services/videojuego.ts 
+// category.service.ts 
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment.development';

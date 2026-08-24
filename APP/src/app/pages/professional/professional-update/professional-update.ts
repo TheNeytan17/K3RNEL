@@ -6,7 +6,7 @@ import { ProfessionalProfile, ProfessionalProfileCreateDto, ProfessionalProfileU
 import { ProfessionalProfileService } from '../../../core/services/professionalProfile.service'
 
 @Component({
-    selector: 'app-videojuego-edit-page',
+    selector: 'app-professional-edit-page',
     standalone: true,
     imports: [ProfessionalForm],
     templateUrl: './professional-update.html',

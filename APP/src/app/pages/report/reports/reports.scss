@@ -1,0 +1,1102 @@
+// ────────────────────────────────────────────────────────────
+// K3RNEL — Reports page
+// ────────────────────────────────────────────────────────────
+$primary:   #C8FF17;
+$secondary: #00E5FF;
+$tertiary:  #D600FF;
+$bg:        #08090B;
+$surface:   #111317;
+$panel:     #181C20;
+$white:     #F5F7FA;
+$muted:     #97A0AA;
+$border:    #2A3138;
+$danger:    #EF4444;
+$success:   #22C55E;
+
+.reports-page {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba($secondary, 0.06), transparent 55%),
+    $bg;
+  min-height: 100vh;
+
+  // Grilla técnica sutil sobre toda la página
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(42, 49, 56, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42, 49, 56, 0.16) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.u-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+// ── Design system: tags / labels ─────────────────────────────
+.u-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: $muted;
+  text-transform: uppercase;
+
+  &--sep {
+    color: $border;
+    margin: 0 4px;
+  }
+
+  &--active {
+    color: $primary;
+  }
+}
+
+// ── Design system: page header ────────────────────────────────
+.u-header {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+  }
+}
+
+.u-corner--tl,
+.u-corner--br {
+  border-color: rgba($primary, 0.6);
+}
+
+.u-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba($primary, 0.6);
+  border-style: solid;
+
+  &--tl { top: 10px;    left: 10px;   border-width: 1px 0 0 1px; }
+  &--br { bottom: 10px; right: 10px;  border-width: 0 1px 1px 0; }
+}
+
+.u-header__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.u-header__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.u-header__breadcrumb {
+  display: flex;
+  align-items: center;
+}
+
+.u-header__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.u-headline {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: $white;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+
+  &__accent {
+    color: $primary;
+    animation: blink 1s step-end infinite;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.u-header__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid $border;
+}
+
+.u-desc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: $muted;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+// ── Design system: count badge ────────────────────────────────
+.u-count-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+
+  &__num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: $primary;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba($primary, 0.4);
+  }
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: $muted;
+  }
+}
+
+// ── Design system: pulse dot ──────────────────────────────────
+.u-pulse-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $primary;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba($primary, 0.6);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba($primary, 0);
+  }
+}
+
+// ── Filters bar ───────────────────────────────────────────────
+.filters-bar {
+  padding: 16px 20px;
+  background: $panel;
+  border: 1px solid $border;
+  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 16px;
+
+  &__label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    color: $primary;
+    text-transform: uppercase;
+    align-self: center;
+    margin-right: 4px;
+
+    mat-icon { font-size: 18px; width: 18px; height: 18px; }
+
+    // Cursor de terminal después del texto
+    span::after {
+      content: '_';
+      animation: blink 1s step-end infinite;
+      margin-left: 2px;
+    }
+  }
+}
+
+// ── Chips de rango rápido ────────────────────────────────────
+.quick-ranges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.range-chip {
+  position: relative;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: $muted;
+  background: transparent;
+  border: 1px solid $border;
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease,
+              box-shadow 0.25s ease, transform 0.15s ease;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+
+  // Barra inferior que se despliega al hover
+  &::after {
+    content: '';
+    position: absolute;
+    left: 20%;
+    right: 100%;
+    bottom: 3px;
+    height: 2px;
+    background: $secondary;
+    transition: right 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover {
+    color: $white;
+    border-color: rgba($secondary, 0.55);
+    transform: translateY(-1px);
+
+    &::after { right: 20%; }
+  }
+
+  &:active { transform: translateY(0) scale(0.97); }
+
+  &:focus-visible {
+    outline: none;
+    border-color: $secondary;
+    box-shadow: 0 0 0 1px rgba($secondary, 0.5);
+  }
+
+  &--active {
+    color: $bg;
+    background: $primary;
+    border-color: $primary;
+    animation: chip-glow 2.2s ease-in-out infinite;
+
+    // barra cyan apagada dentro del chip activo
+    &::after { background: rgba($bg, 0.5); right: 20%; }
+
+    &:hover { color: $bg; border-color: $primary; transform: translateY(-1px); }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba($secondary, 0.6);
+    }
+  }
+}
+
+@keyframes chip-glow {
+
+  0%,
+  100% {
+    box-shadow: 0 0 10px rgba($primary, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 0 22px rgba($primary, 0.6);
+  }
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: $muted;
+  }
+
+  &__select,
+  &__input {
+    background: $surface;
+    border: 1px solid $border;
+    color: $white;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    padding: 8px 12px;
+    outline: none;
+    min-width: 140px;
+    border-radius: 0;
+
+    &:focus { border-color: $primary; box-shadow: 0 0 0 1px rgba($primary, 0.15); }
+  }
+}
+
+// ── Tabs ──────────────────────────────────────────────────────
+.tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 32px;
+  border-bottom: 2px solid $border;
+}
+
+.tab-btn {
+  position: relative;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: transparent;
+  border: none;
+  color: $muted;
+  padding: 12px 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color 0.2s ease;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  // Subrayado que se despliega desde el centro al hover
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    right: 50%;
+    bottom: -2px;
+    height: 2px;
+    background: $secondary;
+    transition: left 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+                right 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover {
+    color: $white;
+
+    &::after { left: 15%; right: 15%; }
+    mat-icon { color: $secondary; transform: translateY(-1px); }
+  }
+
+  &--active {
+    color: $primary;
+
+    &::after {
+      left: 0;
+      right: 0;
+      background: $primary;
+      box-shadow: 0 0 10px rgba($primary, 0.7);
+    }
+
+    mat-icon { color: $primary; }
+  }
+}
+
+// ── Summary stat cards ────────────────────────────────────────
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.stat-card {
+  --accent: #{$primary};
+
+  background: $surface;
+  border: 1px solid $border;
+  border-top: 3px solid var(--accent);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+  transition: border-color 0.2s ease, box-shadow 0.25s ease,
+              transform 0.18s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba($white, 0.25);
+    box-shadow:
+      inset 0 3px 0 var(--accent),
+      0 6px 18px rgba(0, 0, 0, 0.5),
+      0 0 14px color-mix(in srgb, var(--accent) 25%, transparent);
+
+    .stat-card__value { text-shadow: 0 0 14px var(--accent); }
+  }
+
+  &__value {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2rem;
+    font-weight: 900;
+    line-height: 1;
+    transition: text-shadow 0.2s ease;
+  }
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    color: $muted;
+    text-transform: uppercase;
+  }
+}
+
+// ── Chart panel ───────────────────────────────────────────────
+.chart-panel {
+  position: relative;
+  background: $panel;
+  border: 1px solid $border;
+  padding: 28px;
+  margin-bottom: 24px;
+  overflow: hidden;
+
+  // Brackets de esquina (TL / BR)
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: rgba($primary, 0.65);
+    border-style: solid;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  &::before {
+    top: 8px;
+    left: 8px;
+    border-width: 2px 0 0 2px;
+  }
+
+  &::after {
+    bottom: 8px;
+    right: 8px;
+    border-width: 0 2px 2px 0;
+  }
+
+  // Scanlines sutiles sobre el panel
+  .chart-canvas-wrap {
+    position: relative;
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        0deg,
+        rgba(255, 255, 255, 0.02) 0px,
+        rgba(255, 255, 255, 0.02) 1px,
+        transparent 1px,
+        transparent 3px
+      );
+      pointer-events: none;
+    }
+  }
+
+  &__title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: $white;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin: 0 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    mat-icon { color: $primary; filter: drop-shadow(0 0 6px rgba($primary, 0.5)); }
+
+    // Prefijo terminal
+    &::before {
+      content: '>';
+      color: $secondary;
+      font-family: 'Share Tech Mono', monospace;
+      margin-right: 2px;
+    }
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    mat-icon { color: $primary; font-size: 18px; width: 18px; height: 18px; }
+  }
+}
+
+.chart-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 320px;
+
+  &--doughnut {
+    max-width: 480px;
+    margin: 0 auto;
+  }
+
+  canvas { max-height: 320px; }
+}
+
+// ── Detail table ──────────────────────────────────────────────
+.detail-table-wrap {
+  overflow-x: auto;
+  border: 1px solid $border;
+  margin-bottom: 24px;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+
+  thead {
+    background: rgba($primary, 0.05);
+    border-bottom: 2px solid $primary;
+  }
+
+  th {
+    padding: 10px 16px;
+    text-align: left;
+    color: $primary;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  td {
+    padding: 10px 16px;
+    border-bottom: 1px solid $border;
+    color: $white;
+    white-space: nowrap;
+  }
+
+  tbody tr {
+    transition: background 0.15s;
+    &:hover { background: rgba($primary, 0.03); }
+
+    &:last-child td { border-bottom: none; }
+
+    &:hover:not(.detail-table__row--low) {
+      background: rgba($secondary, 0.05);
+      box-shadow: inset 3px 0 0 $secondary;
+    }
+
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+
+    &.detail-table__row--low {
+      background: rgba($danger, 0.04);
+    }
+  }
+
+  &__num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  &__pct { color: $muted; }
+
+  &__name {
+    font-weight: 700;
+    color: $white;
+    max-width: 160px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 8px;
+  vertical-align: middle;
+}
+
+.mini-bar {
+  width: 100%;
+  max-width: 180px;
+  height: 6px;
+  background: rgba($border, 0.4);
+  border-radius: 0;
+  overflow: hidden;
+
+  &__fill {
+    height: 100%;
+    transition: width 0.4s ease;
+  }
+}
+
+.rating-badge {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+// ── Highlight card ────────────────────────────────────────────
+.highlight-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background:
+    linear-gradient($panel, $panel) padding-box,
+    linear-gradient(100deg, rgba($primary, 0.7), rgba($secondary, 0.5), rgba($tertiary, 0.5), rgba($primary, 0.7)) border-box;
+  border: 2px solid transparent;
+  padding: 18px 24px;
+  margin-bottom: 24px;
+  overflow: hidden;
+
+  // Borde degradado animado (el gradiente se desplaza)
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -60%;
+    background: linear-gradient(100deg, transparent 40%, rgba($secondary, 0.12), transparent 60%);
+    animation: hl-sweep 3.2s linear infinite;
+    pointer-events: none;
+  }
+
+  &__icon {
+    color: $primary;
+    filter: drop-shadow(0 0 10px rgba($primary, 0.55));
+    animation: trophy-pulse 2s ease-in-out infinite;
+  }
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: $secondary;
+  }
+
+  &__name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: $white;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    text-shadow: 0 0 16px rgba($secondary, 0.35);
+  }
+
+  &__sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $muted;
+    margin: 2px 0 0;
+
+    .star { color: $primary; }
+  }
+}
+
+@keyframes hl-sweep {
+  from { transform: translateX(-70%); }
+  to   { transform: translateX(70%); }
+}
+
+@keyframes trophy-pulse {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+// ── Shared states ─────────────────────────────────────────────
+.u-state-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
+  gap: 16px;
+}
+
+.u-spinner-ring {
+  position: relative;
+  width: 56px;
+  height: 56px;
+
+  div {
+    position: absolute;
+    width: 100%; height: 100%;
+    border: 2px solid transparent;
+    border-top-color: $primary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+
+    &:nth-child(2) { width: 80%; height: 80%; top: 10%; left: 10%; border-top-color: $secondary; animation-delay: -0.25s; }
+    &:nth-child(3) { width: 60%; height: 60%; top: 20%; left: 20%; border-top-color: $tertiary; animation-delay: -0.5s; }
+    &:nth-child(4) { width: 40%; height: 40%; top: 30%; left: 30%; border-top-color: $primary; animation-delay: -0.75s; }
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.u-state-empty__icon { font-size: 48px; color: $border; }
+.u-state-empty__title { font-family: 'Orbitron', sans-serif; font-size: 16px; color: $muted; letter-spacing: 0.1em; }
+
+.u-state-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 48px 24px;
+  border: 1px solid rgba($danger, 0.3);
+  background: rgba($danger, 0.05);
+  text-align: center;
+
+  &__icon { font-size: 40px; color: $danger; }
+  &__title { font-family: 'Orbitron', sans-serif; font-size: 16px; color: $danger; letter-spacing: 0.1em; margin: 0; }
+  &__msg { font-family: 'Share Tech Mono', monospace; font-size: 12px; color: $muted; margin: 0; }
+}
+
+@media (max-width: 768px) {
+  .tabs { overflow-x: auto; }
+  .stat-grid { grid-template-columns: repeat(2, 1fr); }
+  .chart-canvas-wrap { height: 260px; canvas { max-height: 260px; } }
+  .filters-bar { flex-direction: column; align-items: stretch; }
+}
+// ════════════════════════════════════════════════════════════
+// Animaciones de entrada (se reproducen al cambiar de tab
+// porque el contenido se recrea con bloques @if)
+// ════════════════════════════════════════════════════════════
+
+@keyframes k3-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes k3-slide-row {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes k3-grow-bar {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes k3-glow-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  60% {
+    box-shadow: 0 0 26px rgba($primary, 0.35);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ── Tarjetas de resumen: fade-up escalonado ──────────────────
+.stat-grid .stat-card {
+  animation: k3-fade-up 0.45s ease-out backwards;
+
+  @for $i from 1 through 5 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{$i * 0.08}s;
+    }
+  }
+}
+
+// ── Panel del gráfico ────────────────────────────────────────
+.chart-panel {
+  animation: k3-fade-up 0.5s ease-out 0.15s backwards;
+}
+
+// ── Filas de las tablas: slide escalonado ────────────────────
+.detail-table tbody tr {
+  animation: k3-slide-row 0.35s ease-out backwards;
+
+  @for $i from 1 through 10 {
+    &:nth-child(#{$i}) {
+      animation-delay: #{0.1 + $i * 0.05}s;
+    }
+  }
+}
+
+// Las mini-barras crecen desde la izquierda tras entrar su fila
+.detail-table .mini-bar__fill {
+  transform-origin: left center;
+  animation: k3-grow-bar 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.45s backwards;
+}
+
+// ── Highlight (MEJOR OPERADOR): pop con glow ─────────────────
+.highlight-card {
+  animation: k3-glow-pop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s backwards;
+}
+
+// ── Accesibilidad: sin animaciones si el usuario lo prefiere ─
+@media (prefers-reduced-motion: reduce) {
+  .stat-grid .stat-card,
+  .chart-panel,
+  .detail-table tbody tr,
+  .detail-table .mini-bar__fill,
+  .highlight-card,
+  .highlight-card::before,
+  .highlight-card__icon {
+    animation: none;
+  }
+
+  .tab-btn::after,
+  .range-chip::after,
+  .highlight-card::before {
+    transition: none;
+  }
+
+  .reports-page::before {
+    display: none;
+  }
+}
+
+// ── Chips de estado (filtro + leyenda en uno) ────────────────
+.status-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.status-chip {
+  --chip-color: #97a0aa;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 0.05em;
+  color: $white;
+  background: $surface;
+  border: 1px solid rgba($border, 0.9);
+  padding: 7px 14px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+
+  &__dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--chip-color);
+    box-shadow: 0 0 8px var(--chip-color);
+    flex-shrink: 0;
+    transition: all 0.18s ease;
+  }
+
+  &:hover {
+    border-color: var(--chip-color);
+
+    .status-chip__dot {
+      transform: scale(1.25);
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: var(--chip-color);
+    box-shadow: 0 0 0 1px var(--chip-color);
+  }
+
+  // Excluido: apagado y tachado — comunica "fuera del reporte"
+  &--off {
+    color: $muted;
+
+    .status-chip__dot {
+      background: $border;
+      box-shadow: none;
+      transform: scale(0.7);
+    }
+
+    .status-chip__dot,
+    & { opacity: 0.55; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .status-chip,
+  .status-chip__dot {
+    transition: none;
+  }
+}
+
+// ── Leyenda interactiva al costado del doughnut ──────────────
+.chart-with-legend {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+
+  .chart-canvas-wrap--doughnut {
+    flex: 1 1 60%;
+    min-width: 0;
+  }
+
+  .status-chips--vertical {
+    flex-direction: column;
+    align-items: stretch;
+    margin-bottom: 0;
+    flex: 0 0 auto;
+
+    .status-chip {
+      justify-content: flex-start;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .chart-with-legend {
+    flex-direction: column;
+
+    .status-chips--vertical {
+      width: 100%;
+    }
+  }
+}
+
+// ── Botón Exportar PDF (diseño propio, doble corte) ──────────
+.export-pdf {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: $primary;
+  background: rgba($primary, 0.06);
+  border: 1px solid rgba($primary, 0.55);
+  padding: 10px 20px;
+  cursor: pointer;
+  overflow: hidden;
+  clip-path: polygon(
+    0 0, calc(100% - 12px) 0, 100% 12px,
+    100% 100%, 12px 100%, 0 calc(100% - 12px)
+  );
+  transition: color 0.2s ease, background 0.25s ease,
+              box-shadow 0.3s ease, transform 0.15s ease;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  // línea de escaneo que cruza al hover
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -60%;
+    width: 40%;
+    height: 100%;
+    background: linear-gradient(100deg, transparent, rgba($primary, 0.18), transparent);
+    transform: skewX(-18deg);
+    transition: none;
+  }
+
+  &:hover:not(:disabled) {
+    color: $bg;
+    background: $primary;
+    box-shadow: 0 0 22px rgba($primary, 0.45);
+    transform: translateY(-1px);
+
+    &::before { left: 130%; transition: left 0.5s ease; }
+    mat-icon { transform: translateX(2px); }
+  }
+
+  &:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba($secondary, 0.6), 0 0 16px rgba($primary, 0.3);
+  }
+
+  &:disabled {
+    opacity: 0.55;
+    cursor: wait;
+
+    mat-icon { animation: spin-export 1s linear infinite; }
+  }
+}
+
+@keyframes spin-export {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .range-chip,
+  .range-chip::after,
+  .export-pdf,
+  .export-pdf::before,
+  .export-pdf mat-icon {
+    transition: none;
+    animation: none;
+  }
+
+  .range-chip--active { animation: none; }
+}

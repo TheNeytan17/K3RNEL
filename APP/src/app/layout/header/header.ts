@@ -18,15 +18,7 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatTooltipModule } from '@angular/material/tooltip';
 import { LanguageToggle } from '../../shared/components/language-toggle/languag-toggle';
 import { AuthService } from '../../core/services/auth.service';
-import { ROL } from '../../core/models/rol.model';
 import { ProfileDropdown } from '../../shared/components/header-profile/header-profile';
-
-export interface MenuItem {
-  label: string;
-  path: string;
-  icon: string;
-  roles?: ROL[];
-}
 
 @Component({
   selector: 'app-header',
@@ -51,12 +43,6 @@ export interface MenuItem {
 export class Header {
   private readonly authService = inject(AuthService);
   readonly menuAbierto = signal(false);
-
-  // ── Inputs ────────────────────────────────────────────────
-  readonly publicMenu = input.required<MenuItem[]>();
-  readonly adminMaintenanceMenu = input.required<MenuItem[]>();
-  readonly adminManagementMenu = input.required<MenuItem[]>();
-  readonly cartCount = input(0);
 
   // ── Outputs ───────────────────────────────────────────────
   readonly loginClient = output<void>();
@@ -91,32 +77,7 @@ export class Header {
       .join('');
   });
 
-  readonly publicMenuVisible = computed(() =>
-    this.publicMenu().filter((item) => this.puedeMostrar(item))
-  );
-
-  readonly adminMaintenanceMenuVisible = computed(() =>
-    this.adminMaintenanceMenu().filter((item) => this.puedeMostrar(item))
-  );
-
-  readonly adminManagementMenuVisible = computed(() =>
-    this.adminManagementMenu().filter((item) => this.puedeMostrar(item))
-  );
-
-  readonly mostrarMenuMantenimientos = computed(
-    () => this.adminMaintenanceMenuVisible().length > 0
-  );
-
-  readonly mostrarMenuGestion = computed(
-    () => this.adminManagementMenuVisible().length > 0
-  );
-
   // ── Methods ───────────────────────────────────────────────
-  puedeMostrar(item: MenuItem): boolean {
-    if (!item.roles?.length) return true;
-    return this.authService.tieneRol(item.roles);
-  }
-
   cerrarSesion(): void {
     this.authService.logout();
     this.logoutUser.emit();

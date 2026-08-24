@@ -9,16 +9,14 @@
     "professionals": "PROFESSIONALS",
     "categories": "CATEGORIES",
     "specialties": "SPECIALTIES",
-    "services": "SERVICES"
+    "services": "SERVICES",
+    "reports": "REPORTS"
   },
   "actions": {
-    "login": "LOG IN",
-    "register": "REGISTER",
-    "save": "Save",
-    "cancel": "Cancel",
-    "edit": "Edit",
-    "delete": "Delete",
-    "back": "Back"
+    "back": "Go back",
+    "logout": "Log out",
+    "login": "Log in",
+    "register": "Register"
   },
   "notifications": {
     "service": {
@@ -346,10 +344,10 @@
     "adminAgenda": {
       "breadcrumb": {
         "admin": "ADMIN",
-        "active": "GLOBAL AGENDA"
+        "active": "ADMIN AGENDA"
       },
       "monitorActive": "ACTIVE MONITOR",
-      "headline": "GLOBAL AGENDA",
+      "headline": "ADMIN AGENDA",
       "description": "Complete view of every appointment in the system. Use the filters to narrow them by status or date range.",
       "countLabel": "TOTAL APPOINTMENTS",
       "filters": {
@@ -375,10 +373,78 @@
       }
     }
   },
-  "actions": {
-    "back": "Go back",
-    "logout": "Log out",
-    "login": "Log in",
-    "register": "Register"
+  "report": {
+    "reports": {
+      "breadcrumb": {
+        "admin": "ADMIN",
+        "active": "REPORTS"
+      },
+      "headline": "REPORTS",
+      "description": "K3RNEL system behavior analysis. Real-time data from the API.",
+      "countLabel": "TOTAL APPOINTMENTS",
+      "filters": {
+        "from": "From",
+        "to": "To",
+        "clear": "Clear",
+        "title": "Filters",
+        "professional": "Professional",
+        "all": "All",
+        "quickRanges": "Quick ranges",
+        "today": "Today",
+        "last7": "Last 7 days",
+        "last30": "Last 30 days"
+      },
+      "tabs": {
+        "byStatus": "Appointments by Status",
+        "byProfessional": "By Professional",
+        "ratings": "Ratings"
+      },
+      "error": {
+        "title": "Error",
+        "retry": "Retry",
+        "loadFailed": "Failed to load report"
+      },
+      "status": {
+        "PENDING": "Pending",
+        "ACCEPTED": "Accepted",
+        "COMPLETED": "Completed",
+        "CANCELLED": "Cancelled",
+        "REJECTED": "Rejected"
+      },
+      "table": {
+        "status": "STATUS",
+        "total": "TOTAL",
+        "pct": "%",
+        "bar": "BAR",
+        "operator": "OPERATOR",
+        "completed": "COMPLETED",
+        "pending": "PENDING",
+        "cancelled": "CANCELLED",
+        "estIncome": "EST. INCOME",
+        "avg": "AVERAGE",
+        "reviewsCount": "REVIEWS"
+      },
+      "charts": {
+        "distByStatus": "Distribution by Status",
+        "byOperator": "Appointments per Operator",
+        "avgByOperator": "Average Rating per Operator",
+        "completed": "Completed",
+        "pending": "Pending",
+        "cancelled": "Cancelled",
+        "average": "Average (1–5)"
+      },
+      "empty": {
+        "noData": "No data to display",
+        "noReviews": "No reviews registered"
+      },
+      "highlight": {
+        "bestOperator": "BEST OPERATOR",
+        "reviewsSuffix": "reviews"
+      },
+      "export": {
+        "pdf": "Export PDF",
+        "generated": "Generado"
+      }
+    }
   }
 }

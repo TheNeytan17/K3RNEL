@@ -153,3 +153,124 @@ body {
 	background: transparent;
 	box-shadow: none;
 }
+
+/* ════════════════════════════════════════════════════════════
+   K3RNEL — Transición entre rutas (DECODE AGRESIVO)
+   El contenido llega como señal decodificándose: franjas + ruido
+   + separación RGB + BARRA DE ESCANEO neón que baja revelando.
+   ════════════════════════════════════════════════════════════ */
+.main-content > *:not(router-outlet) {
+	position: relative;
+	animation: k3-decode-in 0.85s cubic-bezier(0.3, 0, 0.7, 1);
+}
+
+/* Barra de escaneo que recorre el contenido entrante */
+.main-content > *:not(router-outlet)::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 0;
+	height: 24%;
+	z-index: 80;
+	pointer-events: none;
+	mix-blend-mode: screen;
+	background: linear-gradient(
+		to bottom,
+		transparent,
+		rgba(0, 229, 255, 0.3) 32%,
+		rgba(200, 255, 23, 0.85) 50%,
+		rgba(0, 229, 255, 0.3) 68%,
+		transparent
+	);
+	filter: blur(0.5px) drop-shadow(0 0 14px rgba(0, 229, 255, 0.7));
+	animation: k3-scan-sweep 0.85s cubic-bezier(0.3, 0, 0.7, 1) both;
+}
+
+@keyframes k3-scan-sweep {
+
+	0% {
+		transform: translateY(-130%);
+		opacity: 1;
+	}
+
+	82% {
+		opacity: 1;
+	}
+
+	100% {
+		transform: translateY(540%);
+		opacity: 0;
+	}
+}
+
+@keyframes k3-decode-in {
+
+	/* Descarga pura de arriba hacia abajo: el borde de revelado
+	   SOLO avanza hacia abajo, con flicker y RGB cyberpunk */
+
+	0% {
+		opacity: 0.1;
+		transform: scaleY(1.04);
+		clip-path: inset(0 0 100% 0);
+		filter: brightness(2.4) saturate(2)
+			drop-shadow(4px 0 rgba(214, 0, 255, 0.9))
+			drop-shadow(-4px 0 rgba(0, 229, 255, 0.9));
+	}
+
+	14% {
+		opacity: 0.8;
+		clip-path: inset(0 0 80% 0);
+	}
+
+	28% {
+		opacity: 0.55;
+		clip-path: inset(0 0 61% 0);
+		filter: brightness(2)
+			drop-shadow(3px 0 rgba(214, 0, 255, 0.75))
+			drop-shadow(-3px 0 rgba(0, 229, 255, 0.75));
+	}
+
+	42% {
+		opacity: 1;
+		clip-path: inset(0 0 44% 0);
+	}
+
+	56% {
+		clip-path: inset(0 0 29% 0);
+		filter: brightness(1.55)
+			drop-shadow(2px 0 rgba(214, 0, 255, 0.5))
+			drop-shadow(-2px 0 rgba(0, 229, 255, 0.5));
+	}
+
+	70% {
+		clip-path: inset(0 0 15% 0);
+		transform: scaleY(1.01);
+		filter: brightness(1.25);
+	}
+
+	86% {
+		clip-path: inset(0 0 4% 0);
+		transform: scaleY(1);
+		filter: brightness(1.08);
+	}
+
+	100% {
+		opacity: 1;
+		transform: none;
+		clip-path: inset(0 0 0 0);
+		filter: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.main-content > *:not(router-outlet),
+	.main-content > *:not(router-outlet)::after {
+		animation: none;
+	}
+
+	.main-content > *:not(router-outlet)::after {
+		display: none;
+	}
+}
