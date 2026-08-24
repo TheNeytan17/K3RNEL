@@ -155,7 +155,7 @@
           <mat-icon class="modal-icon">calendar_today</mat-icon>
           <div>
             <span class="modal-label">{{ 'appointment.agenda.fields.date' | transloco }}</span>
-            <span class="modal-value">{{ cita.appointmentDate | date:'dd/MM/yyyy' }}</span>
+            <span class="modal-value">{{ cita.appointmentDate | date:'dd/MM/yyyy':'UTC'}}</span>
           </div>
         </div>
 
@@ -209,7 +209,7 @@
         @if (cita.status === 'PENDING') {
           <button
             class="modal-btn modal-btn--accept"
-            (click)="aceptar(cita.id)"
+            (click)="solicitarAccion(cita, 'accept')"
             [disabled]="procesando()"
           >
             <mat-icon>check_circle</mat-icon>
@@ -217,7 +217,7 @@
           </button>
           <button
             class="modal-btn modal-btn--reject"
-            (click)="rechazar(cita.id)"
+            (click)="solicitarAccion(cita, 'reject')"
             [disabled]="procesando()"
           >
             <mat-icon>cancel</mat-icon>
@@ -228,7 +228,7 @@
         @if (cita.status === 'ACCEPTED') {
           <button
             class="modal-btn modal-btn--complete"
-            (click)="completar(cita.id)"
+            (click)="solicitarAccion(cita, 'complete')"
             [disabled]="procesando() || !puedoCompletar(cita)"
             [title]="puedoCompletar(cita)
               ? ('appointment.agenda.actions.completeTitle' | transloco)
@@ -239,7 +239,7 @@
           </button>
           <button
             class="modal-btn modal-btn--cancel"
-            (click)="cancelar(cita.id)"
+            (click)="solicitarAccion(cita, 'cancel')"
             [disabled]="procesando()"
           >
             <mat-icon>block</mat-icon>
@@ -257,6 +257,64 @@
 
       </div>
 
+    </div>
+  </div>
+}
+<!-- ═══ MODAL DE CONFIRMACIÓN DE ACCIONES ═══ -->
+@if (accionPendiente(); as pend) {
+  <div class="cx-overlay" (click)="cerrarModalAccion()" role="dialog" aria-modal="true"
+    [attr.aria-label]="'appointment.agenda.confirm.ariaLabel' | transloco">
+    <div class="cx-modal" (click)="$event.stopPropagation()" [style.--accent]="accionColor(pend.accion)">
+
+      <div class="cx-topbar">
+        <mat-icon class="cx-warn-icon">gavel</mat-icon>
+        <span class="cx-tag">{{ 'appointment.agenda.confirm.warnTag' | transloco }}</span>
+      </div>
+
+      <h3 class="cx-title">{{ 'appointment.agenda.confirm.title.' + pend.accion | transloco }}</h3>
+      <p class="cx-question">{{ 'appointment.agenda.confirm.question.' + pend.accion | transloco }}</p>
+
+      <div class="cx-cita">
+        <span class="cx-cita__servicio">{{ pend.cita.service?.name ?? '—' }}</span>
+        <span class="cx-cita__detalle">
+          {{ pend.cita.appointmentDate | date:'yyyy-MM-dd':'UTC'}} · {{ formatTime(pend.cita.startTime) }}
+          — {{ pend.cita.user?.name ?? '—' }}
+        </span>
+      </div>
+
+      @if (pend.accion === 'reject') {
+        <label class="cx-motivo-label" for="cx-motivo">
+          {{ 'appointment.agenda.confirm.motivoLabel' | transloco }}
+        </label>
+        <input id="cx-motivo" type="text" class="cx-motivo"
+          [placeholder]="'appointment.agenda.confirm.motivoPlaceholder' | transloco"
+          [ngModel]="motivoRechazo()"
+          (ngModelChange)="motivoRechazo.set($event)" />
+      }
+
+      @if (errorAccion()) {
+        <p class="cx-error">{{ errorAccion() }}</p>
+      }
+
+      <div class="cx-actions">
+        <button type="button" class="cx-btn cx-btn--ghost"
+          (click)="cerrarModalAccion()" [disabled]="procesando()">
+          {{ 'appointment.agenda.confirm.keep' | transloco }}
+        </button>
+        <button type="button" class="cx-btn"
+          [class.cx-btn--accept]="pend.accion === 'accept'"
+          [class.cx-btn--reject]="pend.accion === 'reject'"
+          [class.cx-btn--cancel]="pend.accion === 'cancel'"
+          [class.cx-btn--complete]="pend.accion === 'complete'"
+          (click)="confirmarAccion()" [disabled]="procesando()">
+          @if (procesando()) {
+            <mat-icon>hourglass_top</mat-icon>
+          } @else {
+            <mat-icon>done_all</mat-icon>
+          }
+          {{ 'appointment.agenda.confirm.yes.' + pend.accion | transloco }}
+        </button>
+      </div>
     </div>
   </div>
 }

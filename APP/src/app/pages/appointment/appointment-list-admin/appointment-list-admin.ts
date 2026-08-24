@@ -60,7 +60,9 @@ export class AppointmentListAdmin implements OnInit {
   // Filtros
   state = signal<AppointmentStatus | null>(null);
   professional = signal<number | null>(null);
-  date = signal<string | null>(null); // Guardamos la fecha formateada YYYY-MM-DD
+  // Rango de fechas (YYYY-MM-DD, inclusivos por día)
+  dateFrom = signal<string | null>(null);
+  dateTo   = signal<string | null>(null);
 
   // Estado de Paginación y Datos
   totalAppointments = signal<number>(0);
@@ -117,7 +119,8 @@ export class AppointmentListAdmin implements OnInit {
   FilterAppointments = computed(() => {
     const stateSeleccionado = this.state();
     const professionalSeleccionado = this.professional();
-    const dateSeleccionado = this.date();
+    const dateFrom = this.dateFrom();
+    const dateTo = this.dateTo();
 
     return this.appointments().filter((appointment) => {
       const coincideState = !stateSeleccionado || appointment.status === stateSeleccionado;
@@ -125,13 +128,15 @@ export class AppointmentListAdmin implements OnInit {
       const coincideProfessional =
         !professionalSeleccionado || appointment.idProfessional === professionalSeleccionado;
 
-      // Compara la fecha en formato YYYY-MM-DD
-      const appointmentDateStr = appointment.appointmentDate
-        ? appointment.appointmentDate.toString().substring(0, 10)
-        : '';
-      const coincideDate = !dateSeleccionado || appointmentDateStr === dateSeleccionado;
+      // Día calendario de la cita (YYYY-MM-DD) tomado del ISO; si el valor
+      // viniera como Date serializada en otro formato, no filtra por fecha.
+      const raw = appointment.appointmentDate?.toString() ?? '';
+      const appointmentDay = /^\d{4}-\d{2}-\d{2}/.test(raw) ? raw.slice(0, 10) : '';
 
-      return coincideState && coincideProfessional && coincideDate;
+      const coincideDesde = !dateFrom || (appointmentDay !== '' && appointmentDay >= dateFrom);
+      const coincideHasta = !dateTo || (appointmentDay !== '' && appointmentDay <= dateTo);
+
+      return coincideState && coincideProfessional && coincideDesde && coincideHasta;
     });
   });
 
@@ -149,7 +154,8 @@ export class AppointmentListAdmin implements OnInit {
   clearFilters(): void {
     this.state.set(null);
     this.professional.set(null);
-    this.date.set(null);
+    this.dateFrom.set(null);
+    this.dateTo.set(null);
     this.currentPage.set(1);
   }
 }

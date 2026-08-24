@@ -25,6 +25,7 @@ import { Perfil } from './pages/perfil/perfil';
 import { Register } from './pages/user/register/register';
 import { AppointmentProfessionalAgenda } from './pages/appointment/appointment-professional-agenda/appointment-professional-agenda';
 import { AppointmentAdminAgenda } from './pages/appointment/appointment-admin-agenda/appointment-admin-agenda';
+import { ClientHistoryComponent } from './pages/appointment/appointment-client-history/appointment-client-history';
 import { Reports } from './pages/report/reports/reports';
 
 export const routes: Routes = [
@@ -148,6 +149,13 @@ export const routes: Routes = [
                 title: 'K3RNEL - Create Appointment',
                 canActivate: [authGuard, roleGuard],
                 data: { roles: ['ADMIN', 'USER'] },
+            },
+            {
+                path: 'appointment/history',
+                component: ClientHistoryComponent,
+                title: 'K3RNEL - Mi Historial',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['USER', 'ADMIN'] },
             },
             {
                 path: 'appointment/agenda',

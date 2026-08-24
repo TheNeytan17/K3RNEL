@@ -10,7 +10,9 @@ import {
 import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { FormsModule } from '@angular/forms';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
+import { NotificationService } from '../../../core/services/notification.service';
 import { finalize } from 'rxjs';
 
 import { CalendarComponent } from '@schedule-x/angular';
@@ -125,6 +127,7 @@ function effectiveEndHours(cita: Appointment): number {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     DatePipe,
+    FormsModule,
     MatIconModule,
     TranslocoModule,
     CalendarComponent,
@@ -139,6 +142,16 @@ export class AppointmentProfessionalAgenda implements AfterViewInit, OnDestroy {
 
   /** Prefijo de claves i18n de esta página */
   private readonly i18n = 'appointment.agenda';
+
+  private readonly notificaciones = inject(NotificationService);
+
+  /** Acción esperando confirmación en el modal */
+  readonly accionPendiente = signal<{
+    cita: Appointment;
+    accion: 'accept' | 'reject' | 'cancel' | 'complete';
+  } | null>(null);
+  readonly motivoRechazo = signal('');
+  readonly errorAccion = signal<string | null>(null);
 
   // ── State ─────────────────────────────────────────────────
   readonly citas         = signal<Appointment[]>([]);
@@ -160,7 +173,7 @@ export class AppointmentProfessionalAgenda implements AfterViewInit, OnDestroy {
     // schedule-x exige locale xx-YY; se fija al crear según el idioma persistido.
     // Nota: v4 no soporta cambiar locale en runtime (sin setter y el wrapper
     // de Angular renderiza una sola vez); el calendario sigue al idioma tras recargar.
-    locale:      this.transloco.getActiveLang() === 'en' ? 'en-US' : 'es-ES',
+    locale:      this.transloco.getActiveLang() === 'en' ? 'en-GB' : 'es-ES',
     // Sin esto translate() cae a las claves crudas en inglés ('Today', 'Week', ...)
     translations: sxTranslations,
     timezone:    'America/Costa_Rica',
@@ -170,7 +183,7 @@ export class AppointmentProfessionalAgenda implements AfterViewInit, OnDestroy {
     // (igual que la agenda admin).
     weekOptions:   {
       gridHeight: 600,
-      nDays: 5,
+      nDays: 7,
       gridStep: 60,
       timeAxisFormatOptions: { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' },
     },
@@ -238,47 +251,74 @@ export class AppointmentProfessionalAgenda implements AfterViewInit, OnDestroy {
   }
 
   // ── Acciones ──────────────────────────────────────────────
-  aceptar(id: number): void {
-    this.procesando.set(true);
-    this.appointmentSvc.aceptar(id)
-      .pipe(finalize(() => this.procesando.set(false)))
-      .subscribe({
-        next:  () => { this.cerrarModal(); this.cargar(); },
-        error: this.onError,
-      });
+  // ── Acciones (modal de confirmación cyberpunk) ────────────
+  solicitarAccion(
+    cita: Appointment,
+    accion: 'accept' | 'reject' | 'cancel' | 'complete',
+  ): void {
+    this.errorAccion.set(null);
+    this.motivoRechazo.set('');
+    this.accionPendiente.set({ cita, accion });
   }
 
-  rechazar(id: number): void {
-    const motivo = prompt(this.transloco.translate(`${this.i18n}.prompts.rejectReason`));
-    if (!motivo?.trim()) return;
-    this.procesando.set(true);
-    this.appointmentSvc.rechazar(id, motivo)
-      .pipe(finalize(() => this.procesando.set(false)))
-      .subscribe({
-        next:  () => { this.cerrarModal(); this.cargar(); },
-        error: this.onError,
-      });
+/** Color de la ACCIÓN (no del estado): verde aceptar, rojo rechazar/cancelar */
+  accionColor(accion: 'accept' | 'reject' | 'cancel' | 'complete'): string {
+    if (accion === 'accept') return '#22C55E';
+    if (accion === 'reject' || accion === 'cancel') return '#EF4444';
+    if (accion === 'complete') return '#00E5FF';
+    return '#97A0AA';
   }
 
-  cancelar(id: number): void {
-    if (!confirm(this.transloco.translate(`${this.i18n}.confirms.cancel`))) return;
-    this.procesando.set(true);
-    this.appointmentSvc.cancelar(id)
-      .pipe(finalize(() => this.procesando.set(false)))
-      .subscribe({
-        next:  () => { this.cerrarModal(); this.cargar(); },
-        error: this.onError,
-      });
+  cerrarModalAccion(): void {
+    if (this.procesando()) return;
+    this.accionPendiente.set(null);
   }
 
-  completar(id: number): void {
-    if (!confirm(this.transloco.translate(`${this.i18n}.confirms.complete`))) return;
+  confirmarAccion(): void {
+    const pend = this.accionPendiente();
+    if (!pend || this.procesando()) return;
+
+    const { cita, accion } = pend;
+
+    let motivo: string | undefined;
+    if (accion === 'reject') {
+      motivo = this.motivoRechazo().trim();
+      if (!motivo) {
+        this.errorAccion.set(
+          this.transloco.translate(`${this.i18n}.confirm.motivoRequired`),
+        );
+        return;
+      }
+    }
+
     this.procesando.set(true);
-    this.appointmentSvc.completar(id)
+    this.errorAccion.set(null);
+
+    const peticiones = {
+      accept: this.appointmentSvc.aceptar(cita.id),
+      reject: this.appointmentSvc.rechazar(cita.id, motivo),
+      cancel: this.appointmentSvc.cancelar(cita.id),
+      complete: this.appointmentSvc.completar(cita.id),
+    } as const;
+
+    peticiones[accion]
       .pipe(finalize(() => this.procesando.set(false)))
       .subscribe({
-        next:  () => { this.cerrarModal(); this.cargar(); },
-        error: this.onError,
+        next: () => {
+          this.accionPendiente.set(null);
+          this.cerrarModal(); // cierra también el detalle: era el bug de la pestaña pegada
+          this.notificaciones.success(
+            this.transloco.translate(`appointment.agenda.confirm.toast.${accion}`),
+          );
+          this.cargar();
+        },
+        error: err => {
+          const msg =
+            err.error?.message ??
+            this.transloco.translate('appointment.agenda.error.generic');
+          this.errorAccion.set(msg);
+          this.notificaciones.error(msg);
+        },
       });
   }
 

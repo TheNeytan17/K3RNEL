@@ -1,0 +1,284 @@
+<div class="history-page">
+    <div class="u-page">
+
+        <!-- ── Header ─────────────────────────────────────────── -->
+        <div class="u-header">
+            <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+            <div class="u-corner u-corner--br" aria-hidden="true"></div>
+            <div class="u-header__inner">
+                <div class="u-header__meta">
+                    <span class="u-tag">{{ 'appointment.clientHistory.breadcrumb.client' | transloco }}</span>
+                    <span class="u-tag u-tag--sep">/</span>
+                    <span class="u-tag u-tag--active">{{ 'appointment.clientHistory.breadcrumb.active' | transloco
+                        }}</span>
+                </div>
+                <h1 class="u-headline">
+                    {{ 'appointment.clientHistory.headline' | transloco }}<span class="u-headline__accent">_</span>
+                </h1>
+                <div class="u-header__foot">
+                    <p class="u-desc">{{ 'appointment.clientHistory.description' | transloco }}</p>
+
+                    <button type="button" class="btn-nueva" (click)="irANuevaCita()">
+                        <mat-icon>add_circle</mat-icon>
+                        {{ 'appointment.clientHistory.newCita' | transloco }}
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── Búsqueda ───────────────────────────────────────── -->
+        <div class="content-grid">
+
+
+            <!-- ═══ COLUMNA PRINCIPAL ═══ -->
+            <div class="content-main">
+
+                <div class="search-bar">
+                    <mat-icon class="search-bar__icon">search</mat-icon>
+                    <input class="search-bar__input" type="text"
+                        [placeholder]="'appointment.clientHistory.searchPlaceholder' | transloco" [ngModel]="busqueda()"
+                        (ngModelChange)="buscar($event)"
+                        [attr.aria-label]="'appointment.clientHistory.searchPlaceholder' | transloco" />
+                </div>
+
+                <!-- ── Loading / Error ────────────────────────────────── -->
+                @if (cargando()) {
+                <div class="u-state-center">
+                    <div class="u-spinner-ring">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                </div>
+                }
+
+                @if (!cargando() && error()) {
+                <div class="u-state-error">
+                    <mat-icon class="u-state-error__icon">error_outline</mat-icon>
+                    <p class="u-state-error__title">{{ 'appointment.clientHistory.error.title' | transloco }}</p>
+                    <p class="u-state-error__msg">{{ error() }}</p>
+                    <button class="u-btn u-btn--sm u-btn--ghost" (click)="cargar()">
+                        <mat-icon>refresh</mat-icon> {{ 'appointment.agenda.error.retry' | transloco }}
+                    </button>
+                </div>
+                }
+
+                <!-- ═══ TIMELINE CRONOLÓGICA ═══ -->
+                @if (!cargando() && !error()) {
+
+                @if (ordenadas().length === 0) {
+                <div class="u-state-center">
+                    <mat-icon class="empty-icon">history</mat-icon>
+                    <p class="empty-text">{{ 'appointment.clientHistory.empty' | transloco }}</p>
+                </div>
+                } @else {
+                <div class="timeline-head">
+                    <span>{{ 'appointment.clientHistory.timelineTitle' | transloco }}</span>
+                    <span class="timeline-head__count">{{ ordenadas().length }}</span>
+                </div>
+
+                <ol class="timeline">
+                    @for (cita of filas(); track cita.id) {
+                    <li class="tl-item" [style.--chip-color]="statusColor(cita.status)">
+                        <!-- Marcador cronológico -->
+                        <span class="tl-dot" [style.background]="statusColor(cita.status)" aria-hidden="true"></span>
+
+                        <!-- Fecha + hora -->
+                        <div class="tl-cuando">
+                            <span class="tl-fecha">{{ cita.appointmentDate | date: 'yyyy-MM-dd':'UTC' }}</span>
+                            <span class="tl-hora">{{ formatTime(cita.startTime) }}</span>
+                        </div>
+
+                        <!-- Contenido -->
+                        <div class="tl-body">
+                            <span class="tl-servicio">{{ cita.service?.name ?? '—' }}</span>
+                            <span class="tl-profesional">{{ cita.professional?.user?.name ?? '—' }}</span>
+                            @if (cita.status === 'COMPLETED' && cita.reviews?.length) {
+                              <span class="tl-stars" [title]="'appointment.clientHistory.review.ratedTitle' | transloco">
+                                @for (s of stars(cita.reviews![0].rating); track $index) {
+                                  <span class="tl-star" [class.tl-star--off]="!s">★</span>
+                                }
+                              </span>
+                            }
+                        </div>
+
+                        <!-- Estado -->
+                        <span class="status-chip" [style.--chip-color]="statusColor(cita.status)">
+                            <span class="status-chip__dot" aria-hidden="true"></span>
+                            {{ 'appointment.agenda.status.' + cita.status | transloco }}
+                        </span>
+
+                        <!-- Acciones -->
+                        <div class="tl-actions">
+                            <button type="button" class="action-btn" (click)="verDetalle(cita.id)"
+                                [title]="'appointment.clientHistory.tooltips.detail' | transloco"
+                                [attr.aria-label]="'appointment.clientHistory.tooltips.detail' | transloco">
+                                <mat-icon>visibility</mat-icon>
+                            </button>
+                            @if (cita.status === 'COMPLETED' && !cita.reviews?.length) {
+                                <button type="button" class="action-btn action-btn--star"
+                                    (click)="abrirResena(cita)"
+                                    [title]="'appointment.clientHistory.review.openTooltip' | transloco"
+                                    [attr.aria-label]="'appointment.clientHistory.review.openTooltip' | transloco">
+                                    <mat-icon>star</mat-icon>
+                                </button>
+                            }
+                            @if (cita.status === 'PENDING') {
+                            <button type="button" class="action-btn action-btn--danger" (click)="abrirModalCancel(cita)"
+                                [title]="'appointment.clientHistory.tooltips.cancel' | transloco"
+                                [attr.aria-label]="'appointment.clientHistory.tooltips.cancel' | transloco">
+                                <mat-icon>cancel</mat-icon>
+                            </button>
+                            }
+                        </div>
+                    </li>
+                    }
+                </ol>
+
+                <!-- Paginación client-side -->
+                @if (paginas() > 1) {
+                <nav class="pager" [attr.aria-label]="'appointment.clientHistory.pagination' | transloco">
+                    <button type="button" class="pager__btn" [disabled]="paginaSegura() === 1"
+                        (click)="paginaActual.set(paginaActual() - 1)">‹</button>
+                    @for (p of paginasArray(); track p) {
+                    <button type="button" class="pager__btn" [class.pager__btn--active]="p === paginaSegura()"
+                        (click)="paginaActual.set(p)">{{ p }}</button>
+                    }
+                    <button type="button" class="pager__btn" [disabled]="paginaSegura() === paginas()"
+                        (click)="paginaActual.set(paginaActual() + 1)">›</button>
+                </nav>
+                }
+                }
+
+                }
+
+            </div><!-- /content-main -->
+
+            <!-- ═══ ASIDE DERECHA: próxima cita ═══ -->
+            <aside class="content-aside">
+                @if (proxima(); as p) {
+                <div class="next-panel" [style.--accent]="statusColor(p.c.status)">
+                    <div class="next-panel__tag">
+                        <span class="next-pulse" aria-hidden="true"></span>
+                        {{ 'appointment.clientHistory.next.label' | transloco }}
+                        <span class="next-when">{{ proximaCuando() }}</span>
+                    </div>
+                    <div class="next-panel__body">
+                        <h2 class="next-servicio">{{ p.c.service.name }}</h2>
+                        <p class="next-meta">
+                            {{ p.c.appointmentDate | date: 'yyyy-MM-dd':'UTC' }} · {{ formatTime(p.c.startTime) }}
+                            — {{ p.c.professional.user.name }}
+                        </p>
+
+                    </div>
+                </div>
+                } @else {
+                <div class="no-upcoming">
+                    <mat-icon aria-hidden="true">event_busy</mat-icon>
+                    <span>{{ 'appointment.clientHistory.next.none' | transloco }}</span>
+                </div>
+                }
+            </aside>
+        </div><!-- /content-grid -->
+
+    </div>
+
+<!-- ═══ MODAL DE CANCELACIÓN ═══ -->
+@if (citaACancelar(); as c) {
+  <div class="modal-overlay" (click)="cerrarModalCancel()" role="dialog" aria-modal="true"
+    [attr.aria-label]="'appointment.clientHistory.modal.ariaLabel' | transloco">
+    <div class="modal-warn" (click)="$event.stopPropagation()">
+      <div class="mw-topbar">
+        <mat-icon class="mw-warn-icon">warning_amber</mat-icon>
+        <span class="mw-tag">{{ 'appointment.clientHistory.modal.warnTag' | transloco }}</span>
+      </div>
+
+      <h3 class="mw-title">{{ 'appointment.clientHistory.modal.title' | transloco }}</h3>
+      <p class="mw-question">{{ 'appointment.clientHistory.modal.question' | transloco }}</p>
+
+      <div class="mw-cita">
+        <span class="mw-cita__servicio">{{ c.service?.name ?? '—' }}</span>
+        <span class="mw-cita__detalle">
+          {{ c.appointmentDate | date: 'yyyy-MM-dd':'UTC' }} · {{ formatTime(c.startTime) }}
+          — {{ c.professional?.user?.name ?? '—' }}
+        </span>
+      </div>
+
+      @if (errorModal()) {
+        <p class="mw-error">{{ errorModal() }}</p>
+      }
+
+      <div class="mw-actions">
+        <button type="button" class="mw-btn mw-btn--keep"
+          (click)="cerrarModalCancel()"
+          [disabled]="procesando()">
+          {{ 'appointment.clientHistory.modal.keep' | transloco }}
+        </button>
+        <button type="button" class="mw-btn mw-btn--confirm"
+          (click)="confirmarCancelar()"
+          [disabled]="procesando()">
+          @if (procesando()) {
+            <mat-icon>hourglass_top</mat-icon>
+          } @else {
+            <mat-icon>delete_forever</mat-icon>
+          }
+          {{ 'appointment.clientHistory.modal.confirm' | transloco }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+<!-- ═══ MODAL DE RESEÑA ═══ -->
+@if (resenaAbierta(); as c) {
+  <div class="modal-overlay modal-resena-overlay" (click)="cerrarResena()" role="dialog" aria-modal="true"
+    [attr.aria-label]="'appointment.clientHistory.review.ariaLabel' | transloco">
+    <div class="modal-resena" (click)="$event.stopPropagation()">
+      <div class="mr-topbar">
+        <mat-icon class="mr-icon">reviews</mat-icon>
+        <span class="mr-tag">{{ 'appointment.clientHistory.review.tag' | transloco }}</span>
+      </div>
+
+      <h3 class="mr-title">{{ 'appointment.clientHistory.review.title' | transloco }}</h3>
+      <p class="mr-servicio">{{ c.service?.name ?? '—' }} · {{ formatTime(c.startTime) }}</p>
+
+      <div class="mr-stars" role="radiogroup"
+        [attr.aria-label]="'appointment.clientHistory.review.starsAria' | transloco">
+        @for (n of [1, 2, 3, 4, 5]; track n) {
+          <button type="button" class="mr-star-btn"
+            [class.mr-star-btn--on]="ratingSeleccionado() >= n"
+            (click)="setRating(n)"
+            [attr.aria-label]="n">★</button>
+        }
+      </div>
+
+      <textarea class="mr-comentario" rows="3" maxlength="255"
+        [placeholder]="'appointment.clientHistory.review.commentPlaceholder' | transloco"
+        [ngModel]="comentarioResena()"
+        (ngModelChange)="comentarioResena.set($event)">
+      </textarea>
+
+      @if (errorResena()) {
+        <p class="mr-error">{{ errorResena() }}</p>
+      }
+
+      <div class="mr-actions">
+        <button type="button" class="mw-btn mw-btn--keep"
+          (click)="cerrarResena()" [disabled]="enviandoResena()">
+          {{ 'appointment.clientHistory.modal.keep' | transloco }}
+        </button>
+        <button type="button" class="mw-btn mr-send"
+          (click)="enviarResena()"
+          [disabled]="ratingSeleccionado() < 1 || enviandoResena()">
+          @if (enviandoResena()) {
+            <mat-icon>hourglass_top</mat-icon>
+          } @else {
+            <mat-icon>send</mat-icon>
+          }
+          {{ 'appointment.clientHistory.review.send' | transloco }}
+        </button>
+      </div>
+    </div>
+  </div>
+}
+</div>

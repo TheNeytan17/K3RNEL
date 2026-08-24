@@ -31,8 +31,10 @@
                 @if (esAdmin()) {
                   <a routerLink="/appointment/agenda" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.appointments' | transloco }}</a>
                   <a routerLink="/reports" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.reports' | transloco }}</a>
-                } @else {
+                } @else if (rol() === 'PROFESSIONAL') {
                   <a routerLink="/professional/agenda" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.appointments' | transloco }}</a>
+                } @else if (rol() === 'USER') {
+                  <a routerLink="/appointment/history" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.appointments' | transloco }}</a>
                 }
 
                 <!-- MANTENIMIENTOS: solo administradores con sesión activa -->

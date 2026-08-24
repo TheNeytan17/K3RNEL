@@ -1,0 +1,1221 @@
+// ────────────────────────────────────────────────────────────
+// K3RNEL — Client History (historial de citas del usuario)
+// ────────────────────────────────────────────────────────────
+$primary:   #C8FF17;
+$secondary: #00E5FF;
+$tertiary:  #D600FF;
+$bg:        #08090B;
+$surface:   #111317;
+$panel:     #181C20;
+$white:     #F5F7FA;
+$muted:     #97A0AA;
+$border:    #2A3138;
+$danger:    #EF4444;
+
+.history-page {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba($secondary, 0.05), transparent 55%),
+    $bg;
+  min-height: 100vh;
+}
+
+.u-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+// ── Design system: header ─────────────────────────────────────
+.u-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: $muted;
+  text-transform: uppercase;
+
+  &--sep { color: $border; margin: 0 4px; }
+  &--active { color: $primary; }
+}
+
+.u-header {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+  }
+}
+
+.u-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba($primary, 0.6);
+  border-style: solid;
+
+  &--tl { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+  &--br { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+}
+
+.u-header__inner { position: relative; z-index: 1; }
+
+.u-header__meta {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.u-headline {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.2rem);
+  font-weight: 900;
+  color: $white;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+
+  &__accent {
+    color: $primary;
+    animation: blink 1s step-end infinite;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% { opacity: 1; }
+
+  50% { opacity: 0; }
+}
+
+.u-header__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid $border;
+}
+
+.u-desc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: $muted;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+.u-count-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+
+  &__num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: $primary;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba($primary, 0.4);
+  }
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: $muted;
+  }
+}
+
+// ── Búsqueda ──────────────────────────────────────────────────
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: $panel;
+  border: 1px solid $border;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus-within {
+    border-color: $primary;
+    box-shadow: 0 0 0 1px rgba($primary, 0.25), 0 0 18px rgba($primary, 0.12);
+  }
+
+  &__icon { color: $muted; font-size: 20px; width: 20px; height: 20px; }
+
+  &__input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: $white;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+
+    &::placeholder { color: $muted; opacity: 0.7; }
+  }
+}
+
+// ── Tabla ─────────────────────────────────────────────────────
+.table-panel {
+  background: $panel;
+  border: 1px solid $border;
+  padding: 8px;
+  overflow-x: auto;
+}
+
+.detail-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+
+  th {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: $primary;
+    border-bottom: 1px solid rgba($primary, 0.4);
+  }
+
+  td {
+    padding: 12px 14px;
+    color: $white;
+    border-bottom: 1px solid rgba($border, 0.6);
+  }
+
+  tbody tr {
+    transition: background 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      background: rgba($secondary, 0.05);
+      box-shadow: inset 3px 0 0 $secondary;
+    }
+
+    &:last-child td { border-bottom: none; }
+  }
+}
+
+.cell-date { color: $muted; white-space: nowrap; }
+.cell-time { color: $secondary; white-space: nowrap; }
+.cell-service { color: $white; }
+
+// Chip de estado con punto neón
+.status-chip {
+  --chip-color: #97a0aa;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: $white;
+  white-space: nowrap;
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--chip-color);
+    box-shadow: 0 0 8px var(--chip-color);
+    flex-shrink: 0;
+  }
+}
+
+// Acciones
+.cell-actions { white-space: nowrap; }
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  margin-right: 6px;
+  background: transparent;
+  border: 1px solid $border;
+  color: $muted;
+  cursor: pointer;
+  transition: all 0.18s ease;
+
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+
+  &:hover {
+    color: $secondary;
+    border-color: rgba($secondary, 0.55);
+    box-shadow: 0 0 10px rgba($secondary, 0.25);
+  }
+
+  &--danger:hover {
+    color: $danger;
+    border-color: rgba($danger, 0.55);
+    box-shadow: 0 0 10px rgba($danger, 0.3);
+  }
+
+  &:focus-visible {
+    outline: none;
+    border-color: $secondary;
+    box-shadow: 0 0 0 1px rgba($secondary, 0.5);
+  }
+}
+
+// ── Paginación ────────────────────────────────────────────────
+.pager {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 16px 8px 8px;
+}
+
+.pager__btn {
+  min-width: 32px;
+  height: 32px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: $muted;
+  background: transparent;
+  border: 1px solid $border;
+  cursor: pointer;
+  transition: all 0.18s ease;
+
+  &:hover:not(:disabled) {
+    color: $white;
+    border-color: rgba($secondary, 0.55);
+  }
+
+  &--active {
+    color: $bg;
+    background: $primary;
+    border-color: $primary;
+    box-shadow: 0 0 10px rgba($primary, 0.4);
+  }
+
+  &:disabled { opacity: 0.35; cursor: not-allowed; }
+}
+
+// ── Estados ───────────────────────────────────────────────────
+.u-state-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 72px 24px;
+}
+
+.empty-icon { font-size: 48px; width: 48px; height: 48px; color: $border; }
+
+.empty-text {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: $muted;
+}
+
+.u-spinner-ring {
+  position: relative;
+  width: 56px;
+  height: 56px;
+
+  div {
+    position: absolute;
+    width: 100%; height: 100%;
+    border: 2px solid transparent;
+    border-top-color: $primary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+
+    &:nth-child(2) { width: 80%; height: 80%; top: 10%; left: 10%; border-top-color: $secondary; animation-delay: -0.25s; }
+    &:nth-child(3) { width: 60%; height: 60%; top: 20%; left: 20%; border-top-color: $tertiary; animation-delay: -0.5s; }
+    &:nth-child(4) { width: 40%; height: 40%; top: 30%; left: 30%; border-top-color: $primary; animation-delay: -0.75s; }
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.u-state-error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 56px 24px;
+  text-align: center;
+
+  &__icon { color: $danger; font-size: 42px; width: 42px; height: 42px; }
+  &__title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    color: $danger;
+    margin: 0;
+  }
+  &__msg {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $muted;
+    margin: 0;
+  }
+}
+
+// ── Botón NUEVA CITA ─────────────────────────────────────────
+.btn-nueva {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	font-family: 'Orbitron', sans-serif;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+	text-transform: uppercase;
+	color: #08090b;
+	background: $primary;
+	border: 1px solid $primary;
+	padding: 12px 22px;
+	cursor: pointer;
+	clip-path: polygon(
+		0 0, calc(100% - 10px) 0, 100% 10px,
+		100% 100%, 10px 100%, 0 calc(100% - 10px)
+	);
+	transition: box-shadow 0.25s ease, transform 0.15s ease;
+
+	mat-icon { font-size: 18px; width: 18px; height: 18px; }
+
+	&:hover {
+		box-shadow: 0 0 20px rgba($primary, 0.5);
+		transform: translateY(-1px);
+	}
+
+	&:active { transform: scale(0.97); }
+}
+
+// ── Panel PRÓXIMA CITA ───────────────────────────────────────
+.next-panel {
+	--accent: #{$secondary};
+
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	margin-bottom: 24px;
+	padding: 16px 18px;
+	background:
+		linear-gradient($panel, $panel) padding-box,
+		linear-gradient(100deg, rgba($secondary, 0.7), rgba($primary, 0.6), rgba($secondary, 0.7)) border-box;
+	border: 2px solid transparent;
+	overflow: hidden;
+
+	&__tag {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 7px;
+		font-family: 'Share Tech Mono', monospace;
+		font-size: 9px;
+		letter-spacing: 0.16em;
+		color: $secondary;
+
+		.next-when {
+			font-size: 9px;
+			padding: 2px 7px;
+		}
+	}
+
+	&__body { flex: 1; min-width: 0; }
+
+	&__body .next-servicio {
+		font-family: 'Orbitron', sans-serif;
+		font-size: 0.9rem;
+		font-weight: 900;
+		color: $white;
+		letter-spacing: 0.03em;
+		text-transform: uppercase;
+		margin: 0 0 3px;
+		line-height: 1.25;
+	}
+
+	&__body .next-meta {
+		font-family: 'Share Tech Mono', monospace;
+		font-size: 10px;
+		color: $muted;
+		margin: 0;
+	}
+}
+
+.next-pulse {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: var(--accent);
+	box-shadow: 0 0 10px var(--accent);
+	animation: next-blink 1.1s steps(2) infinite;
+}
+
+@keyframes next-blink {
+
+	0%, 100% { opacity: 1; }
+
+	50% { opacity: 0.25; }
+}
+
+.next-when {
+	color: var(--accent);
+	border: 1px solid var(--accent);
+	padding: 3px 9px;
+}
+
+.next-icon {
+	margin-left: auto;
+	color: var(--accent);
+	filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.5));
+}
+
+// ── Timeline cronológica ─────────────────────────────────────
+.timeline-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 11px;
+	letter-spacing: 0.18em;
+	color: $muted;
+	text-transform: uppercase;
+	margin-bottom: 14px;
+	padding-left: 26px;
+
+	&__count {
+		color: $primary;
+		border: 1px solid rgba($primary, 0.45);
+		padding: 2px 9px;
+	}
+}
+
+.timeline {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.tl-item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	padding: 14px 16px 14px 30px;
+	background: rgba(17, 19, 23, 0.65);
+	border: 1px solid rgba($border, 0.7);
+	margin-bottom: 10px;
+	transition: background 0.15s ease, box-shadow 0.15s ease;
+
+	// riel vertical que conecta los marcadores
+	// centrado EXACTO con .tl-dot (dot center = left 19px)
+	&::before {
+		content: '';
+		position: absolute;
+		left: 18px;
+		top: -10px;
+		bottom: -10px;
+		width: 2px;
+		background: rgba($border, 0.8);
+	}
+
+	&:first-child::before { top: 50%; }
+
+	&:last-child::before { bottom: 50%; }
+
+	&:hover {
+		background: rgba($secondary, 0.06);
+		box-shadow: inset 0 0 0 1px rgba($secondary, 0.35);
+	}
+}
+
+.tl-dot {
+	position: absolute;
+	left: 19px;
+	top: 50%;
+	transform: translate(-50%, -50%);
+	width: 12px;
+	height: 12px;
+	border-radius: 50%;
+	background: var(--chip-color);
+	box-shadow: 0 0 10px var(--chip-color);
+	z-index: 1;
+}
+
+.tl-cuando {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	flex-shrink: 0;
+	min-width: 96px;
+
+	.tl-fecha { font-size: 12px; color: $white; white-space: nowrap; }
+	.tl-hora { font-size: 11px; color: $secondary; }
+}
+
+.tl-body {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+
+	.tl-servicio {
+		color: $white;
+		font-weight: bold;
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	.tl-profesional { font-size: 11px; color: $muted; }
+}
+
+.status-chip {
+	--chip-color: #97a0aa;
+
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 11px;
+	letter-spacing: 0.06em;
+	color: $white;
+	white-space: nowrap;
+	flex-shrink: 0;
+
+	&__dot {
+		width: 8px;
+		height: 8px;
+		border-radius: 50%;
+		background: var(--chip-color);
+		box-shadow: 0 0 8px var(--chip-color);
+	}
+}
+
+.tl-actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+.action-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	background: transparent;
+	border: 1px solid $border;
+	color: $muted;
+	cursor: pointer;
+	transition: all 0.18s ease;
+
+	mat-icon { font-size: 16px; width: 16px; height: 16px; }
+
+	&:hover {
+		color: $secondary;
+		border-color: rgba($secondary, 0.55);
+		box-shadow: 0 0 10px rgba($secondary, 0.25);
+	}
+
+	&--danger:hover {
+		color: $danger;
+		border-color: rgba($danger, 0.55);
+		box-shadow: 0 0 10px rgba($danger, 0.3);
+	}
+
+	&:focus-visible {
+		outline: none;
+		border-color: $secondary;
+		box-shadow: 0 0 0 1px rgba($secondary, 0.5);
+	}
+}
+
+@media (max-width: 700px) {
+
+	.tl-item {
+		flex-wrap: wrap;
+		row-gap: 8px;
+	}
+
+	.next-icon { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.next-pulse,
+	.next-panel::before,
+	.highlight-card::before {
+		animation: none;
+	}
+}
+
+// ── Layout dos columnas: timeline + aside derecha ────────────
+.content-grid {
+	display: grid;
+			grid-template-columns: minmax(0, 1fr) 300px;
+	gap: 20px;
+	align-items: start;
+}
+
+.content-aside {
+	position: sticky;
+	top: 24px;
+}
+
+// Estado vacío del aside
+.no-upcoming {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 8px;
+	padding: 26px 16px;
+	background: rgba(17, 19, 23, 0.65);
+	border: 1px dashed $border;
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 11px;
+	letter-spacing: 0.12em;
+	color: $muted;
+
+	mat-icon { color: $border; font-size: 30px; width: 30px; height: 30px; }
+}
+
+// Panel vertical compacto para el aside angosto
+.content-aside .next-panel {
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+
+	.next-icon {
+		position: absolute;
+		right: 14px;
+		bottom: 14px;
+		margin: 0;
+	}
+}
+
+@media (max-width: 900px) {
+
+	.content-grid {
+		grid-template-columns: 1fr;
+	}
+
+	/* En móvil el panel vuelve arriba y a lo ancho */
+	.content-aside {
+		order: -1;
+		position: static;
+	}
+}
+
+
+// ════════════════════════════════════════════════════════════
+// PRÓXIMA CITA — capa cyberpunk (pisa los estilos base)
+// ════════════════════════════════════════════════════════════
+.content-grid .next-panel {
+	position: relative;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 14px;
+	padding: 22px 20px;
+	overflow: hidden;
+
+	// Borde degradado neón
+	background:
+		linear-gradient($surface, $surface) padding-box,
+		linear-gradient(160deg,
+			rgba($secondary, 0.85),
+			rgba($primary, 0.55),
+			rgba($tertiary, 0.65),
+			rgba($secondary, 0.85)) border-box;
+	border: 2px solid transparent;
+	box-shadow: 0 0 24px rgba($secondary, 0.12);
+
+	// Barra superior doble lima/cyan
+	&::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3px;
+		background: linear-gradient(90deg, $primary, $secondary);
+		box-shadow: 0 0 10px rgba($primary, 0.5);
+	}
+
+	// Scanlines internas
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: repeating-linear-gradient(
+			0deg,
+			rgba(255, 255, 255, 0.025) 0 1px,
+			transparent 1px 3px
+		);
+		pointer-events: none;
+	}
+
+	.next-panel__tag {
+		font-size: 11px;
+		letter-spacing: 0.24em;
+	}
+
+	.next-pulse {
+		width: 9px;
+		height: 9px;
+		box-shadow: 0 0 12px var(--accent);
+	}
+
+	.next-when {
+		font-size: 11px;
+		color: #08090b;
+		background: var(--accent);
+		border-color: var(--accent);
+		animation: when-glow 1.6s ease-in-out infinite;
+	}
+}
+
+@keyframes when-glow {
+
+	0%,
+	100% {
+		box-shadow: 0 0 8px rgba(200, 255, 23, 0.45);
+	}
+
+	50% {
+		box-shadow: 0 0 20px rgba(200, 255, 23, 0.75);
+	}
+}
+
+.content-grid .next-panel__body .next-servicio {
+	font-size: 1.2rem;
+	line-height: 1.25;
+	text-shadow:
+		0 0 14px rgba($secondary, 0.35),
+		0 0 34px rgba($secondary, 0.15);
+}
+
+.content-grid .next-panel__body .next-meta {
+	font-size: 11.5px;
+	color: rgba($white, 0.85);
+}
+
+.content-grid .next-icon {
+	position: absolute;
+	right: 14px;
+	bottom: 12px;
+	margin: 0;
+	font-size: 26px !important;
+	width: 26px !important;
+	height: 26px !important;
+	color: var(--accent);
+	filter: drop-shadow(0 0 12px rgba($secondary, 0.7));
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.content-grid .next-when,
+	.content-grid .next-icon,
+	.content-grid .next-panel::after {
+		animation: none;
+	}
+}
+
+// ═══ Modal de cancelación (advertencia centrada) ═══
+.modal-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 9000;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(8, 9, 11, 0.88);
+	backdrop-filter: blur(6px);
+	animation: mw-fade 0.2s ease both;
+}
+
+@keyframes mw-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+.modal-warn {
+	position: relative;
+	width: 100%;
+	max-width: 440px;
+	background: #111317;
+	border: 1px solid rgba($danger, 0.5);
+	padding: 22px 26px;
+	overflow: hidden;
+	animation: mw-shake-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+	// barra superior roja doble
+	&::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3px;
+		background: linear-gradient(90deg, $danger, #ff8a80);
+		box-shadow: 0 0 14px rgba($danger, 0.55);
+	}
+}
+
+@keyframes mw-shake-in {
+
+	0% {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+
+	35% {
+		transform: translateX(-6px);
+	}
+
+	55% {
+		transform: translateX(5px);
+	}
+
+	75% {
+		transform: translateX(-2px);
+	}
+
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.mw-topbar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.mw-warn-icon {
+	color: $danger;
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
+	filter: drop-shadow(0 0 8px rgba($danger, 0.6));
+	animation: mw-blink 1.2s steps(2) infinite;
+}
+
+@keyframes mw-blink {
+
+	0%, 100% { opacity: 1; }
+
+	50% { opacity: 0.35; }
+}
+
+.mw-tag {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 10px;
+	letter-spacing: 0.24em;
+	color: $danger;
+}
+
+.mw-title {
+	font-family: 'Orbitron', sans-serif;
+	font-size: 1.15rem;
+	font-weight: 900;
+	letter-spacing: 0.05em;
+	color: $white;
+	margin: 0 0 8px;
+	text-transform: uppercase;
+}
+
+.mw-question {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 12px;
+	line-height: 1.7;
+	color: $muted;
+	margin: 0 0 14px;
+}
+
+.mw-cita {
+	border: 1px solid $border;
+	background: rgba(13, 15, 19, 0.8);
+	padding: 12px 16px;
+	margin-bottom: 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+
+	&__servicio {
+		font-family: 'Orbitron', sans-serif;
+		font-size: 13px;
+		font-weight: 700;
+		color: $white;
+	}
+
+	&__detalle {
+		font-family: 'Share Tech Mono', monospace;
+		font-size: 11px;
+		color: $muted;
+	}
+}
+
+.mw-error {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 11px;
+	color: $danger;
+	margin: 0 0 10px;
+}
+
+.mw-actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.mw-btn {
+	flex: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	font-family: 'Orbitron', sans-serif;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	padding: 11px 14px;
+	cursor: pointer;
+	clip-path: polygon(
+		0 0, calc(100% - 9px) 0, 100% 9px,
+		100% 100%, 9px 100%, 0 calc(100% - 9px)
+	);
+	transition: all 0.18s ease;
+
+	mat-icon { font-size: 15px; width: 15px; height: 15px; }
+
+	&--keep {
+		color: $muted;
+		background: transparent;
+		border: 1px solid $border;
+
+		&:hover:not(:disabled) {
+			color: $white;
+			border-color: rgba(#f5f7fa, 0.4);
+		}
+	}
+
+	&--confirm {
+		color: $white;
+		background: rgba($danger, 0.16);
+		border-color: rgba($danger, 0.65);
+
+		&:hover:not(:disabled) {
+			background: rgba($danger, 0.32);
+			box-shadow: 0 0 16px rgba($danger, 0.4);
+		}
+	}
+
+	&:disabled {
+		opacity: 0.5;
+		cursor: wait;
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 2px rgba($secondary, 0.55);
+	}
+}
+
+// ═══ Modal de reseña (calavera → estrellas) ═══
+.modal-resena-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 9200;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(8, 9, 11, 0.88);
+	backdrop-filter: blur(6px);
+	animation: mw-fade 0.2s ease both;
+}
+
+.modal-resena {
+	width: 100%;
+	max-width: 420px;
+	background: #111317;
+	border: 1px solid rgba($primary, 0.5);
+	padding: 22px 26px;
+	overflow: hidden;
+	animation: mw-shake-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+	// barra superior lime/cyan
+	&::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3px;
+		background: linear-gradient(90deg, $primary, $secondary);
+		box-shadow: 0 0 14px rgba($primary, 0.45);
+	}
+}
+
+.mr-topbar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 8px;
+}
+
+.mr-icon {
+	color: $primary;
+	font-size: 20px !important;
+	width: 20px !important;
+	height: 20px !important;
+}
+
+.mr-tag {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 10px;
+	letter-spacing: 0.24em;
+	color: $secondary;
+	text-transform: uppercase;
+}
+
+.mr-title {
+	font-family: 'Orbitron', sans-serif;
+	font-size: 1.1rem;
+	font-weight: 900;
+	letter-spacing: 0.05em;
+	color: $white;
+	margin: 0 0 4px;
+	text-transform: uppercase;
+}
+
+.mr-servicio {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 11px;
+	color: $muted;
+	margin: 0 0 14px;
+}
+
+// Estrellas seleccionables
+.mr-stars {
+	display: flex;
+	gap: 6px;
+	margin-bottom: 14px;
+}
+
+.mr-star-btn {
+	background: transparent;
+	border: none;
+	padding: 0 2px;
+	cursor: pointer;
+	font-size: 26px;
+	line-height: 1;
+	color: $border;
+	text-shadow: none;
+	transition:
+		color 0.15s ease,
+		transform 0.15s ease,
+		text-shadow 0.2s ease;
+
+	&:hover,
+	&:focus-visible {
+		outline: none;
+		transform: scale(1.18) rotate(6deg);
+	}
+
+	&--on {
+		color: $primary;
+		text-shadow:
+			0 0 10px rgba($primary, 0.65),
+			0 0 22px rgba($primary, 0.3);
+
+		&:hover {
+			text-shadow:
+				0 0 16px rgba($primary, 0.95),
+				0 0 30px rgba($primary, 0.4);
+		}
+	}
+}
+
+.mr-comentario {
+	width: 100%;
+	box-sizing: border-box;
+	resize: vertical;
+	min-height: 64px;
+	background: rgba(13, 15, 19, 0.85);
+	border: 1px solid $border;
+	color: $white;
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 12px;
+	line-height: 1.6;
+	padding: 10px 12px;
+	outline: none;
+	margin-bottom: 14px;
+
+	&:focus {
+		border-color: $primary;
+		box-shadow: 0 0 0 1px rgba($primary, 0.25);
+	}
+}
+
+.mr-error {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 11px;
+	color: $danger;
+	margin: 0 0 10px;
+}
+
+.mr-actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+// Envío: sólido lima con glow
+.mr-send:not(:disabled):hover {
+	box-shadow: 0 0 18px rgba($primary, 0.55);
+	transform: translateY(-1px);
+}
+
+// Estrellas mini en la fila de la timeline (cuando ya tiene reseña)
+.tl-stars {
+	display: inline-flex;
+	gap: 2px;
+	margin-top: 3px;
+
+	.tl-star {
+		color: $primary;
+		font-size: 11px;
+		text-shadow: 0 0 6px rgba($primary, 0.5);
+
+		&--off {
+			color: $border;
+			text-shadow: none;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.modal-resena-overlay,
+	.modal-resena,
+	.mr-star-btn {
+		animation: none;
+		transition: none;
+	}
+}

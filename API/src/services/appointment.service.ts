@@ -86,6 +86,7 @@ export const appointmentService = {
             include: {
                 user: { select: { id: true, email: true, name: true } },
                 service: { select: { id: true, name: true, estimatedDuration: true } },
+                reviews: true,
                 professional: {
                     select: {
                         id: true,

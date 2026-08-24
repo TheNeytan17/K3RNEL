@@ -239,6 +239,16 @@
       "footer": {
         "already_registered": "YA TENGO ACCESO"
       }
+    },
+    "denied": {
+      "terminalLine": "ACCESS_DENIED // SECTOR_RESTRINGIDO",
+      "title": "ACCESO_DENEGADO",
+      "description": "Tus credenciales no poseen permisos para acceder a esta sección del sistema K3RNEL.",
+      "whyTag": "WHY",
+      "whyText": "La página solicitada está restringida según el rol asignado a tu sesión. Si crees que es un error, contacta a un administrador.",
+      "back": "REGRESAR",
+      "home": "INICIO",
+      "laugh": "JA"
     }
   },
   "validation": {
@@ -339,6 +349,38 @@
       "confirms": {
         "cancel": "¿Cancelar esta cita?",
         "complete": "¿Marcar esta cita como completada?"
+      },
+      "confirm": {
+        "warnTag": "CONFIRMACIÓN",
+        "ariaLabel": "Confirmar acción sobre la cita",
+        "title": {
+          "accept": "ACEPTAR CITA",
+          "reject": "RECHAZAR CITA",
+          "cancel": "CANCELAR CITA",
+          "complete": "COMPLETAR CITA"
+        },
+        "question": {
+          "accept": "¿Confirmas que deseas ACEPTAR esta cita?",
+          "reject": "¿Confirmas que deseas RECHAZAR esta cita? Debes indicar el motivo.",
+          "cancel": "¿Confirmas que deseas CANCELAR esta cita? Esta acción no se puede deshacer.",
+          "complete": "¿Confirmas que deseas marcar esta cita como COMPLETADA?"
+        },
+        "motivoLabel": "// Motivo del rechazo",
+        "motivoPlaceholder": "Describe el motivo...",
+        "motivoRequired": "El motivo del rechazo es obligatorio.",
+        "keep": "NO, VOLVER",
+        "yes": {
+          "accept": "SÍ, ACEPTAR",
+          "reject": "SÍ, RECHAZAR",
+          "cancel": "SÍ, CANCELAR",
+          "complete": "SÍ, COMPLETAR"
+        },
+        "toast": {
+          "accept": "Cita aceptada correctamente",
+          "reject": "Rechazo registrado correctamente",
+          "cancel": "Cita cancelada correctamente",
+          "complete": "Cita completada correctamente"
+        }
       }
     },
     "adminAgenda": {
@@ -370,6 +412,69 @@
       },
       "actions": {
         "viewFullDetail": "Ver detalle completo"
+      }
+    },
+    "clientHistory": {
+      "breadcrumb": {
+        "client": "CLIENTE",
+        "active": "MI HISTORIAL"
+      },
+      "headline": "MI HISTORIAL",
+      "description": "Todas tus citas del sistema K3RNEL con su estado actual. Cancela las pendientes o consulta los detalles.",
+      "countLabel": "CITAS",
+      "searchPlaceholder": "Buscar por servicio, profesional o estado...",
+      "columns": {
+        "date": "FECHA",
+        "time": "HORA",
+        "service": "SERVICIO",
+        "professional": "PROFESIONAL",
+        "status": "ESTADO",
+        "actions": "ACCIONES"
+      },
+      "tooltips": {
+        "detail": "Ver detalle",
+        "cancel": "Cancelar cita"
+      },
+      "cancelConfirm": "¿Cancelar esta cita?",
+      "empty": "No hay citas que coincidan con tu búsqueda.",
+      "pagination": "Paginación",
+      "error": {
+        "title": "Error",
+        "load": "No fue posible cargar tu historial",
+        "generic": "Ocurrió un error"
+      },
+      "newCita": "Nueva cita",
+      "timelineTitle": "Orden cronológico",
+      "next": {
+        "label": "PRÓXIMA CITA",
+        "now": "EN CURSO",
+        "today": "HOY",
+        "tomorrow": "MAÑANA",
+        "inDays": "EN",
+        "none": "SIN PRÓXIMA CITA"
+      },
+      "modal": {
+        "warnTag": "ADVERTENCIA",
+        "title": "CANCELAR CITA",
+        "question": "¿Seguro que deseas cancelar esta cita? Esta acción no se puede deshacer.",
+        "ariaLabel": "Confirmar cancelación de cita",
+        "keep": "NO, VOLVER",
+        "confirm": "SÍ, CANCELAR"
+      },
+      "toast": {
+        "cancelOk": "Cita cancelada correctamente"
+      },
+      "review": {
+        "openTooltip": "Dejar reseña",
+        "ratedTitle": "Tu calificación",
+        "ariaLabel": "Dejar reseña de la cita",
+        "tag": "RESEÑA DEL CLIENTE",
+        "title": "DEJAR RESEÑA",
+        "starsAria": "Calificación de 1 a 5 estrellas",
+        "commentPlaceholder": "Comentario (opcional)...",
+        "send": "PUBLICAR RESEÑA",
+        "toastOk": "Reseña publicada correctamente",
+        "errorSend": "No fue posible publicar tu reseña"
       }
     }
   },

@@ -6,6 +6,7 @@ import { SpecialtiesRoutes } from './specialties.routes';
 import { ProfessionalRoutes } from './professional.routes';
 import { AppointmentRoutes } from './appointment.routes';
 import { ImageRoutes } from './image.routes';
+import { ReviewRoutes } from './review.routes';
 import { ReportRoutes } from './report.routes';
 
 export class AppRoutes {
@@ -19,6 +20,7 @@ export class AppRoutes {
         router.use('/professional', ProfessionalRoutes.routes)
         router.use('/appointment', AppointmentRoutes.routes)
         router.use('/images', ImageRoutes.routes)
+        router.use('/review', ReviewRoutes.routes)
         router.use('/report', ReportRoutes.routes)
         return router;
     }

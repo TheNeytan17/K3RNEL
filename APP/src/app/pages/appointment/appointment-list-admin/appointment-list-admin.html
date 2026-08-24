@@ -88,11 +88,22 @@
             </mat-form-field>
         </div>
 
-        <!-- Filter by Date -->
+        <!-- Filter by Date Range -->
         <div class="u-field">
-            <label class="u-field__label">// Filter_Date</label>
+            <label class="u-field__label" for="flt-from">// From_Date</label>
             <mat-form-field appearance="outline" class="u-mat-field">
-                <input matInput class="mat-input" type="date" [ngModel]="date()" (ngModelChange)="date.set($event); onFilterChange()" />
+                <input matInput id="flt-from" class="mat-input" type="date"
+                    [ngModel]="dateFrom()"
+                    (ngModelChange)="dateFrom.set($event); onFilterChange()" />
+            </mat-form-field>
+        </div>
+
+        <div class="u-field">
+            <label class="u-field__label" for="flt-to">// To_Date</label>
+            <mat-form-field appearance="outline" class="u-mat-field">
+                <input matInput id="flt-to" class="mat-input" type="date"
+                    [ngModel]="dateTo()"
+                    (ngModelChange)="dateTo.set($event); onFilterChange()" />
             </mat-form-field>
         </div>
 
@@ -193,7 +204,7 @@
                 <div class="u-card__field">
                     <span class="u-card__field-label">Date</span>
                     <span class="u-card__field-value" style="color: #F5F7FA;">
-                        {{ app.appointmentDate | date:'yyyy-MM-dd' }}
+                        {{ app.appointmentDate | date:'yyyy-MM-dd':'UTC'}}
                     </span>
                 </div>
 

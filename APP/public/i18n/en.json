@@ -239,6 +239,16 @@
       "footer": {
         "already_registered": "ALREADY REGISTERED"
       }
+    },
+    "denied": {
+      "terminalLine": "ACCESS_DENIED // RESTRICTED_SECTOR",
+      "title": "ACCESS_DENIED",
+      "description": "Your credentials do not have permission to access this section of the K3RNEL system.",
+      "whyTag": "WHY",
+      "whyText": "The requested page is restricted based on the role assigned to your session. If you think this is a mistake, contact an administrator.",
+      "back": "GO BACK",
+      "home": "HOME",
+      "laugh": "HA"
     }
   },
   "validation": {
@@ -339,6 +349,38 @@
       "confirms": {
         "cancel": "Cancel this appointment?",
         "complete": "Mark this appointment as completed?"
+      },
+      "confirm": {
+        "warnTag": "CONFIRMATION",
+        "ariaLabel": "Confirm appointment action",
+        "title": {
+          "accept": "ACCEPT APPOINTMENT",
+          "reject": "REJECT APPOINTMENT",
+          "cancel": "CANCEL APPOINTMENT",
+          "complete": "COMPLETE APPOINTMENT"
+        },
+        "question": {
+          "accept": "Do you confirm that you want to ACCEPT this appointment?",
+          "reject": "Do you confirm that you want to REJECT this appointment? You must provide a reason.",
+          "cancel": "Do you confirm that you want to CANCEL this appointment? This action cannot be undone.",
+          "complete": "Do you confirm that you want to mark this appointment as COMPLETED?"
+        },
+        "motivoLabel": "// Rejection reason",
+        "motivoPlaceholder": "Describe the reason...",
+        "motivoRequired": "The rejection reason is required.",
+        "keep": "NO, GO BACK",
+        "yes": {
+          "accept": "YES, ACCEPT",
+          "reject": "YES, REJECT",
+          "cancel": "YES, CANCEL",
+          "complete": "YES, COMPLETE"
+        },
+        "toast": {
+          "accept": "Appointment accepted successfully",
+          "reject": "Rejection registered successfully",
+          "cancel": "Appointment cancelled successfully",
+          "complete": "Appointment completed successfully"
+        }
       }
     },
     "adminAgenda": {
@@ -370,6 +412,69 @@
       },
       "actions": {
         "viewFullDetail": "View full detail"
+      }
+    },
+    "clientHistory": {
+      "breadcrumb": {
+        "client": "CLIENT",
+        "active": "MY HISTORY"
+      },
+      "headline": "MY HISTORY",
+      "description": "All your K3RNEL system appointments with their current status. Cancel pending ones or check details.",
+      "countLabel": "APPOINTMENTS",
+      "searchPlaceholder": "Search by service, professional or status...",
+      "columns": {
+        "date": "DATE",
+        "time": "TIME",
+        "service": "SERVICE",
+        "professional": "PROFESSIONAL",
+        "status": "STATUS",
+        "actions": "ACTIONS"
+      },
+      "tooltips": {
+        "detail": "View detail",
+        "cancel": "Cancel appointment"
+      },
+      "cancelConfirm": "Cancel this appointment?",
+      "empty": "No appointments match your search.",
+      "pagination": "Pagination",
+      "error": {
+        "title": "Error",
+        "load": "Your history could not be loaded",
+        "generic": "Something went wrong"
+      },
+      "newCita": "New appointment",
+      "timelineTitle": "Chronological order",
+      "next": {
+        "label": "NEXT APPOINTMENT",
+        "now": "IN PROGRESS",
+        "today": "TODAY",
+        "tomorrow": "TOMORROW",
+        "inDays": "IN",
+        "none": "NO UPCOMING"
+      },
+      "modal": {
+        "warnTag": "WARNING",
+        "title": "CANCEL APPOINTMENT",
+        "question": "Are you sure you want to cancel this appointment? This action cannot be undone.",
+        "ariaLabel": "Confirm appointment cancellation",
+        "keep": "NO, GO BACK",
+        "confirm": "YES, CANCEL IT"
+      },
+      "toast": {
+        "cancelOk": "Appointment cancelled successfully"
+      },
+      "review": {
+        "openTooltip": "Leave a review",
+        "ratedTitle": "Your rating",
+        "ariaLabel": "Review this appointment",
+        "tag": "CLIENT REVIEW",
+        "title": "LEAVE A REVIEW",
+        "starsAria": "Rating from 1 to 5 stars",
+        "commentPlaceholder": "Comment (optional)...",
+        "send": "POST REVIEW",
+        "toastOk": "Review posted successfully",
+        "errorSend": "Your review could not be posted"
       }
     }
   },

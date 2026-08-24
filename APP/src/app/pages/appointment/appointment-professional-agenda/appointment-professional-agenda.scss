@@ -595,9 +595,13 @@ $success:   #22C55E;
   }
 
   &--cancel {
-    color: $muted;
-    border-color: $border;
-    &:not(:disabled):hover { color: $white; border-color: rgba($white, 0.3); }
+    color: #ef4444;
+    border-color: rgba(239, 68, 68, 0.55);
+    &:not(:disabled):hover {
+      color: #ff6b6b;
+      border-color: rgba(239, 68, 68, 0.85);
+      background: rgba(239, 68, 68, 0.1);
+    }
   }
 
   &--info {
@@ -661,4 +665,417 @@ $success:   #22C55E;
   .modal-btn--info {
     margin-left: 0;
   }
+}
+
+// ═══ Modal de confirmación de acciones (cx-*) ═══
+// ════════════════════════════════════════════════════════════
+
+.cx-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 9500;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(8, 9, 11, 0.88);
+	backdrop-filter: blur(6px);
+	animation: cx-fade 0.2s ease both;
+}
+
+@keyframes cx-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+.cx-modal {
+	position: relative;
+	width: 100%;
+	max-width: 460px;
+	background: #111317;
+	border: 1px solid rgba($border, 1);
+	padding: 22px 26px;
+	overflow: hidden;
+	animation: cx-shake-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+	--cx-accent: #{$primary};
+
+	&[style*='--accent'] {
+		// el color llega inline por estado
+	}
+
+	// barra superior del color de la acción
+	&::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3px;
+		background: var(--cx-accent, #{$primary});
+		box-shadow: 0 0 14px var(--cx-accent, #{$primary});
+	}
+}
+
+@keyframes cx-shake-in {
+
+	0% {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+
+	35% { transform: translateX(-6px); }
+
+	55% { transform: translateX(5px); }
+
+	75% { transform: translateX(-2px); }
+
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.cx-topbar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.cx-warn-icon {
+	color: var(--cx-accent, #{$primary});
+	font-size: 20px !important;
+	width: 20px !important;
+	height: 20px !important;
+	filter: drop-shadow(0 0 8px var(--cx-accent, #{$primary}));
+}
+
+.cx-tag {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 10px;
+	letter-spacing: 0.24em;
+	color: var(--cx-accent, #{$muted});
+	text-transform: uppercase;
+}
+
+.cx-title {
+	font-family: 'Orbitron', sans-serif;
+	font-size: 1.15rem;
+	font-weight: 900;
+	letter-spacing: 0.05em;
+	color: $white;
+	margin: 0 0 8px;
+	text-transform: uppercase;
+}
+
+.cx-question {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 12px;
+	line-height: 1.7;
+	color: $muted;
+	margin: 0 0 14px;
+}
+
+.cx-cita {
+	border: 1px solid $border;
+	background: rgba(13, 15, 19, 0.8);
+	padding: 12px 16px;
+	margin-bottom: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+
+	&__servicio {
+		font-family: 'Orbitron', sans-serif;
+		font-size: 13px;
+		font-weight: 700;
+		color: $white;
+	}
+
+	&__detalle {
+		font-family: 'Share Tech Mono', monospace;
+		font-size: 11px;
+		color: $muted;
+	}
+}
+
+.cx-motivo-label {
+	display: block;
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 9px;
+	letter-spacing: 0.18em;
+	color: $muted;
+	text-transform: uppercase;
+	margin-bottom: 5px;
+}
+
+.cx-motivo {
+	width: 100%;
+	background: rgba(13, 15, 19, 0.8);
+	border: 1px solid $border;
+	color: $white;
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 12px;
+	padding: 10px 12px;
+	outline: none;
+	box-sizing: border-box;
+
+	&:focus {
+		border-color: var(--cx-accent, #{$primary});
+		box-shadow: 0 0 0 1px rgba($primary, 0.25);
+	}
+}
+
+.cx-error {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 11px;
+	color: $danger;
+	margin: 0 0 10px;
+}
+
+.cx-actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.cx-btn {
+	flex: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	font-family: 'Orbitron', sans-serif;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	padding: 11px 14px;
+	cursor: pointer;
+	background: transparent;
+	border: 1px solid $border;
+	color: $muted;
+	transition: all 0.18s ease;
+	clip-path: polygon(
+		0 0, calc(100% - 9px) 0, 100% 9px,
+		100% 100%, 9px 100%, 0 calc(100% - 9px)
+	);
+
+	mat-icon { font-size: 15px; width: 15px; height: 15px; }
+
+	&:disabled {
+		opacity: 0.5;
+		cursor: wait;
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 2px rgba($secondary, 0.55);
+	}
+
+	&--ghost:hover:not(:disabled) {
+		color: $white;
+		border-color: rgba(#f5f7fa, 0.4);
+	}
+
+	&--accept {
+		color: #22c55e;
+		border-color: rgba(34, 197, 94, 0.65);
+		background: rgba(34, 197, 94, 0.12);
+	}
+
+	&--reject {
+		color: #ef4444;
+		border-color: rgba(239, 68, 68, 0.65);
+		background: rgba(239, 68, 68, 0.12);
+	}
+
+	&--cancel {
+		color: #ef4444;
+		border-color: rgba(239, 68, 68, 0.65);
+		background: rgba(239, 68, 68, 0.12);
+	}
+
+	&--complete {
+		color: #00e5ff;
+		border-color: rgba(0, 229, 255, 0.65);
+		background: rgba(0, 229, 255, 0.1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cx-overlay,
+	.cx-modal {
+		animation: none;
+	}
+}
+
+
+// ════════════════════════════════════════════════════════════
+// CYBER CALENDAR SKIN — schedule-x con estética K3RNEL
+// ════════════════════════════════════════════════════════════
+
+:host {
+	// Esquinas cuadradas en todo el calendario
+	--sx-rounding-small: 0;
+	--sx-rounding-extra-large: 0;
+
+	// Bordes más finos y tenues
+	--sx-border: 1px solid rgba(42, 49, 56, 0.7);
+	--sx-color-shadow: rgba(0, 0, 0, 0.65);
+
+	// Superficies profundas
+	--sx-color-surface-container-low: #{$bg};
+	--sx-color-surface-bright: #{$panel};
+
+	// Acentos
+	--sx-color-secondary: #{$secondary};
+	--sx-color-secondary-container: rgba($secondary, 0.12);
+	--sx-color-on-secondary-container: #{$secondary};
+	--sx-color-tertiary: #{$tertiary};
+}
+
+.calendar-wrapper ::ng-deep {
+
+	// Marco exterior con brillo interno sutil
+	.sx__calendar-wrapper {
+		box-shadow:
+			inset 0 0 60px rgba($primary, 0.04),
+			0 0 30px rgba(0, 0, 0, 0.45);
+	}
+
+	// ── Cabecera estilo terminal ──
+	.sx__calendar-header {
+		border-bottom: 1px solid $border;
+		background: linear-gradient(180deg, rgba($primary, 0.05), transparent);
+	}
+
+	.sx__calendar-header__titles > * {
+		font-family: 'Orbitron', sans-serif !important;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: $white !important;
+	}
+
+	.sx__button {
+		color: $white;
+		border-radius: 0;
+		transition: color 0.18s ease, background 0.18s ease;
+
+		&:hover {
+			color: $primary;
+			background: rgba($primary, 0.08);
+		}
+	}
+
+	// Botón HOY: cuadrado lime con glow al hover
+	.sx__today-button {
+		border-radius: 0;
+		border: 1px solid rgba($primary, 0.5);
+		font-family: 'Share Tech Mono', monospace !important;
+		letter-spacing: 0.12em;
+
+		&:hover {
+			background: rgba($primary, 0.14);
+			box-shadow: 0 0 14px rgba($primary, 0.35);
+		}
+	}
+
+	// Flechas de navegación cyan
+	.sx__chevron-wrapper svg {
+		stroke: $muted;
+		transition: stroke 0.18s ease, transform 0.18s ease;
+	}
+
+	.sx__chevron-wrapper:hover svg {
+		stroke: $secondary;
+		transform: scale(1.15);
+	}
+
+	// ── Nombres de días (LUN MAR...) ──
+	.sx__date-picker__day-name,
+	.sx__month-agenda-day-name,
+	.sx__week-grid-hour,
+	.sx__time-axis {
+		font-family: 'Share Tech Mono', monospace !important;
+		letter-spacing: 0.1em;
+	}
+
+	.sx__date-picker__day-name {
+		color: $secondary !important;
+		text-transform: uppercase;
+	}
+
+	// Día de HOY en el date-picker: cuadrado lime con glow
+	.sx__date-picker__day.sx__date-picker__day--today {
+		border-radius: 0;
+		box-shadow:
+			inset 0 0 0 1px var(--denied-cyan, #00e5ff),
+			0 0 14px rgba(200, 255, 23, 0.35);
+	}
+
+	// ── Línea de hora actual: neón con pulso ──
+	.sx__current-time-indicator {
+		height: 2px;
+		background: $secondary;
+		box-shadow: 0 0 10px $secondary;
+		animation: sx-time-pulse 2.4s ease-in-out infinite;
+	}
+
+	@keyframes sx-time-pulse {
+
+		0%,
+		100% { box-shadow: 0 0 6px rgba($secondary, 0.55); }
+
+		50% { box-shadow: 0 0 16px rgba($secondary, 0.95); }
+	}
+
+	// ── Eventos: angulares + elevación al hover ──
+	.sx__event {
+		border-radius: 0;
+		backdrop-filter: blur(3px);
+		transition:
+			box-shadow 0.18s ease,
+			transform 0.18s ease,
+			filter 0.18s ease;
+
+		&:hover {
+			transform: translateY(-1px);
+			z-index: 5;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.calendar-wrapper ::ng-deep .sx__current-time-indicator,
+	.calendar-wrapper ::ng-deep .sx__event {
+		animation: none;
+		transition: none;
+	}
+}
+
+
+// ── Separación visual entre eventos contiguos ──
+// Sin esto, dos citas pegadas se leen como UNA barra gigante
+.calendar-wrapper ::ng-deep {
+
+	.sx__time-grid-event {
+		// aire a los costados del bloque
+		margin-inline: 2px;
+
+		// borde oscuro propio: cada cita se ve como pieza individual
+		box-shadow:
+			inset 0 0 0 1px rgba(8, 9, 11, 0.85),
+			0 2px 8px rgba(0, 0, 0, 0.4);
+	}
+
+	// separador horizontal entre eventos que comparten columna
+	.sx__time-grid-event + .sx__time-grid-event,
+	.sx__time-grid-day .sx__event {
+		outline: 1px solid rgba(8, 9, 11, 0.7);
+		outline-offset: -1px;
+	}
 }

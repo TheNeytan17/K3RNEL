@@ -11,8 +11,9 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
+import { NotificationService } from '../../../core/services/notification.service';
 import { finalize } from 'rxjs';
 
 import { CalendarComponent } from '@schedule-x/angular';
@@ -103,6 +104,20 @@ function effectiveEndHours(cita: Appointment): number {
     : startHours + normalizeDecimalHours(cita.service?.estimatedDuration ?? 1);
 }
 
+/** Hora de pared 'YYYY-MM-DD HH:mm' (ya es hora CR: schedule-x la coloca sin convertir) */
+function toWallClock(date: Date | string, decimalHours: number): string {
+	const civilDate = toPlainDateFromApiValue(date);
+	const totalMinutes = decimalHoursToMinutes(decimalHours);
+	const { hour, minute, dayOffset } = minutesToHHMM(totalMinutes);
+	const targetDate = civilDate.add({ days: dayOffset });
+
+	const pad = (n: number) => String(n).padStart(2, '0');
+	return (
+		`${targetDate.year}-${pad(targetDate.month)}-${pad(targetDate.day)} ` +
+		`${pad(hour)}:${pad(minute)}`
+	);
+}
+
 const STATUS_CALENDAR_ID: Record<string, string> = {
   PENDING: 'pending', ACCEPTED: 'accepted', REJECTED: 'rejected',
   CANCELLED: 'cancelled', COMPLETED: 'completed',
@@ -115,6 +130,7 @@ const STATUS_CALENDAR_ID: Record<string, string> = {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     DatePipe,
+    FormsModule,
     MatIconModule,
     ReactiveFormsModule,
     TranslocoModule,
@@ -132,6 +148,16 @@ export class AppointmentAdminAgenda implements AfterViewInit, OnDestroy {
   private readonly i18n = 'appointment.adminAgenda';
   /** Claves compartidas con la agenda profesional (acciones genéricas) */
   private readonly i18nAcciones = 'appointment.agenda';
+
+  private readonly notificaciones = inject(NotificationService);
+
+  /** Acción esperando confirmación en el modal */
+  readonly accionPendiente = signal<{
+    cita: Appointment;
+    accion: 'accept' | 'reject' | 'cancel' | 'complete';
+  } | null>(null);
+  readonly motivoRechazo = signal('');
+  readonly errorAccion = signal<string | null>(null);
 
   // ── State ─────────────────────────────────────────────────
   readonly citas    = signal<Appointment[]>([]);
@@ -201,14 +227,15 @@ export class AppointmentAdminAgenda implements AfterViewInit, OnDestroy {
     defaultView:    createViewWeek().name,
     // schedule-x exige locale xx-YY; se fija al crear según el idioma persistido.
     // v4 no soporta cambiar locale en runtime: sigue al idioma tras recargar.
-    locale:         this.transloco.getActiveLang() === 'en' ? 'en-US' : 'es-ES',
+    locale:         this.transloco.getActiveLang() === 'en' ? 'en-GB' : 'es-ES',
     // Sin esto translate() cae a las claves crudas en inglés ('Today', ...)
     translations:   sxTranslations,
+    timezone:       'America/Costa_Rica',
     firstDayOfWeek: 1,
     isDark:         true,
     // Sin dayBoundaries: día completo 00:00–24:00, todas las horas visibles
     // (con scroll interno). gridHeight alto para que cada hora sea legible.
-    weekOptions:    { gridHeight: 600, nDays: 5, gridStep: 60 },
+    weekOptions:    { gridHeight: 600, nDays: 7, gridStep: 60 },
     plugins:        [this.eventsPlugin],
     calendars: {
       pending:   { colorName: 'pending',   lightColors: { main: '#C8FF17', container: '#1a2500', onContainer: '#C8FF17' }, darkColors: { main: '#C8FF17', container: '#1a2500', onContainer: '#C8FF17' } },
@@ -275,6 +302,18 @@ export class AppointmentAdminAgenda implements AfterViewInit, OnDestroy {
         };
       });
 
+
+      // Diagnóstico: activar en consola con
+      // localStorage.setItem('k3rnel-debug-cal','1') y recargar
+      if (typeof localStorage !== 'undefined' && localStorage.getItem('k3rnel-debug-cal')) {
+        // eslint-disable-next-line no-console
+        console.table(events.map(e => ({
+          id: e.id,
+          inicio: e.start.toString(),
+          fin: e.end.toString(),
+        })));
+      }
+
     this.eventsPlugin.set(events);
   }
 
@@ -290,51 +329,77 @@ export class AppointmentAdminAgenda implements AfterViewInit, OnDestroy {
   }
 
   // ── Acciones de estado (igual que la agenda profesional) ──
-  aceptar(id: number): void {
+  // ── Acciones (modal de confirmación cyberpunk) ────────────
+  solicitarAccion(
+    cita: Appointment,
+    accion: 'accept' | 'reject' | 'cancel' | 'complete',
+  ): void {
+    this.errorAccion.set(null);
+    this.motivoRechazo.set('');
+    this.accionPendiente.set({ cita, accion });
+  }
+
+/** Color de la ACCIÓN (no del estado): verde aceptar, rojo rechazar/cancelar */
+  accionColor(accion: 'accept' | 'reject' | 'cancel' | 'complete'): string {
+    if (accion === 'accept') return '#22C55E';
+    if (accion === 'reject' || accion === 'cancel') return '#EF4444';
+    if (accion === 'complete') return '#00E5FF';
+    return '#97A0AA';
+  }
+
+  cerrarModalAccion(): void {
+    if (this.procesando()) return;
+    this.accionPendiente.set(null);
+  }
+
+  confirmarAccion(): void {
+    const pend = this.accionPendiente();
+    if (!pend || this.procesando()) return;
+
+    const { cita, accion } = pend;
+
+    let motivo: string | undefined;
+    if (accion === 'reject') {
+      motivo = this.motivoRechazo().trim();
+      if (!motivo) {
+        this.errorAccion.set(
+          this.transloco.translate('appointment.agenda.confirm.motivoRequired'),
+        );
+        return;
+      }
+    }
+
     this.procesando.set(true);
-    this.appointmentSvc.aceptar(id)
+    this.errorAccion.set(null);
+
+    const peticiones = {
+      accept: this.appointmentSvc.aceptar(cita.id),
+      reject: this.appointmentSvc.rechazar(cita.id, motivo),
+      cancel: this.appointmentSvc.cancelar(cita.id),
+      complete: this.appointmentSvc.completar(cita.id),
+    } as const;
+
+    peticiones[accion]
       .pipe(finalize(() => this.procesando.set(false)))
       .subscribe({
-        next:  () => { this.cerrarModal(); this.cargar(); },
-        error: this.onError,
+        next: () => {
+          this.accionPendiente.set(null);
+          this.cerrarModal(); // cierra también el detalle: era el bug de la pestaña pegada
+          this.notificaciones.success(
+            this.transloco.translate(`appointment.agenda.confirm.toast.${accion}`),
+          );
+          this.cargar();
+        },
+        error: err => {
+          const msg =
+            err.error?.message ??
+            this.transloco.translate('appointment.agenda.error.generic');
+          this.errorAccion.set(msg);
+          this.notificaciones.error(msg);
+        },
       });
   }
 
-  rechazar(id: number): void {
-    const motivo = prompt(this.transloco.translate(`${this.i18nAcciones}.prompts.rejectReason`));
-    if (!motivo?.trim()) return;
-    this.procesando.set(true);
-    this.appointmentSvc.rechazar(id, motivo)
-      .pipe(finalize(() => this.procesando.set(false)))
-      .subscribe({
-        next:  () => { this.cerrarModal(); this.cargar(); },
-        error: this.onError,
-      });
-  }
-
-  cancelar(id: number): void {
-    if (!confirm(this.transloco.translate(`${this.i18nAcciones}.confirms.cancel`))) return;
-    this.procesando.set(true);
-    this.appointmentSvc.cancelar(id)
-      .pipe(finalize(() => this.procesando.set(false)))
-      .subscribe({
-        next:  () => { this.cerrarModal(); this.cargar(); },
-        error: this.onError,
-      });
-  }
-
-  completar(id: number): void {
-    if (!confirm(this.transloco.translate(`${this.i18nAcciones}.confirms.complete`))) return;
-    this.procesando.set(true);
-    this.appointmentSvc.completar(id)
-      .pipe(finalize(() => this.procesando.set(false)))
-      .subscribe({
-        next:  () => { this.cerrarModal(); this.cargar(); },
-        error: this.onError,
-      });
-  }
-
-  /** Solo se puede completar cuando la cita ya finalizó (fin real en CR) */
   puedoCompletar(cita: Appointment): boolean {
     const endEpochMs = toZonedDateTime(cita.appointmentDate, effectiveEndHours(cita))
       .epochMilliseconds;
@@ -345,10 +410,6 @@ export class AppointmentAdminAgenda implements AfterViewInit, OnDestroy {
     this.cerrarModal();
     void this.router.navigate(['/appointment', id]);
   }
-
-  private readonly onError = (err: any): void => {
-    alert(err.error?.message ?? this.transloco.translate(`${this.i18nAcciones}.error.generic`));
-  };
 
   // ── UI helpers ────────────────────────────────────────────
   readonly getStatusColor = this.appointmentSvc.getStatusColor.bind(this.appointmentSvc);
