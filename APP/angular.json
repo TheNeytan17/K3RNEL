@@ -24,7 +24,11 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/material-theme.scss", "src/styles.css"]
+            "styles": [
+              "src/material-theme.scss",
+              "src/styles.css",
+              "node_modules/@schedule-x/theme-default/dist/index.css"
+            ]
           },
           "configurations": {
             "production": {

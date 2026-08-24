@@ -5,13 +5,15 @@ import {
   inject,
   input,
   output,
-  signal
+  signal,
+  untracked
 } from '@angular/core'
 import { CommonModule } from '@angular/common'
 import {
   FormField,
   form,
-  required
+  required,
+  validate
 } from '@angular/forms/signals'
 
 import { MatCardModule } from '@angular/material/card'
@@ -84,10 +86,24 @@ export class AppointmentForm {
     required(path.idService, { message: 'The service ID is required' })
     required(path.idProfessional, { message: 'The professional ID is required' })
     required(path.appointmentDate, { message: 'The appointment date is required' })
+    validate(path.appointmentDate, ({ value }) => {
+      const selected = value()
+      if (!selected) return undefined
+
+      const startOfToday = new Date()
+      startOfToday.setHours(0, 0, 0, 0)
+
+      return selected.getTime() < startOfToday.getTime()
+        ? { kind: 'pastDate', message: 'The appointment date cannot be in the past' }
+        : undefined
+    })
     required(path.startTime, { message: 'The start time is required' })
     required(path.endTime, { message: 'The end time is required' })
     required(path.mode, { message: 'The mode is required' })
   })
+
+  /** Earliest selectable date for the datepicker (today). */
+  protected readonly minDate = new Date()
 
   isEdit = computed(() => this.appointment() !== null)
   isSubmitting = computed(() => this.saving())
@@ -108,7 +124,10 @@ export class AppointmentForm {
     effect(() => {
       const currentAppointment = this.appointment()
       if (!currentAppointment) {
-        this.resetForm()
+        // untracked: resetForm() reads user(); tracking it would wipe the
+        // form (and the auto-calculated endTime) whenever the session
+        // profile resolves asynchronously after page load.
+        untracked(() => this.resetForm())
         return
       }
 
@@ -224,7 +243,7 @@ export class AppointmentForm {
   private buildDto(): AppointmentCreateDto | AppointmentUpdateDto {
     const value = this.AppointmentModel()
     return {
-      idUser: 1, // Hardcoded for now; replace with actual user ID if needed
+      idUser: value.idUser || this.user()?.id || 0,
       idService: value.idService,
       idProfessional: value.idProfessional,
       appointmentDate: value.appointmentDate,

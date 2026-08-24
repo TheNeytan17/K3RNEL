@@ -208,6 +208,39 @@
       "system": {
         "stable": "ESTABLE"
       }
+    },
+    "register": {
+      "new_identity_protocol": "NEW_AGENT // PROTOCOLO_DE_REGISTRO",
+      "title": "REGISTRO",
+      "subtitle": "CREACIÓN DE NUEVA IDENTIDAD",
+      "fullName": {
+        "label": "NOMBRE COMPLETO"
+      },
+      "email": {
+        "label": "CORREO ELECTRÓNICO"
+      },
+      "phone": {
+        "label": "TELÉFONO"
+      },
+      "password": {
+        "label": "CONTRASEÑA",
+        "encrypted_channel": "SYS.ENROLL — CANAL CIFRADO ACTIVO"
+      },
+      "confirmPassword": {
+        "label": "CONFIRMAR CONTRASEÑA",
+        "mismatch": "Las contraseñas no coinciden."
+      },
+      "submit": {
+        "registering": "REGISTRANDO...",
+        "create_identity": "CREAR IDENTIDAD"
+      },
+      "success": {
+        "title": "IDENTIDAD CREADA",
+        "redirect": "Redirigiendo al acceso del sistema..."
+      },
+      "footer": {
+        "already_registered": "YA TENGO ACCESO"
+      }
     }
   },
   "validation": {
@@ -220,7 +253,7 @@
       "min_length": "La contraseña debe tener al menos 6 caracteres."
     }
   },
-    "profile": {
+  "profile": {
     "breadcrumb": {
       "operator": "OPERADOR",
       "profile": "PERFIL"
@@ -249,6 +282,97 @@
       "title": "OPERADOR NO IDENTIFICADO",
       "description": "// No existe información de un operador autenticado en este momento.",
       "action": "Ir al inicio de sesión"
+    }
+  },
+  "appointment": {
+    "agenda": {
+      "breadcrumb": {
+        "active": "AGENDA"
+      },
+      "uplinkActive": "UPLINK ACTIVO",
+      "headline": "MI AGENDA",
+      "description": "Visualización de todas tus citas asignadas. Haz click en una cita para ver los detalles y acciones disponibles.",
+      "countLabel": "PENDIENTES",
+      "legend": {
+        "pending": "Pendiente",
+        "accepted": "Aceptada",
+        "rejected": "Rechazada",
+        "cancelled": "Cancelada",
+        "completed": "Completada"
+      },
+      "status": {
+        "PENDING": "Pendiente",
+        "ACCEPTED": "Aceptada",
+        "REJECTED": "Rechazada",
+        "CANCELLED": "Cancelada",
+        "COMPLETED": "Completada"
+      },
+      "loading": "Escaneando matriz de citas...",
+      "error": {
+        "title": "Error de conexión",
+        "retry": "Reintentar",
+        "loadFailed": "No fue posible cargar tu agenda",
+        "generic": "Ocurrió un error"
+      },
+      "fields": {
+        "date": "Fecha",
+        "startTime": "Hora inicio",
+        "service": "Servicio",
+        "duration": "Duración",
+        "client": "Cliente",
+        "notes": "Notas"
+      },
+      "modal": {
+        "ariaLabel": "Detalle cita {{id}}"
+      },
+      "actions": {
+        "accept": "Aceptar",
+        "reject": "Rechazar",
+        "complete": "Completar",
+        "cancel": "Cancelar",
+        "viewDetail": "Ver detalle",
+        "close": "Cerrar",
+        "completeTitle": "Completar cita",
+        "completeDisabledTitle": "Solo disponible después de finalizada la cita"
+      },
+      "prompts": {
+        "rejectReason": "Motivo del rechazo (obligatorio):"
+      },
+      "confirms": {
+        "cancel": "¿Cancelar esta cita?",
+        "complete": "¿Marcar esta cita como completada?"
+      }
+    },
+    "adminAgenda": {
+      "breadcrumb": {
+        "admin": "ADMIN",
+        "active": "AGENDA GLOBAL"
+      },
+      "monitorActive": "MONITOR ACTIVO",
+      "headline": "AGENDA GLOBAL",
+      "description": "Vista completa de todas las citas del sistema. Usa los filtros para acotarlas por estado o rango de fechas.",
+      "countLabel": "TOTAL CITAS",
+      "filters": {
+        "professional": "Profesional",
+        "status": "Estado",
+        "all": "Todos",
+        "from": "Desde",
+        "to": "Hasta",
+        "clear": "Limpiar"
+      },
+      "error": {
+        "loadFailed": "No fue posible cargar las citas"
+      },
+      "fields": {
+        "operator": "Operador",
+        "timeDuration": "Hora / Duración"
+      },
+      "modal": {
+        "ariaLabel": "Detalle cita {{id}}"
+      },
+      "actions": {
+        "viewFullDetail": "Ver detalle completo"
+      }
     }
   },
   "actions": {

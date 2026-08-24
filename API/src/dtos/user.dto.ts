@@ -14,11 +14,14 @@ export const registerUserSchema = z.object({
         .trim()
         .min(3, { error: "El nombre completo debe tener al menos 3 caracteres" })
         .max(120, { error: "El nombre completo no puede superar 120 caracteres" }),
-    role: z
-        .enum(Role, { 
-            error: "El rol proporcionado no es válido (Debe ser USER o ADMIN)"
-        })
-        .optional(),
+    // VarChar(20) en Prisma; el formulario exige min 8. Sin phone el create falla.
+    phone: z
+        .string()
+        .trim()
+        .min(8, { error: "El teléfono debe tener al menos 8 caracteres" })
+        .max(20, { error: "El teléfono no puede superar 20 caracteres" }),
+    // NOTA de seguridad: NO aceptar 'role' aquí — cualquiera podría registrarse
+    // como ADMIN. El rol solo se asigna por vías administrativas.
 });
 
 export const loginUserSchema = z.object({

@@ -1,7 +1,9 @@
 import { AppointmentImplant } from './appointmentImplant.model';
 import { AppointmentStatus } from './appointmentStatus.model';
+import { AppointmentStatusHistory } from './appointmentStatusHistory.model';
 import { MODE } from './mode.model';
 import { ProfessionalProfile } from './professionalProfile.model';
+import { Review } from './review.model';
 import { Service } from './service.model';
 import { User } from './user.model';
 
@@ -11,8 +13,10 @@ export interface Appointment {
     idService: number;
     idProfessional: number;
     appointmentDate: Date;
-    startTime: number;
-    endTime: number;
+    // Prisma serializa los campos Decimal como strings JSON ("9", "14.50").
+    // Normalizar con Number() antes de hacer aritmética.
+    startTime: number | string;
+    endTime: number | string;
     mode: MODE;
     status: AppointmentStatus;
     userComment: string;
@@ -24,6 +28,10 @@ export interface Appointment {
     professional: ProfessionalProfile;
 
     appointmentImplants?: AppointmentImplant[];
+    /** Reseña del cliente (solo cuando existe; 1:1 con la cita) */
+    reviews?: Review[];
+    /** Historial de cambios de estado (más reciente primero) */
+    appointmentStatusHistory?: AppointmentStatusHistory[];
 
     createdAt: Date;
     updatedAt: Date;

@@ -208,6 +208,39 @@
       "system": {
         "stable": "STABLE"
       }
+    },
+    "register": {
+      "new_identity_protocol": "NEW_AGENT // IDENTITY_PROTOCOL",
+      "title": "REGISTER",
+      "subtitle": "NEW IDENTITY CREATION",
+      "fullName": {
+        "label": "FULL NAME"
+      },
+      "email": {
+        "label": "EMAIL ADDRESS"
+      },
+      "phone": {
+        "label": "PHONE"
+      },
+      "password": {
+        "label": "PASSWORD",
+        "encrypted_channel": "SYS.ENROLL — ENCRYPTED CHANNEL ACTIVE"
+      },
+      "confirmPassword": {
+        "label": "CONFIRM PASSWORD",
+        "mismatch": "Passwords do not match."
+      },
+      "submit": {
+        "registering": "REGISTERING...",
+        "create_identity": "CREATE IDENTITY"
+      },
+      "success": {
+        "title": "IDENTITY CREATED",
+        "redirect": "Redirecting to system access..."
+      },
+      "footer": {
+        "already_registered": "ALREADY REGISTERED"
+      }
     }
   },
   "validation": {
@@ -249,6 +282,97 @@
       "title": "OPERATOR NOT IDENTIFIED",
       "description": "// No authenticated operator information exists at this time.",
       "action": "Go to login"
+    }
+  },
+  "appointment": {
+    "agenda": {
+      "breadcrumb": {
+        "active": "AGENDA"
+      },
+      "uplinkActive": "ACTIVE UPLINK",
+      "headline": "MY AGENDA",
+      "description": "Visualization of all your assigned appointments. Click an appointment to see its details and available actions.",
+      "countLabel": "PENDING",
+      "legend": {
+        "pending": "Pending",
+        "accepted": "Accepted",
+        "rejected": "Rejected",
+        "cancelled": "Cancelled",
+        "completed": "Completed"
+      },
+      "status": {
+        "PENDING": "Pending",
+        "ACCEPTED": "Accepted",
+        "REJECTED": "Rejected",
+        "CANCELLED": "Cancelled",
+        "COMPLETED": "Completed"
+      },
+      "loading": "Scanning appointments matrix...",
+      "error": {
+        "title": "Connection error",
+        "retry": "Retry",
+        "loadFailed": "Your agenda could not be loaded",
+        "generic": "Something went wrong"
+      },
+      "fields": {
+        "date": "Date",
+        "startTime": "Start time",
+        "service": "Service",
+        "duration": "Duration",
+        "client": "Client",
+        "notes": "Notes"
+      },
+      "modal": {
+        "ariaLabel": "Appointment detail {{id}}"
+      },
+      "actions": {
+        "accept": "Accept",
+        "reject": "Reject",
+        "complete": "Complete",
+        "cancel": "Cancel",
+        "viewDetail": "View detail",
+        "close": "Close",
+        "completeTitle": "Complete appointment",
+        "completeDisabledTitle": "Only available after the appointment has ended"
+      },
+      "prompts": {
+        "rejectReason": "Rejection reason (required):"
+      },
+      "confirms": {
+        "cancel": "Cancel this appointment?",
+        "complete": "Mark this appointment as completed?"
+      }
+    },
+    "adminAgenda": {
+      "breadcrumb": {
+        "admin": "ADMIN",
+        "active": "GLOBAL AGENDA"
+      },
+      "monitorActive": "ACTIVE MONITOR",
+      "headline": "GLOBAL AGENDA",
+      "description": "Complete view of every appointment in the system. Use the filters to narrow them by status or date range.",
+      "countLabel": "TOTAL APPOINTMENTS",
+      "filters": {
+        "professional": "Professional",
+        "status": "Status",
+        "all": "All",
+        "from": "From",
+        "to": "To",
+        "clear": "Clear"
+      },
+      "error": {
+        "loadFailed": "The appointments could not be loaded"
+      },
+      "fields": {
+        "operator": "Operator",
+        "timeDuration": "Time / Duration"
+      },
+      "modal": {
+        "ariaLabel": "Appointment detail {{id}}"
+      },
+      "actions": {
+        "viewFullDetail": "View full detail"
+      }
     }
   },
   "actions": {

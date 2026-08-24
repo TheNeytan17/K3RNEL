@@ -101,7 +101,7 @@
                 <!-- APPOINTMENT DATE -->
                 <mat-form-field appearance="outline" class="u-mat-field">
                     <mat-label>Appointment Date</mat-label>
-                    <input matInput class="mat-input" [matDatepicker]="picker" [formField]="AppointmentForm.appointmentDate">
+                    <input matInput class="mat-input" [matDatepicker]="picker" [min]="minDate" [formField]="AppointmentForm.appointmentDate">
                     <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
                     <mat-datepicker #picker></mat-datepicker>
                     @if (AppointmentForm.appointmentDate().touched() && AppointmentForm.appointmentDate().invalid()) {

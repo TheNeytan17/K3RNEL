@@ -3,6 +3,15 @@ import { prisma } from "../config/prisma";
 import { CreateAppointmentDto, UpdateAppointmentDto } from "../dtos/appointment.dto";
 import { AppError } from "../utils/app-error";
 
+const VALID_TRANSITIONS: Record<AppointmentStatus, AppointmentStatus[]> = {
+    PENDING: ['ACCEPTED', 'REJECTED', 'CANCELLED'],
+    ACCEPTED: ['CANCELLED', 'COMPLETED'],
+    REJECTED: [],
+    CANCELLED: [],
+    COMPLETED: [],
+};
+
+
 export const appointmentService = {
     async listar(page: number = 1, limit: number = 0) {
         // Si limit es 0, asumimir que se quieren todos los registros
@@ -46,6 +55,100 @@ export const appointmentService = {
         };
     },
 
+    async listarPorRol(userId: number, rol: string, page: number = 1, limit: number = 10) {
+        const paginar = limit > 0;
+        const skip = paginar ? (page - 1) * limit : undefined;
+        const take = paginar ? limit : undefined;
+
+        let whereClause: any = {};
+
+        if (rol === 'PROFESSIONAL') {
+            // Listar citas del profesional asignado
+            const professional = await prisma.professionalProfile.findFirst({
+                where: { user: { id: userId } },
+            });
+
+            if (!professional) {
+                return { data: [], meta: { page, limit, total: 0, pages: 0 } };
+            }
+
+            whereClause.idProfessional = professional.id;
+        } else if (rol === 'USER' || rol === 'CLIENT') {
+            // Listar citas del usuario (cliente)
+            whereClause.idUser = userId;
+        }
+        // Si rol === 'ADMIN', whereClause queda vacío y retorna todas
+
+        const data = await prisma.appointment.findMany({
+            where: whereClause,
+            skip,
+            take,
+            include: {
+                user: { select: { id: true, email: true, name: true } },
+                service: { select: { id: true, name: true, estimatedDuration: true } },
+                professional: {
+                    select: {
+                        id: true,
+                        user: { select: { id: true, name: true, email: true } },
+                    },
+                },
+                appointmentStatusHistory: {
+                    orderBy: { changedAt: 'desc' },
+                    take: 5,
+                },
+            },
+            orderBy: { appointmentDate: 'desc' },
+        });
+        const total = await prisma.appointment.count({ where: whereClause });
+
+        return {
+            data,
+            meta: { page: paginar ? page : 1, limit: paginar ? limit : total, total, pages: paginar ? Math.ceil(total / limit) : 1 },
+        };
+    },
+
+    async obtenerPorIdConHistorial(id: number) {
+        return await prisma.appointment.findUnique({
+            where: { id },
+            include: {
+                user: {
+                    select: {
+                        id: true,
+                        email: true,
+                        name: true
+                    }
+                },
+                service: {
+                    select: {
+                        id: true,
+                        name: true,
+                        estimatedDuration: true
+                    }
+                },
+                professional: {
+                    select: {
+                        id: true,
+                        user: {
+                            select: {
+                                id: true,
+                                name: true,
+                                email: true
+                            }
+                        }
+                    }
+                },
+                appointmentStatusHistory: {
+                    orderBy: {
+                        changedAt: 'desc'
+                    },
+                    take: 5
+                },
+                reviews: true
+            }
+        });
+    },
+
+
     async obtenerPorId(id: number) {
         return await prisma.appointment.findUnique({
             where: { id },
@@ -60,6 +163,18 @@ export const appointmentService = {
                 appointmentImplants: {
                     include: {
                         implant: true
+                    }
+                },
+                // Reseña del cliente (1:1) e historial de estados con actor
+                reviews: {
+                    include: {
+                        user: { select: { id: true, name: true } }
+                    }
+                },
+                appointmentStatusHistory: {
+                    orderBy: { changedAt: 'desc' as const },
+                    include: {
+                        user: { select: { id: true, name: true } }
                     }
                 }
             }
@@ -141,20 +256,90 @@ export const appointmentService = {
         });
     },
 
-    //Revisar 
-    async actualizar(id: number, data: UpdateAppointmentDto) {
-        await this.obtenerPorId(id); // Verificar si el usuario existe antes de actualizar
-        return prisma.appointment.update({
+    async transicionar(
+        id: number,
+        action: 'accept' | 'reject' | 'cancel' | 'complete',
+        actorUserId: number,
+        comment?: string
+    ) {
+        const appointment = await prisma.appointment.findUnique({
             where: { id },
-            data: {
-                idUser: data.idUser,
-                idProfessional: data.idProfessional,
-                appointmentDate: data.appointmentDate,
-                startTime: data.startTime,
-                endTime: data.endTime,
-                status: data.status,
-                professionalComment: data.professionalComment,
+        });
+
+        if (!appointment) {
+            throw new Error('Cita no encontrada');
+        }
+
+        // Mapear acción a nuevo estado
+        const actionToStatus: Record<string, AppointmentStatus> = {
+            accept: 'ACCEPTED',
+            reject: 'REJECTED',
+            cancel: 'CANCELLED',
+            complete: 'COMPLETED',
+        };
+
+        const newStatus = actionToStatus[action];
+
+        // Validar transición
+        const validNextStates = VALID_TRANSITIONS[appointment.status];
+        if (!validNextStates.includes(newStatus)) {
+            throw new Error(
+                `No se puede transicionar de ${appointment.status} a ${newStatus}`
+            );
+        }
+
+        // Validar que COMPLETE solo ocurra después de la fecha/hora de fin.
+        // appointmentDate es la fecha a medianoche y endTime son HORAS decimales
+        // (ver prisma/schema.prisma): 14.5 h = 14:30. NO minutos.
+        if (action === 'complete') {
+            const endHours = Number(appointment.endTime ?? appointment.startTime);
+            const appointmentEndTime = new Date(
+                appointment.appointmentDate.getTime() + endHours * 60 * 60 * 1000
+            );
+
+            if (new Date() < appointmentEndTime) {
+                throw new Error(
+                    'No se puede completar una cita que aún no ha finalizado'
+                );
             }
+        }
+
+        const updated = await prisma.appointment.update({
+            where: { id },
+            data: { status: newStatus },
+            include: {
+                user: { select: { id: true, email: true, name: true } },
+                service: { select: { id: true, name: true } },
+                professional: {
+                    select: { id: true, user: { select: { name: true } } },
+                },
+            },
+        });
+
+        // Registrar en historial con el usuario autenticado que ejecutó la acción
+        await prisma.appointmentStatusHistory.create({
+            data: {
+                idAppointment: id,
+                idUser: actorUserId,
+                oldStatus: appointment.status,
+                status: newStatus,
+                comment: comment || `Estado cambiado a ${newStatus}`,
+                changedAt: new Date(),
+            },
+        });
+
+        return updated;
+    },
+
+    async actualizar(id: number, data: any) {
+        return await prisma.appointment.update({
+            where: { id },
+            data,
+            include: {
+                user: true,
+                service: true,
+                professional: true,
+            },
         });
     },
 

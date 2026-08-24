@@ -1,0 +1,294 @@
+<div class="agenda-page">
+  <div class="u-page">
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <div class="u-header">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+      <div class="u-header__inner">
+
+        <div class="u-header__meta">
+          <div class="u-header__breadcrumb">
+            <span class="u-tag">{{ 'appointment.adminAgenda.breadcrumb.admin' | transloco }}</span>
+            <span class="u-tag u-tag--sep">/</span>
+            <span class="u-tag u-tag--active">{{ 'appointment.adminAgenda.breadcrumb.active' | transloco }}</span>
+          </div>
+          <div class="u-header__status">
+            <span class="u-pulse-dot"></span>
+            <span class="u-tag">{{ 'appointment.adminAgenda.monitorActive' | transloco }}</span>
+          </div>
+        </div>
+
+        <h1 class="u-headline">
+          {{ 'appointment.adminAgenda.headline' | transloco }}<span class="u-headline__accent">_</span>
+        </h1>
+
+        <div class="u-header__foot">
+          <p class="u-desc">
+            {{ 'appointment.adminAgenda.description' | transloco }}
+          </p>
+          <div class="u-count-badge">
+            <div class="u-count-badge__num">{{ total() }}</div>
+            <div class="u-count-badge__label">{{ 'appointment.adminAgenda.countLabel' | transloco }}</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Filters ─────────────────────────────────────────── -->
+    <div class="filters-bar">
+      <div class="filters-bar__inner">
+
+        <div class="filter-field">
+          <label class="filter-field__label" for="filtro-profesional">{{ 'appointment.adminAgenda.filters.professional' | transloco }}</label>
+          <select class="filter-field__select" id="filtro-profesional" [formControl]="filtroProfesional">
+            <option value="">{{ 'appointment.adminAgenda.filters.all' | transloco }}</option>
+            @for (p of profesionales(); track p.value) {
+              <option [value]="p.value">{{ p.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-field__label" for="filtro-estado">{{ 'appointment.adminAgenda.filters.status' | transloco }}</label>
+          <select class="filter-field__select" id="filtro-estado" [formControl]="filtroEstado">
+            <option value="">{{ 'appointment.adminAgenda.filters.all' | transloco }}</option>
+            <option value="PENDING">{{ 'appointment.agenda.legend.pending' | transloco }}</option>
+            <option value="ACCEPTED">{{ 'appointment.agenda.legend.accepted' | transloco }}</option>
+            <option value="REJECTED">{{ 'appointment.agenda.legend.rejected' | transloco }}</option>
+            <option value="CANCELLED">{{ 'appointment.agenda.legend.cancelled' | transloco }}</option>
+            <option value="COMPLETED">{{ 'appointment.agenda.legend.completed' | transloco }}</option>
+          </select>
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-field__label" for="filtro-desde">{{ 'appointment.adminAgenda.filters.from' | transloco }}</label>
+          <input
+            class="filter-field__input"
+            type="date"
+            id="filtro-desde"
+            [formControl]="filtroDesde"
+          />
+        </div>
+
+        <div class="filter-field">
+          <label class="filter-field__label" for="filtro-hasta">{{ 'appointment.adminAgenda.filters.to' | transloco }}</label>
+          <input
+            class="filter-field__input"
+            type="date"
+            id="filtro-hasta"
+            [formControl]="filtroHasta"
+          />
+        </div>
+
+        <button class="filter-clear" (click)="limpiarFiltros()" type="button">
+          <mat-icon>filter_alt_off</mat-icon>
+          {{ 'appointment.adminAgenda.filters.clear' | transloco }}
+        </button>
+
+      </div>
+
+      <!-- Legend -->
+      <div class="legend">
+        <div class="legend__item"><span class="legend__dot" style="background:#C8FF17"></span> {{ 'appointment.agenda.legend.pending' | transloco }}</div>
+        <div class="legend__item"><span class="legend__dot" style="background:#22C55E"></span> {{ 'appointment.agenda.legend.accepted' | transloco }}</div>
+        <div class="legend__item"><span class="legend__dot" style="background:#EF4444"></span> {{ 'appointment.agenda.legend.rejected' | transloco }}</div>
+        <div class="legend__item"><span class="legend__dot" style="background:#6B7280"></span> {{ 'appointment.agenda.legend.cancelled' | transloco }}</div>
+        <div class="legend__item"><span class="legend__dot" style="background:#00E5FF"></span> {{ 'appointment.agenda.legend.completed' | transloco }}</div>
+      </div>
+    </div>
+
+    <!-- ── Loading ─────────────────────────────────────────── -->
+    @if (cargando()) {
+      <div class="u-state-center">
+        <div class="u-spinner-ring">
+          <div></div><div></div><div></div><div></div>
+        </div>
+      </div>
+    }
+
+    <!-- ── Error ───────────────────────────────────────────── -->
+    @if (!cargando() && error()) {
+      <div class="u-state-error">
+        <mat-icon class="u-state-error__icon">error_outline</mat-icon>
+        <p class="u-state-error__title">{{ 'appointment.agenda.error.title' | transloco }}</p>
+        <p class="u-state-error__msg">{{ error() }}</p>
+        <button class="u-btn u-btn--sm u-btn--ghost" (click)="cargar()">
+          <mat-icon>refresh</mat-icon> {{ 'appointment.agenda.error.retry' | transloco }}
+        </button>
+      </div>
+    }
+
+    <!-- ── Calendar ─────────────────────────────────────────── -->
+    @if (!cargando() && !error()) {
+      <div class="calendar-wrapper">
+        <sx-calendar [calendarApp]="calendarApp">
+
+          <!-- Custom event en time-grid (semana/día) -->
+          <ng-template #timeGridEvent let-arg>
+            <div
+              class="sx-event sx-event--time"
+              [style.border-left-color]="getStatusColor((arg.calendarEvent.calendarId || 'PENDING').toString().toUpperCase())"
+              [style.--cita]="getStatusColor((arg.calendarEvent.calendarId || 'PENDING').toString().toUpperCase())"
+            >
+              <span class="sx-event__title">{{ arg.calendarEvent.title }}</span>
+            </div>
+          </ng-template>
+
+          <!-- Custom event en date-grid (todo el día) -->
+          <ng-template #dateGridEvent let-arg>
+            <div
+              class="sx-event sx-event--date"
+              [style.--cita]="getStatusColor((arg.calendarEvent.calendarId || 'PENDING').toString().toUpperCase())"
+            >
+              <span class="sx-event__title">{{ arg.calendarEvent.title }}</span>
+            </div>
+          </ng-template>
+
+          <!-- Custom event en month grid -->
+          <ng-template #monthGridEvent let-arg>
+            <div
+              class="sx-event sx-event--month-grid"
+              [style.--cita]="getStatusColor((arg.calendarEvent.calendarId || 'PENDING').toString().toUpperCase())"
+            >
+              <span class="sx-event__title">{{ arg.calendarEvent.title }}</span>
+            </div>
+          </ng-template>
+
+          <!-- Custom event en month agenda -->
+          <ng-template #monthAgendaEvent let-arg>
+            <div
+              class="sx-event sx-event--agenda"
+              [style.--cita]="getStatusColor((arg.calendarEvent.calendarId || 'PENDING').toString().toUpperCase())"
+            >
+              <span class="sx-event__title">{{ arg.calendarEvent.title }}</span>
+            </div>
+          </ng-template>
+
+        </sx-calendar>
+      </div>
+    }
+
+  </div>
+</div>
+
+<!-- ── Detail Modal (solo info + link, admin no hace acciones) ── -->
+@if (citaSeleccionada(); as cita) {
+  <div class="modal-overlay" (click)="cerrarModal()" role="dialog" aria-modal="true" [attr.aria-label]="'appointment.adminAgenda.modal.ariaLabel' | transloco: { id: cita.id }">
+    <div class="modal-panel" (click)="$event.stopPropagation()">
+
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+
+      <div class="modal-header">
+        <div class="modal-header__id">
+          <span class="u-tag">#{{ cita.id }}</span>
+          <span class="modal-status" [style.color]="getStatusColor(cita.status)">
+            {{ 'appointment.agenda.status.' + cita.status | transloco }}
+          </span>
+        </div>
+        <button class="modal-close" (click)="cerrarModal()" [attr.aria-label]="'appointment.agenda.actions.close' | transloco">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="modal-row">
+          <mat-icon class="modal-icon">person</mat-icon>
+          <div>
+            <span class="modal-label">{{ 'appointment.agenda.fields.client' | transloco }}</span>
+            <span class="modal-value">{{ cita.user?.name }}</span>
+            <span class="modal-sub">{{ cita.user?.email }}</span>
+          </div>
+        </div>
+
+        <div class="modal-row">
+          <mat-icon class="modal-icon">engineering</mat-icon>
+          <div>
+            <span class="modal-label">{{ 'appointment.adminAgenda.fields.operator' | transloco }}</span>
+            <span class="modal-value">{{ cita.professional?.user?.name }}</span>
+          </div>
+        </div>
+
+        <div class="modal-row">
+          <mat-icon class="modal-icon">build</mat-icon>
+          <div>
+            <span class="modal-label">{{ 'appointment.agenda.fields.service' | transloco }}</span>
+            <span class="modal-value">{{ cita.service?.name }}</span>
+          </div>
+        </div>
+
+        <div class="modal-row">
+          <mat-icon class="modal-icon">calendar_today</mat-icon>
+          <div>
+            <span class="modal-label">{{ 'appointment.agenda.fields.date' | transloco }}</span>
+            <span class="modal-value">{{ cita.appointmentDate | date:'dd/MM/yyyy' }}</span>
+          </div>
+        </div>
+
+        <div class="modal-row">
+          <mat-icon class="modal-icon">schedule</mat-icon>
+          <div>
+            <span class="modal-label">{{ 'appointment.adminAgenda.fields.timeDuration' | transloco }}</span>
+            <span class="modal-value">
+              {{ formatTime(cita.startTime) }} · {{ formatDuration(cita.service?.estimatedDuration ?? 1) }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-actions">
+
+        @if (cita.status === 'PENDING') {
+          <button
+            class="modal-btn modal-btn--accept"
+            (click)="aceptar(cita.id)"
+            [disabled]="procesando()"
+          >
+            <mat-icon>check_circle</mat-icon>
+            {{ 'appointment.agenda.actions.accept' | transloco }}
+          </button>
+          <button
+            class="modal-btn modal-btn--reject"
+            (click)="rechazar(cita.id)"
+            [disabled]="procesando()"
+          >
+            <mat-icon>cancel</mat-icon>
+            {{ 'appointment.agenda.actions.reject' | transloco }}
+          </button>
+        }
+
+        @if (cita.status === 'ACCEPTED') {
+          <button
+            class="modal-btn modal-btn--complete"
+            (click)="completar(cita.id)"
+            [disabled]="procesando() || !puedoCompletar(cita)"
+            [title]="puedoCompletar(cita)
+              ? ('appointment.agenda.actions.completeTitle' | transloco)
+              : ('appointment.agenda.actions.completeDisabledTitle' | transloco)"
+          >
+            <mat-icon>done_all</mat-icon>
+            {{ 'appointment.agenda.actions.complete' | transloco }}
+          </button>
+          <button
+            class="modal-btn modal-btn--cancel"
+            (click)="cancelar(cita.id)"
+            [disabled]="procesando()"
+          >
+            <mat-icon>block</mat-icon>
+            {{ 'appointment.agenda.actions.cancel' | transloco }}
+          </button>
+        }
+
+        <button class="modal-btn modal-btn--info" (click)="verDetalle(cita.id)">
+          <mat-icon>open_in_new</mat-icon>
+          {{ 'appointment.adminAgenda.actions.viewFullDetail' | transloco }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

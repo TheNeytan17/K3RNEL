@@ -1,0 +1,242 @@
+<div class="auth-page">
+
+  <!-- Background layers -->
+  <div class="auth-bg" aria-hidden="true">
+    <div class="auth-bg__grid"></div>
+    <div class="auth-bg__glow auth-bg__glow--magenta"></div>
+    <div class="auth-bg__glow auth-bg__glow--green"></div>
+  </div>
+
+  <div class="auth-card-wrapper">
+
+    <!-- Tactical tag -->
+    <div class="auth-header-tag">
+      <span class="u-pulse-dot u-pulse-dot--magenta"></span>
+      {{ 'auth.register.new_identity_protocol' | transloco }}
+    </div>
+
+    <div class="auth-card">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+      <div class="auth-scan-line" aria-hidden="true"></div>
+
+      <div class="auth-card-inner">
+
+        <!-- Card header -->
+        <div class="auth-card-header">
+          <div class="auth-avatar" aria-hidden="true">
+            <mat-icon>person_add</mat-icon>
+          </div>
+          <div>
+            <h1 class="auth-title">
+              {{ 'auth.register.title' | transloco }}<span class="auth-title__accent">_</span>
+            </h1>
+            <p class="auth-subtitle">{{ 'auth.register.subtitle' | transloco }}</p>
+          </div>
+        </div>
+
+        <!-- Success state -->
+        @if (exitoso()) {
+          <div class="success-banner" role="status" aria-live="polite">
+            <mat-icon aria-hidden="true">check_circle</mat-icon>
+            <div>
+              <p class="success-banner__title">{{ 'auth.register.success.title' | transloco }}</p>
+              <p class="success-banner__sub">{{ 'auth.register.success.redirect' | transloco }}</p>
+            </div>
+          </div>
+        } @else {
+
+          <!-- Form -->
+          <form (submit)="$event.preventDefault(); submit()" class="auth-form" novalidate>
+
+            <!-- Full name -->
+            <div class="auth-field">
+              <label class="auth-field__label" for="reg-name">
+                {{ 'auth.register.fullName.label' | transloco }}
+              </label>
+              <div class="auth-field__wrap">
+                <mat-icon class="auth-field__icon" aria-hidden="true">badge</mat-icon>
+                <input
+                  id="reg-name"
+                  class="auth-field__input"
+                  type="text"
+                  autocomplete="name"
+                  [formField]="registerForm.fullName"
+                  placeholder="Johnny Silverhand"
+                />
+              </div>
+              @if (registerForm.fullName().touched() && registerForm.fullName().invalid()) {
+                <span class="auth-field__error" role="alert">
+                  {{ registerForm.fullName().errors()[0].message }}
+                </span>
+              }
+            </div>
+
+            <!-- Email -->
+            <div class="auth-field">
+              <label class="auth-field__label" for="reg-email">
+                {{ 'auth.register.email.label' | transloco }}
+              </label>
+              <div class="auth-field__wrap">
+                <mat-icon class="auth-field__icon" aria-hidden="true">mail</mat-icon>
+                <input
+                  id="reg-email"
+                  class="auth-field__input"
+                  type="email"
+                  autocomplete="email"
+                  [formField]="registerForm.email"
+                  placeholder="operator@k3rnel.net"
+                />
+              </div>
+              @if (registerForm.email().touched() && registerForm.email().invalid()) {
+                <span class="auth-field__error" role="alert">
+                  {{ registerForm.email().errors()[0].message }}
+                </span>
+              }
+            </div>
+
+            <!-- Phone -->
+            <div class="auth-field">
+              <label class="auth-field__label" for="reg-phone">
+                {{ 'auth.register.phone.label' | transloco }}
+              </label>
+              <div class="auth-field__wrap">
+                <mat-icon class="auth-field__icon" aria-hidden="true">call</mat-icon>
+                <input
+                  id="reg-phone"
+                  class="auth-field__input"
+                  type="tel"
+                  autocomplete="tel"
+                  [formField]="registerForm.phone"
+                  placeholder="+506 8888-0000"
+                />
+              </div>
+              @if (registerForm.phone().touched() && registerForm.phone().invalid()) {
+                <span class="auth-field__error" role="alert">
+                  {{ registerForm.phone().errors()[0].message }}
+                </span>
+              }
+            </div>
+
+            <!-- Password row -->
+            <div class="auth-field-row">
+
+              <!-- Password -->
+              <div class="auth-field">
+                <label class="auth-field__label" for="reg-password">
+                  {{ 'auth.register.password.label' | transloco }}
+                </label>
+                <div class="auth-field__wrap">
+                  <mat-icon class="auth-field__icon" aria-hidden="true">key</mat-icon>
+                  <input
+                    id="reg-password"
+                    class="auth-field__input auth-field__input--password"
+                    [type]="ocultarPassword() ? 'password' : 'text'"
+                    autocomplete="new-password"
+                    [formField]="registerForm.password"
+                    placeholder="••••••••••••"
+                  />
+                  <button
+                    type="button"
+                    class="auth-field__toggle"
+                    (click)="ocultarPassword.update(v => !v)"
+                    [attr.aria-label]="ocultarPassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+                  >
+                    <mat-icon>{{ ocultarPassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
+                  </button>
+                </div>
+                @if (registerForm.password().touched() && registerForm.password().invalid()) {
+                  <span class="auth-field__error" role="alert">
+                    {{ registerForm.password().errors()[0].message }}
+                  </span>
+                }
+              </div>
+
+              <!-- Confirm password -->
+              <div class="auth-field">
+                <label class="auth-field__label" for="reg-confirm">
+                  {{ 'auth.register.confirmPassword.label' | transloco }}
+                </label>
+                <div class="auth-field__wrap">
+                  <mat-icon class="auth-field__icon" aria-hidden="true">lock</mat-icon>
+                  <input
+                    id="reg-confirm"
+                    class="auth-field__input auth-field__input--password"
+                    [type]="ocultarConfirm() ? 'password' : 'text'"
+                    autocomplete="new-password"
+                    [formField]="registerForm.confirmPassword"
+                    placeholder="••••••••••••"
+                  />
+                  <button
+                    type="button"
+                    class="auth-field__toggle"
+                    (click)="ocultarConfirm.update(v => !v)"
+                    [attr.aria-label]="ocultarConfirm() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+                  >
+                    <mat-icon>{{ ocultarConfirm() ? 'visibility' : 'visibility_off' }}</mat-icon>
+                  </button>
+                </div>
+                @if (registerForm.confirmPassword().touched() && registerForm.confirmPassword().invalid()) {
+                  <span class="auth-field__error" role="alert">
+                    {{ registerForm.confirmPassword().errors()[0].message }}
+                  </span>
+                }
+                @if (passwordMismatch) {
+                  <span class="auth-field__error" role="alert">
+                    {{ 'auth.register.confirmPassword.mismatch' | transloco }}
+                  </span>
+                }
+              </div>
+
+            </div>
+
+            <!-- Password hint -->
+            <span class="auth-field__hint">// {{ 'auth.register.password.encrypted_channel' | transloco }}</span>
+
+            <!-- Server error -->
+            @if (errorServidor()) {
+              <div class="server-error" role="alert">
+                <mat-icon aria-hidden="true">warning</mat-icon>
+                <span>{{ errorServidor() }}</span>
+              </div>
+            }
+
+            <!-- Submit -->
+            <button
+              type="submit"
+              class="submit-btn"
+              [disabled]="enviando()"
+              [attr.aria-busy]="enviando()"
+            >
+              @if (enviando()) {
+                <mat-spinner diameter="16" strokeWidth="2" class="btn-spinner"></mat-spinner>
+                <span>{{ 'auth.register.submit.registering' | transloco }}</span>
+              } @else {
+                <mat-icon aria-hidden="true">how_to_reg</mat-icon>
+                <span>{{ 'auth.register.submit.create_identity' | transloco }}</span>
+              }
+            </button>
+
+          </form>
+
+          <!-- Footer -->
+          <div class="auth-footer">
+            <span class="auth-footer__tag">K3RNEL v2.1.0 // NEW-AGENT</span>
+            <a routerLink="/login" class="auth-footer__link">
+              {{ 'auth.register.footer.already_registered' | transloco }} ›
+            </a>
+          </div>
+
+        }
+
+        <!-- Sys readout -->
+        <div class="sys-readout" aria-hidden="true">
+          SYS.ENROLL: <span class="sys-readout__val">OPEN</span>
+          &nbsp;|&nbsp; ENC: <span class="sys-readout__val">AES-256</span>
+          &nbsp;|&nbsp; NODE: <span class="sys-readout__val">CR-07</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

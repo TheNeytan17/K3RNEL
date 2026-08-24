@@ -11,7 +11,7 @@
     </div>
 
     <div class="header-inner">
-        <a href="#" class="brand">
+        <a routerLink="/" class="brand">
             <div class="brand-mark">
                 <div class="brand-rotor"></div>
                 <div class="brand-core"></div>
@@ -25,9 +25,9 @@
         <nav class="desktop-nav hide-mobile">
             <div class="nav-group">
                 <span class="nav-tag">[NAV]</span>
-                <a href="#" class="nav-link active">{{ 'nav.home' | transloco }}</a>
-                <a href="/implants" class="nav-link nav-link-spaced">{{ 'nav.implants' | transloco }}</a>
-                <a href="/appointment" class="nav-link nav-link-spaced">{{ 'nav.appointments' | transloco }}</a>
+                <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">{{ 'nav.home' | transloco }}</a>
+                <a routerLink="/service" class="nav-link nav-link-spaced">{{ 'nav.implants' | transloco }}</a>
+                <a routerLink="/appointment" class="nav-link nav-link-spaced">{{ 'nav.appointments' | transloco }}</a>
 
                 <!-- NUEVO MENÚ DESPLEGABLE: MANTENIMIENTOS -->
                 <div class="nav-dropdown nav-link-spaced">
@@ -38,19 +38,19 @@
                         </svg>
                     </button>
                     <div class="dropdown-menu">
-                        <a href="/users" class="dropdown-item">
+                        <a routerLink="/users" class="dropdown-item">
                             <span class="item-code">[01]</span> {{ 'nav.users' | transloco }}
                         </a>
-                        <a href="/professional" class="dropdown-item">
+                        <a routerLink="/professional" class="dropdown-item">
                             <span class="item-code">[02]</span> {{ 'nav.professionals' | transloco }}
                         </a>
-                        <a href="/category" class="dropdown-item">
+                        <a routerLink="/category" class="dropdown-item">
                             <span class="item-code">[03]</span> {{ 'nav.categories' | transloco }}
                         </a>
-                        <a href="/specialty" class="dropdown-item">
+                        <a routerLink="/specialty" class="dropdown-item">
                             <span class="item-code">[04]</span> {{ 'nav.specialties' | transloco }}
                         </a>
-                        <a href="/service" class="dropdown-item">
+                        <a routerLink="/service" class="dropdown-item">
                             <span class="item-code">[04]</span> {{ 'nav.services' | transloco }}
                         </a>
                     </div>
@@ -99,7 +99,7 @@
             }
             @else {
             <button routerLink="/login" class="btn-ghost">{{ 'actions.login' | transloco }}</button>
-            <button class="btn-primary">{{ 'actions.register' | transloco }} &nbsp;↗</button>
+            <button routerLink="/register" class="btn-primary">{{ 'actions.register' | transloco }} &nbsp;↗</button>
             }
             <app-language-toggle />
         </div>

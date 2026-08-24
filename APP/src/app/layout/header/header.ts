@@ -33,6 +33,7 @@ export interface MenuItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     RouterLink,
+    RouterLinkActive,
     TranslocoModule,
     LanguageToggle,
     MatToolbarModule,

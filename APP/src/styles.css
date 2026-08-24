@@ -15,6 +15,7 @@
 }
 
 @import 'tailwindcss';
+@import '@schedule-x/theme-default/dist/index.css';
 
 @theme {
 	--color-bg: #08090b;
@@ -38,4 +39,117 @@ body {
 
 body {
 	min-height: 100vh;
+}
+
+/* ════════════════════════════════════════════════════════════
+   K3RNEL — Cyber Toasts (ngx-sonner)
+   Superficie oscura SEMI-TRANSPARENTE con blur, barra neón por
+   tipo, esquina cortada y glow.
+   Las variables --normal-* son las que lee el propio ngx-sonner.
+   ════════════════════════════════════════════════════════════ */
+.k3rnel-toaster[data-sonner-toaster] {
+	/* Variables nativas de ngx-sonner (gana aunque cargue después) */
+	--normal-bg: rgba(8, 9, 11, 0.72);
+	--normal-text: #f5f7fa;
+	--normal-border: rgba(42, 49, 56, 0.85);
+	--border-radius: 0;
+
+	--k3-accent-success: #c8ff17;
+	--k3-accent-info: #00e5ff;
+	--k3-accent-warning: #ffb000;
+	--k3-accent-error: #ef4444;
+}
+
+/* Especificidad alta para pisar los estilos del componente */
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast] {
+	font-family: "Share Tech Mono", monospace;
+	font-size: 13px;
+	letter-spacing: 0.03em;
+	color: #f5f7fa;
+	background: rgba(8, 9, 11, 0.72);
+	backdrop-filter: blur(10px);
+	-webkit-backdrop-filter: blur(10px);
+	border: 1px solid rgba(42, 49, 56, 0.85);
+	border-radius: 0;
+	box-shadow:
+		inset 4px 0 0 var(--k3-accent, #00e5ff),
+		0 4px 18px rgba(0, 0, 0, 0.45),
+		0 0 14px color-mix(in srgb, var(--k3-accent, #00e5ff) 20%, transparent);
+	clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+.k3rnel-toaster [data-sonner-toast] [data-title] {
+	font-family: "Orbitron", sans-serif;
+	font-weight: 700;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+}
+
+.k3rnel-toaster [data-sonner-toast] [data-description] {
+	color: #97a0aa;
+}
+
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast][data-type="success"] {
+	--k3-accent: var(--k3-accent-success);
+	border-color: rgba(200, 255, 23, 0.35);
+	background: rgba(13, 17, 6, 0.74);
+}
+
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast][data-type="info"],
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast][data-type="normal"] {
+	--k3-accent: var(--k3-accent-info);
+	border-color: rgba(0, 229, 255, 0.35);
+	background: rgba(4, 14, 18, 0.74);
+}
+
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast][data-type="warning"] {
+	--k3-accent: var(--k3-accent-warning);
+	border-color: rgba(255, 176, 0, 0.4);
+	background: rgba(19, 13, 2, 0.76);
+}
+
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast][data-type="error"] {
+	--k3-accent: var(--k3-accent-error);
+	border-color: rgba(239, 68, 68, 0.45);
+	background: rgba(18, 6, 6, 0.78);
+	box-shadow:
+		inset 4px 0 0 var(--k3-accent),
+		0 4px 18px rgba(0, 0, 0, 0.45),
+		0 0 16px rgba(239, 68, 68, 0.26);
+}
+
+/* Botón de cierre: X fantasma arriba a la derecha (no la pestaña default).
+   Oculto hasta que el toast recibe hover / focus / está expandido. */
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast] button[data-close-button] {
+	position: absolute;
+	top: 6px;
+	right: 20px; /* despejado de la esquina cortada por clip-path */
+	left: auto;
+	width: 18px;
+	height: 18px;
+	padding: 0;
+	background: transparent;
+	border: none;
+	border-radius: 0;
+	color: #97a0aa;
+	font-family: "Share Tech Mono", monospace;
+	font-size: 12px;
+	line-height: 1;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 0.2s ease, color 0.15s ease;
+}
+
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast]:hover button[data-close-button],
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast]:focus-within button[data-close-button],
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast][data-expanded="true"] button[data-close-button] {
+	opacity: 1;
+	pointer-events: auto;
+}
+
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast] button[data-close-button]:hover,
+.k3rnel-toaster[data-sonner-toaster] [data-sonner-toast] button[data-close-button]:focus-visible {
+	color: var(--k3-accent, #f5f7fa);
+	background: transparent;
+	box-shadow: none;
 }

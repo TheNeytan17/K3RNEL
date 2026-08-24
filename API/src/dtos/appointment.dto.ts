@@ -9,7 +9,15 @@ export const createAppointmentSchema = z.object({
     idService: z.number().int().positive(),
 
     // Coerciona el ISO string que llega por HTTP a un objeto Date
-    appointmentDate: z.coerce.date(),
+    // y bloquea fechas anteriores al día de hoy (server time).
+    appointmentDate: z.coerce.date().refine(
+        (date) => {
+            const startOfToday = new Date();
+            startOfToday.setHours(0, 0, 0, 0);
+            return date.getTime() >= startOfToday.getTime();
+        },
+        { message: "appointmentDate cannot be in the past" }
+    ),
 
     // Permitimos números decimales para duraciones fraccionadas (ej: 1.5, 2.5)
     startTime: z.number().min(0).max(24),

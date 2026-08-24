@@ -22,8 +22,9 @@ import { roleGuard } from './core/guards/role.guard';
 import { SinAutorizacion } from './pages/auth/sin-autorizacion/sin-autorizacion';
 import { Login } from './pages/user/login/login';
 import { Perfil } from './pages/perfil/perfil';
-
-
+import { Register } from './pages/user/register/register';
+import { AppointmentProfessionalAgenda } from './pages/appointment/appointment-professional-agenda/appointment-professional-agenda';
+import { AppointmentAdminAgenda } from './pages/appointment/appointment-admin-agenda/appointment-admin-agenda';
 
 export const routes: Routes = [
     {
@@ -106,6 +107,13 @@ export const routes: Routes = [
                 data: { roles: ['ADMIN'] },
             },
             {
+                path: 'professional/agenda',
+                component: AppointmentProfessionalAgenda,
+                title: 'K3RNEL - Professional Agenda',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN', 'PROFESSIONAL'] },
+            },
+            {
                 path: 'professional/create',
                 component: ProfessionalProfileCreatePage,
                 title: 'K3RNEL - Professional Profile Form',
@@ -141,6 +149,13 @@ export const routes: Routes = [
                 data: { roles: ['ADMIN', 'USER'] },
             },
             {
+                path: 'appointment/agenda',
+                component: AppointmentAdminAgenda,
+                title: 'K3RNEL - Admin Agenda',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
+            },
+            {
                 path: 'appointment/:id',
                 component: AppointmentDetail,
                 title: 'K3RNEL - Appointment Details',
@@ -151,6 +166,11 @@ export const routes: Routes = [
                 path: 'login',
                 component: Login,
                 title: 'K3RNEL - Login'
+            },
+            {
+                path: 'register',
+                component: Register,
+                title: 'K3RNEL - Register',
             },
             {
                 path: 'perfil',

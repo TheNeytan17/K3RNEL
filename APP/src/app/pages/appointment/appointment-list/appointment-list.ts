@@ -135,9 +135,11 @@ export class AppointmentList implements OnInit {
     });
   });
 
-  formatTime(time: number): string {
-    const hours = Math.floor(time || 0);
-    const minutes = Math.round(((time || 0) - hours) * 60);
+  // El API envía las horas como string (Prisma Decimal) o number
+  formatTime(time: number | string): string {
+    const value = Number(time) || 0;
+    const hours = Math.floor(value);
+    const minutes = Math.round((value - hours) * 60);
 
     return `${hours.toString().padStart(2, '0')}:${minutes
       .toString()

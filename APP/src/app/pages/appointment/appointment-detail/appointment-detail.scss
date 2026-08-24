@@ -13,13 +13,7 @@ $muted: #97A0AA;
 $border: #2A3138;
 $danger: #EF4444;
 
-:host {
-    display: block;
-    min-height: 100vh;
-    background-color: $bg;
-    color: $white;
-    font-family: 'Share Tech Mono', monospace;
-}
+
 
 // ── Page Wrapper ─────────────────────────────────────────────
 .u-page {
@@ -682,4 +676,149 @@ $danger: #EF4444;
   .u-implant-card__img img {
     transform: scale(1.05);
   }
+}
+// ── Client Review (solo citas COMPLETED) ─────────────────────
+.u-review-panel {
+  border-left: 3px solid $secondary;
+}
+
+.u-review-card {
+  background: $surface;
+  border: 1px solid $border;
+  padding: 20px 24px;
+}
+
+.u-review-stars {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 10px;
+
+  .u-star {
+    color: $primary;
+    font-size: 22px;
+    line-height: 1;
+    text-shadow: 0 0 10px rgba($primary, 0.45);
+
+    &--off {
+      color: $border;
+      text-shadow: none;
+    }
+  }
+}
+
+.u-review-comment {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 14px;
+  color: $white;
+  line-height: 1.7;
+  margin: 0 0 12px;
+
+  &--empty {
+    color: $muted;
+    font-style: italic;
+  }
+}
+
+.u-review-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: $muted;
+  padding-top: 10px;
+  border-top: 1px solid $border;
+}
+
+// ── Status History timeline ──────────────────────────────────
+.u-history-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 6px;
+}
+
+.u-history-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  position: relative;
+
+  // línea vertical que conecta los eventos
+  &:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 4px;
+    top: 16px;
+    bottom: -14px;
+    width: 2px;
+    background: $border;
+  }
+
+  .u-history-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-top: 5px;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba($white, 0.25);
+    z-index: 1;
+  }
+}
+
+.u-history-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.u-history-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.u-history-from {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: $muted;
+  text-decoration: line-through;
+}
+
+.u-history-arrow {
+  color: $muted;
+  font-size: 12px;
+}
+
+.u-history-to {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.u-history-date {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: $muted;
+  margin-left: auto;
+}
+
+.u-history-comment {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: $white;
+  opacity: 0.85;
+  margin: 6px 0 4px;
+  line-height: 1.6;
+}
+
+.u-history-actor {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $muted;
 }

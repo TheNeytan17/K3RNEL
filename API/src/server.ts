@@ -3,6 +3,7 @@ import * as dotenv from "dotenv";
 import cors from "cors";
 import morgan from "morgan";
 import { AppRoutes } from "./routes/routes";
+import { ErrorMiddleware } from "./middlewares/error.middleware";
 import path from "path/win32";
 
 const app = express();
@@ -29,7 +30,8 @@ app.get("/", (req, res) => {
 //---- Definir rutas ----
 app.use(AppRoutes.routes)
 
-// Handle errors middleware
+// Handle errors middleware (DEBE ir después de todas las rutas)
+app.use(ErrorMiddleware.handleError)
 
 //Acceso a las imágenes
 app.use("/images",express.static(

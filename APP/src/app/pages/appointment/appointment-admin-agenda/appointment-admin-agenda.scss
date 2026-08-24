@@ -1,0 +1,671 @@
+// ────────────────────────────────────────────────────────────
+// K3RNEL — Admin Agenda Global (schedule-x)
+// ────────────────────────────────────────────────────────────
+$primary:   #C8FF17;
+$secondary: #00E5FF;
+$tertiary:  #D600FF;
+$bg:        #08090B;
+$surface:   #111317;
+$panel:     #181C20;
+$white:     #F5F7FA;
+$muted:     #97A0AA;
+$border:    #2A3138;
+$danger:    #EF4444;
+
+// ── Page wrapper ──────────────────────────────────────────────
+// Layout flex: header + filtros arriba, el calendario absorbe el resto
+// del viewport para verse completo sin scroll vertical de página.
+.agenda-page {
+  background: $bg;
+  min-height: 100vh;
+  min-height: 100dvh; // viewport real en móviles
+  display: flex;
+  flex-direction: column;
+}
+
+.u-page {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0; // permite que el calendario se encoja dentro del flex
+}
+
+// ── Design system: tags / labels (igual al resto de páginas) ─
+.u-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: $muted;
+  text-transform: uppercase;
+
+  &--sep {
+    color: $border;
+    margin: 0 4px;
+  }
+
+  &--active {
+    color: $primary;
+  }
+}
+
+// ── Design system: page header ────────────────────────────────
+.u-header {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  overflow: hidden;
+
+  // Subtle vertical gradient accent on left edge
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+  }
+}
+
+.u-header__inner {  position: relative;
+  z-index: 1;
+}
+
+.u-header__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.u-header__breadcrumb {
+  display: flex;
+  align-items: center;
+}
+
+.u-header__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.u-headline {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: $white;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+
+  &__accent {
+    color: $primary;
+    animation: blink 1s step-end infinite;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.u-header__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid $border;
+}
+
+.u-desc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: $muted;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+// ── Design system: count badge ────────────────────────────────
+.u-count-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+
+  &__num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: $primary;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba($primary, 0.4);
+  }
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: $muted;
+  }
+}
+
+// ── Design system: pulse dot ──────────────────────────────────
+.u-pulse-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $primary;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba($primary, 0.6);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba($primary, 0);
+  }
+}
+
+// ── Filters bar ───────────────────────────────────────────────
+.filters-bar {
+  padding: 16px 20px;
+  background: $panel;
+  border: 1px solid $border;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  &__inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+  }
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    color: $muted;
+    text-transform: uppercase;
+  }
+
+  &__select,
+  &__input {
+    background: $surface;
+    border: 1px solid $border;
+    color: $white;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    padding: 8px 12px;
+    outline: none;
+    min-width: 140px;
+    border-radius: 0;
+    -webkit-appearance: none;
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 1px rgba($primary, 0.15);
+    }
+
+    option {
+      background: $panel;
+      color: $white;
+    }
+  }
+}
+
+.filter-clear {
+  background: transparent;
+  border: 1px solid $border;
+  color: $muted;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  align-self: flex-end;
+
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+
+  &:hover {
+    border-color: $primary;
+    color: $primary;
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 4px;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: $muted;
+  }
+
+  &__dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+  }
+}
+
+// ── Calendar wrapper ─────────────────────────────────────────
+// ::ng-deep necesario: el DOM interno de schedule-x no lleva los atributos
+// de encapsulación de Angular, los selectores normales no le llegan.
+.calendar-wrapper {
+  flex: 1;
+  min-height: 320px; // piso razonable en pantallas bajas
+
+  ::ng-deep .ng-calendar-wrapper {
+    height: 100%; // div intermedio del wrapper de Angular: sin esto se corta la cadena de alturas
+  }
+
+  ::ng-deep .sx__calendar-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    // Sin border propio: el redondeado nativo del tema schedule-x se queda.
+  }
+}
+
+// ── Affordance de selección sobre eventos del calendario ─────
+// El hover usa el COLOR DE ESTADO de cada cita (--cita bindeado en las
+// plantillas): anillo + glow del mismo color → "esta cita, este color".
+.calendar-wrapper {
+  ::ng-deep {
+    .sx__list-event,
+    .sx__time-grid-event,
+    .sx__date-grid-event,
+    .sx__month-grid-event,
+    .sx__month-agenda-event {
+      cursor: pointer;
+      transition: filter 0.15s ease, box-shadow 0.18s ease;
+      outline: none; // el foco se comunica con :focus-visible abajo
+    }
+
+    // En semana/día los eventos son absolutos: elevar el hover para que
+    // anillo y sombra no queden tapados por citas vecinas.
+    .sx__time-grid-event:hover,
+    .sx__time-grid-event:focus-within,
+    .sx__date-grid-event:hover {
+      z-index: 5;
+    }
+
+    // ── Plantillas propias (semana/día, date-grid, agenda mensual) ──
+    // Anillo + glow en el color de estado de la cita (var --cita).
+    .sx-event {
+      transition: box-shadow 0.18s ease, filter 0.15s ease;
+    }
+
+    .sx-event--time:hover,
+    .sx-event--date:hover,
+    .sx-event--month-grid:hover,
+    .sx-event--agenda:hover {
+      filter: brightness(1.15);
+      box-shadow:
+        inset 0 0 0 1px var(--cita, rgba($white, 0.3)),
+        0 0 14px color-mix(in srgb, var(--cita, #fff) 30%, transparent);
+    }
+
+    // Presionado: confirmación táctil
+    .sx__time-grid-event:active,
+    .sx__date-grid-event:active,
+    .sx__month-agenda-event:active {
+      filter: brightness(1.28) saturate(1.6);
+    }
+
+    // ── Fondo por estado (todas las vistas) ──
+    // Usa las vars globales --sx-color-<estado> que registra el calendario.
+    @each $estado in (pending, accepted, rejected, cancelled, completed) {
+      .cita-#{$estado} {
+        background-color: color-mix(in srgb, var(--sx-color-#{$estado}) 9%, transparent);
+        border-left: 3px solid color-mix(in srgb, var(--sx-color-#{$estado}) 55%, transparent);
+      }
+    }
+  }
+}
+
+// ── Custom sx-event templates ─────────────────────────────────
+// El fondo de cada cita se deriva de su COLOR DE ESTADO (--cita, bindeado
+// en el template): cada vista distingue el estado de un vistazo.
+.sx-event {
+  padding: 4px 8px;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  border-left: 3px solid transparent;
+
+  &--time {
+    border-left-color: var(--cita, $primary);
+  }
+
+  &--date,
+  &--month-grid {
+    border-left-color: var(--cita, $primary);
+    background: color-mix(in srgb, var(--cita, $primary) 14%, transparent);
+  }
+
+  &--agenda {
+    padding: 4px 10px;
+    border-left: 3px solid var(--cita, $primary);
+    background: color-mix(in srgb, var(--cita, $primary) 12%, transparent);
+  }
+
+  &__title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: $white;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+  }
+}
+
+// ── schedule-x theme overrides ────────────────────────────────
+:host {
+  --sx-color-surface-container:       #{$panel};
+  --sx-color-surface-container-low:   #{$surface};
+  --sx-color-surface-container-high:  #{lighten($panel, 3%)};
+  --sx-color-background:              #{$bg};
+  --sx-color-on-surface:              #{$white};
+  --sx-color-on-surface-variant:      #{$muted};
+  --sx-color-outline:                 #{$border};
+  --sx-color-outline-variant:         #{rgba($border, 0.5)};
+  --sx-color-primary:                 #{$primary};
+  --sx-color-on-primary:              #{$bg};
+  --sx-font-family:                    'Share Tech Mono', monospace;
+  --sx-color-header-background:       #{$surface};
+  --sx-event-border-radius:            0;
+}
+
+// ── Modal ─────────────────────────────────────────────────────
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba($bg, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+.modal-panel {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  width: 100%;
+  max-width: 400px;
+  animation: slideUp 0.25s ease;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, $tertiary 40%, $secondary, transparent);
+  }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.u-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba($tertiary, 0.5);
+  border-style: solid;
+  z-index: 2;
+
+  &--tl { top: 10px;    left: 10px;   border-width: 1px 0 0 1px; }
+  &--br { bottom: 10px; right: 10px;  border-width: 0 1px 1px 0; }
+}
+
+// Las esquinas del header usan el acento primario (las del modal, magenta)
+.u-header .u-corner--tl,
+.u-header .u-corner--br {
+  border-color: rgba($primary, 0.6);
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid $border;
+
+  &__id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+}
+
+.modal-status {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: $muted;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+  &:hover { color: $white; }
+  mat-icon { font-size: 20px; width: 20px; height: 20px; }
+}
+
+.modal-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.modal-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.modal-icon {
+  font-size: 17px;
+  width: 17px;
+  height: 17px;
+  color: $muted;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.modal-label {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: $border;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.modal-value {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: $white;
+}
+
+.modal-sub {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: $muted;
+  margin-top: 2px;
+}
+
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 24px 20px;
+  border-top: 1px solid $border;
+}
+
+.modal-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid;
+  padding: 10px 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  &--accept {
+    color: #22C55E;
+    border-color: rgba(#22C55E, 0.4);
+    background: rgba(#22C55E, 0.06);
+    &:not(:disabled):hover { background: rgba(#22C55E, 0.14); box-shadow: 0 0 12px rgba(#22C55E, 0.2); }
+  }
+
+  &--reject {
+    color: $danger;
+    border-color: rgba($danger, 0.4);
+    background: rgba($danger, 0.06);
+    &:not(:disabled):hover { background: rgba($danger, 0.14); box-shadow: 0 0 12px rgba($danger, 0.2); }
+  }
+
+  &--complete {
+    color: $secondary;
+    border-color: rgba($secondary, 0.4);
+    background: rgba($secondary, 0.06);
+    &:not(:disabled):hover { background: rgba($secondary, 0.14); box-shadow: 0 0 12px rgba($secondary, 0.2); }
+  }
+
+  &--cancel {
+    color: $muted;
+    border-color: $border;
+    &:not(:disabled):hover { color: $white; border-color: rgba($white, 0.3); }
+  }
+
+  &--info {
+    margin-left: auto;
+    color: $tertiary;
+    border-color: rgba($tertiary, 0.4);
+    background: rgba($tertiary, 0.05);
+    &:hover:not(:disabled) { background: rgba($tertiary, 0.12); box-shadow: 0 0 14px rgba($tertiary, 0.2); }
+  }
+}
+
+// ── States ────────────────────────────────────────────────────
+.u-state-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 24px;
+  gap: 16px;
+}
+
+.u-spinner-ring {
+  position: relative;
+  width: 56px;
+  height: 56px;
+
+  div {
+    position: absolute;
+    width: 100%; height: 100%;
+    border: 2px solid transparent;
+    border-top-color: $primary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+
+    &:nth-child(2) { width: 80%; height: 80%; top: 10%; left: 10%; border-top-color: $secondary; animation-delay: -0.25s; }
+    &:nth-child(3) { width: 60%; height: 60%; top: 20%; left: 20%; border-top-color: $tertiary; animation-delay: -0.5s; }
+    &:nth-child(4) { width: 40%; height: 40%; top: 30%; left: 30%; border-top-color: $primary; animation-delay: -0.75s; }
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .u-header {
+    padding: 20px;
+  }
+
+  .filters-bar__inner { flex-direction: column; }
+  .filter-field__select, .filter-field__input { width: 100%; }
+
+  .calendar-wrapper {
+    min-height: 380px;
+  }
+}

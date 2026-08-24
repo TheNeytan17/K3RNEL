@@ -207,7 +207,7 @@ export class AuthService {
     ): Observable<User> {
         return this.http
             .post<ApiResponse<User>>(
-                `${this.apiUrl}/register`,
+                `${this.apiUrl}/user/register`,
                 datos
             )
             .pipe(

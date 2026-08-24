@@ -40,7 +40,8 @@ export interface LoginResult {
 }
 
 export interface RegisterRequest {
-    nombre: string;
-    email: string;
-    password: string;
+     fullName: string;
+     email: string;
+     password: string;
+     phone: string;
 }

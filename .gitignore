@@ -1,0 +1,18 @@
+# Dependencias
+node_modules/
+
+# Builds
+API/dist/
+APP/dist/
+APP/.angular/
+
+# Logs
+API/logs/
+*.log
+
+# Estado local de herramientas
+.atl/
+
+# Entorno
+.env
+.env.local

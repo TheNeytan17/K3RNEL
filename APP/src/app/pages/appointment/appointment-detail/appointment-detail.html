@@ -158,7 +158,7 @@
         <div class="u-service-meta">
           <div class="u-meta-block">
             <span class="u-label">Duration</span>
-            <span class="u-value">{{ app.endTime - app.startTime }} HRS</span>
+            <span class="u-value">{{ durationHrs(app) }} HRS</span>
           </div>
           <div class="u-meta-block">
             <span class="u-label">Service Modality</span>
@@ -220,7 +220,77 @@
             <span class="u-label">Unit Price</span>
             <span class="u-implant-price">₡ {{ item.unitPrice }}</span>
           </div>
+        </div>
+        }
 
+      </div>
+      }
+
+    </div>
+
+    <!-- ── CLIENT REVIEW (SOLO COMPLETADAS) ────────────────── -->
+    @if (app.status === 'COMPLETED') {
+    <div class="u-section u-section--full u-review-panel">
+      <div class="u-section__header">
+        <span class="u-section__title">// Client_Review</span>
+        <span class="u-tag u-tag--active">Session Completed</span>
+      </div>
+
+      @if (review(app); as r) {
+      <div class="u-review-card">
+        <div class="u-review-stars" aria-label="Rating: {{ r.rating }} of 5">
+          @for (s of stars(r.rating); track $index) {
+          <span class="u-star" [class.u-star--off]="!s">★</span>
+          }
+        </div>
+        @if (r.comment) {
+        <p class="u-review-comment">“{{ r.comment }}”</p>
+        } @else {
+        <p class="u-review-comment u-review-comment--empty">No written comment was left with this rating.</p>
+        }
+        <div class="u-review-meta">
+          <span>{{ r.user?.name || app.user.name }}</span>
+          <span>{{ r.createdAt | date:'yyyy-MM-dd' }}</span>
+        </div>
+      </div>
+      } @else {
+      <div class="u-empty-implants">
+        <span class="u-desc">This completed session has not received a client review yet.</span>
+      </div>
+      }
+    </div>
+    }
+
+    <!-- ── STATUS HISTORY (HISTORIAL DE ESTADOS) ───────────── -->
+    <div class="u-section u-section--full">
+      <div class="u-section__header">
+        <span class="u-section__title">// Status_History_Log</span>
+        <span class="u-tag">{{ app.appointmentStatusHistory?.length || 0 }} Events Recorded</span>
+      </div>
+
+      @if (!app.appointmentStatusHistory?.length) {
+      <div class="u-empty-implants">
+        <span class="u-desc">No status transitions have been recorded for this appointment.</span>
+      </div>
+      } @else {
+      <div class="u-history-timeline">
+        @for (h of app.appointmentStatusHistory; track h.id) {
+        <div class="u-history-item">
+          <span class="u-history-dot" [style.background-color]="getStatusColor(h.status)"></span>
+          <div class="u-history-body">
+            <div class="u-history-head">
+              @if (h.oldStatus) {
+              <span class="u-history-from">{{ h.oldStatus }}</span>
+              <span class="u-history-arrow">→</span>
+              }
+              <span class="u-history-to" [style.color]="getStatusColor(h.status)">{{ h.status }}</span>
+              <span class="u-history-date">{{ h.changedAt | date:'yyyy-MM-dd HH:mm' }}</span>
+            </div>
+            @if (h.comment) {
+            <p class="u-history-comment">{{ h.comment }}</p>
+            }
+            <span class="u-history-actor">by {{ h.user?.name || 'System' }}</span>
+          </div>
         </div>
         }
       </div>
@@ -228,5 +298,4 @@
     </div>
   </div>
   }
-
 </section>

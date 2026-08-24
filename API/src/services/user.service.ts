@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import { Role } from "../../generated/prisma/client";
 import { prisma } from "../config/prisma";
 import jwt, { Secret, SignOptions } from "jsonwebtoken";
+import { AppError } from "../utils/app-error";
 
 export const userService = {
     async listar() {
@@ -32,27 +33,36 @@ export const userService = {
     async registrar(data: {
         email: string;
         password: string;
-        name: string;
-        role?: Role;
+        fullName: string;
+        phone: string;
     }) {
         const usuarioExists = await prisma.user.findUnique({
             where: { email: data.email }
         });
         if (usuarioExists) {
-            throw new Error("El correo ya está registrado");
+            throw AppError.conflict("El correo ya está registrado");
         }
         const hashedPassword = await bcrypt.hash(data.password, 10);
-        const usuario = await prisma.user.create({
-            data: {
-                email: data.email,
-                password: hashedPassword,
-                name: data.name,
-                role: data.role ?? Role.USER,
-                phone: "",
-            },
-        });
-        const { password, ...usuarioWithoutPassword } = usuario;
-        return usuarioWithoutPassword;
+        try {
+            const usuario = await prisma.user.create({
+                data: {
+                    email: data.email,
+                    password: hashedPassword,
+                    name: data.fullName,
+                    // El registro público siempre crea usuarios USER (ver DTO)
+                    role: Role.USER,
+                    phone: data.phone,
+                },
+            });
+            const { password, ...usuarioWithoutPassword } = usuario;
+            return usuarioWithoutPassword;
+        } catch (error) {
+            // Carrera entre findUnique y create: el unique constraint respalda.
+            if ((error as { code?: string }).code === "P2002") {
+                throw AppError.conflict("El correo ya está registrado");
+            }
+            throw error;
+        }
     },
 
     async login(data: { email: string; password: string }) {

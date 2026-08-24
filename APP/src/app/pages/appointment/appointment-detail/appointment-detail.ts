@@ -8,6 +8,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { Appointment } from '../../../core/models/appointment.model';
+import { Review } from '../../../core/models/review.model';
 import { AppointmentService } from '../../../core/services/appointment.service';
 
 @Component({
@@ -82,5 +83,21 @@ export class AppointmentDetail implements OnInit {
 
   getImageUrl(imageName: string): string {
     return this.appointmentService.getImageUrl(imageName);
+  }
+
+  /** Duración en horas: el API envía startTime/endTime como string (Prisma Decimal) o number */
+  durationHrs(app: Appointment): number {
+    return Number(app.endTime ?? 0) - Number(app.startTime ?? 0);
+  }
+
+  /** Reseña del cliente (1:1 con la cita): primera si existe */
+  review(app: Appointment): Review | null {
+    return app.reviews?.[0] ?? null;
+  }
+
+  /** Array de 5 posiciones para pintar las estrellas (true = llena) */
+  stars(rating: number): boolean[] {
+    const r = Math.min(5, Math.max(0, Math.round(Number(rating) || 0)));
+    return Array.from({ length: 5 }, (_, i) => i < r);
   }
 }

@@ -7,15 +7,54 @@ import { sendSuccess } from '../utils/http-response';
 export class AppointmentController {
     listar = async (request: Request, response: Response, next: NextFunction) => {
         const { page, limit } = request.query;
-        const parsedPage = parseInt(page as string, 10) || 1;
-        const parsedLimit = parseInt(limit as string, 10) || 10;
-        const resultado = await appointmentService.listar(parsedPage, parsedLimit);
+        const parsedPage = page !== undefined ? parseInt(page as string, 10) : 1;
+        const parsedLimit = limit !== undefined ? parseInt(limit as string, 10) : 10;
+        const safePage = Number.isNaN(parsedPage) || parsedPage < 1 ? 1 : parsedPage;
+        const safeLimit = Number.isNaN(parsedLimit) || parsedLimit < 0 ? 10 : parsedLimit;
+        const resultado = await appointmentService.listar(safePage, safeLimit);
         return response.status(StatusCodes.OK).json({
             success: true,
             meta: resultado.meta,
             data: resultado.data,
         });
     };
+
+    listarPorRol = async (request: Request, response: Response, next: NextFunction) => {
+        try {
+            const user = (request as any).user; // Viene del middleware de auth
+            if (!user) {
+                return response.status(StatusCodes.UNAUTHORIZED).json({
+                    success: false,
+                    message: 'Usuario no autenticado',
+                });
+            }
+
+            const { page, limit } = request.query;
+            const parsedPage = page !== undefined ? parseInt(page as string, 10) : 1;
+            const parsedLimit = limit !== undefined ? parseInt(limit as string, 10) : 10;
+            const safePage = Number.isNaN(parsedPage) || parsedPage < 1 ? 1 : parsedPage;
+            const safeLimit = Number.isNaN(parsedLimit) || parsedLimit < 0 ? 10 : parsedLimit;
+
+            const resultado = await appointmentService.listarPorRol(
+                user.id,
+                user.role,
+                safePage,
+                safeLimit
+            );
+
+            return response.status(StatusCodes.OK).json({
+                success: true,
+                meta: resultado.meta,
+                data: resultado.data,
+            });
+        } catch (error) {
+            return response.status(StatusCodes.INTERNAL_SERVER_ERROR).json({
+                success: false,
+                message: error instanceof Error ? error.message : 'Error al listar citas',
+            });
+        }
+    };
+
 
     obtenerPorId = async (request: Request, response: Response, next: NextFunction) => {
         const id = parseId(request.params.id);
@@ -41,6 +80,50 @@ export class AppointmentController {
             StatusCodes.CREATED
         );
     }
+
+    transicionar = async (request: Request, response: Response, next: NextFunction) => {
+        try {
+            const id = parseId(request.params.id);
+            const { action, comment } = request.body;
+            const user = (request as any).user;
+
+            if (isNaN(id)) {
+                return response.status(StatusCodes.BAD_REQUEST).json({
+                    success: false,
+                    message: 'ID inválido',
+                });
+            }
+
+            if (!user) {
+                return response.status(StatusCodes.UNAUTHORIZED).json({
+                    success: false,
+                    message: 'Usuario no autenticado',
+                });
+            }
+
+            if (!['accept', 'reject', 'cancel', 'complete'].includes(action)) {
+                return response.status(StatusCodes.BAD_REQUEST).json({
+                    success: false,
+                    message: 'Acción inválida. Debe ser: accept, reject, cancel o complete',
+                });
+            }
+
+            const appointment = await appointmentService.transicionar(id, action, user.id, comment);
+
+            return sendSuccess(
+                response,
+                appointment,
+                `Cita ${action === 'accept' ? 'aceptada' : action === 'reject' ? 'rechazada' : action === 'complete' ? 'completada' : 'cancelada'}`
+            );
+        } catch (error) {
+            const message = error instanceof Error ? error.message : 'Error al cambiar estado de cita';
+            return response.status(StatusCodes.BAD_REQUEST).json({
+                success: false,
+                message,
+            });
+        }
+    };
+
 
     actualizar = async (request: Request, response: Response, next: NextFunction) => {
         const id = parseId(request.params.id);

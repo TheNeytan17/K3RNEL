@@ -13,6 +13,7 @@ import { Category } from '../../../core/models/category.model'
 import { Specialty } from '../../../core/models/specialty.model'
 import { ProfessionalProfile } from '../../../core/models/professionalProfile.model'
 import { Service } from '../../../core/models/service.model'
+import { AuthService } from '../../../core/services/auth.service'
 import { ServiceService } from '../../../core/services/service.service'
 
 @Component({
@@ -26,6 +27,10 @@ export class AppointmentCreatePage {
   private readonly router = inject(Router)
   private readonly appointmentService = inject(AppointmentService)
   private readonly serviceService = inject(ServiceService)
+  private readonly authService = inject(AuthService)
+
+  /** Logged-in user, sourced from AuthService session state. */
+  readonly usuario = this.authService.usuario
 
   service = signal<Service[]>([])
 

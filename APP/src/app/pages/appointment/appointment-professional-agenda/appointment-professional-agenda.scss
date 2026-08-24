@@ -1,0 +1,664 @@
+// ────────────────────────────────────────────────────────────
+// K3RNEL — Professional Agenda (schedule-x)
+// ────────────────────────────────────────────────────────────
+$primary:   #C8FF17;
+$secondary: #00E5FF;
+$tertiary:  #D600FF;
+$bg:        #08090B;
+$surface:   #111317;
+$panel:     #181C20;
+$white:     #F5F7FA;
+$muted:     #97A0AA;
+$border:    #2A3138;
+$danger:    #EF4444;
+$success:   #22C55E;
+
+// ── Page wrapper ──────────────────────────────────────────────
+// Layout flex: header + leyenda arriba, el calendario absorbe el resto
+// del viewport para verse completo sin scroll vertical de página.
+.agenda-page {
+  background: $bg;
+  min-height: 100vh;
+  min-height: 100dvh; // viewport real en móviles (sin saltos por barra del navegador)
+  display: flex;
+  flex-direction: column;
+}
+
+.u-page {
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 32px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0; // permite que el calendario se encoja dentro del flex
+}
+
+// ── Design system: tags / labels (igual al resto de páginas) ─
+.u-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: $muted;
+  text-transform: uppercase;
+
+  &--sep {
+    color: $border;
+    margin: 0 4px;
+  }
+
+  &--active {
+    color: $primary;
+  }
+}
+
+// ── Design system: page header ────────────────────────────────
+.u-header {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  overflow: hidden;
+
+  // Subtle vertical gradient accent on left edge
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+  }
+}
+
+.u-header__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.u-header__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.u-header__breadcrumb {
+  display: flex;
+  align-items: center;
+}
+
+.u-header__status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.u-headline {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: $white;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+
+  &__accent {
+    color: $primary;
+    animation: blink 1s step-end infinite;
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0;
+  }
+}
+
+.u-header__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid $border;
+}
+
+.u-desc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: $muted;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+// ── Design system: count badge ────────────────────────────────
+.u-count-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+
+  &__num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: $primary;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba($primary, 0.4);
+  }
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: $muted;
+  }
+}
+
+// ── Design system: pulse dot ──────────────────────────────────
+.u-pulse-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $primary;
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba($primary, 0.6);
+  }
+
+  50% {
+    box-shadow: 0 0 0 5px rgba($primary, 0);
+  }
+}
+
+// ── Legend ────────────────────────────────────────────────────
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 10px 20px;
+  background: $panel;
+  border: 1px solid $border;
+
+  &__item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: $muted;
+    letter-spacing: 0.1em;
+  }
+
+  &__dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+}
+
+// ── Calendar wrapper ─────────────────────────────────────────
+// ::ng-deep necesario: el DOM interno de schedule-x no lleva los atributos
+// de encapsulación de Angular, los selectores normales no le llegan.
+.calendar-wrapper {
+  flex: 1;
+  min-height: 320px; // piso razonable en pantallas bajas
+
+  ::ng-deep .ng-calendar-wrapper {
+    height: 100%; // div intermedio del wrapper de Angular: sin esto se corta la cadena de alturas
+  }
+
+  ::ng-deep .sx__calendar-wrapper {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    // Sin border propio: el redondeado nativo del tema schedule-x se queda.
+  }
+}
+
+// ── Affordance de selección sobre eventos del calendario ─────
+// Hover con el COLOR DE ESTADO de cada cita (--cita bindeado en las
+// plantillas): anillo + glow del mismo color → "esta cita, este color".
+.calendar-wrapper {
+  ::ng-deep {
+    .sx__list-event,
+    .sx__time-grid-event,
+    .sx__date-grid-event,
+    .sx__month-grid-event,
+    .sx__month-agenda-event {
+      cursor: pointer;
+      transition: filter 0.15s ease, box-shadow 0.18s ease;
+      outline: none; // el foco se comunica con :focus-visible abajo
+    }
+
+    // En semana/día los eventos son absolutos: elevar el hover para que
+    // anillo y sombra no queden tapados por citas vecinas.
+    .sx__time-grid-event:hover,
+    .sx__time-grid-event:focus-within,
+    .sx__date-grid-event:hover {
+      z-index: 5;
+    }
+
+    // ── Plantillas propias (semana/día, date-grid, agenda mensual) ──
+    // Anillo + glow en el color de estado de la cita (var --cita).
+    .sx-event {
+      transition: box-shadow 0.18s ease, filter 0.15s ease;
+    }
+
+    .sx-event--time:hover,
+    .sx-event--date:hover,
+    .sx-event--agenda:hover {
+      filter: brightness(1.15);
+      box-shadow:
+        inset 0 0 0 1px var(--cita, rgba($white, 0.3)),
+        0 0 14px color-mix(in srgb, var(--cita, #fff) 30%, transparent);
+    }
+
+    // ── Vista lista: la línea de estado se engorda y todo satura ──
+    .sx__list-event:hover,
+    .sx__list-event:focus-visible {
+      filter: brightness(1.14) saturate(1.5);
+      box-shadow:
+        inset 0 0 0 1px rgba($white, 0.25),
+        0 4px 16px rgba(#000, 0.55);
+    }
+
+    .sx__list-event:hover .sx__list-event-color-line,
+    .sx__list-event:focus-visible .sx__list-event-color-line {
+      width: 6px;
+      border-radius: 1px;
+    }
+
+    // Señal extra en lista: la flecha se desliza → "esto abre detalle"
+    .sx__list-event .sx__list-event-arrow {
+      transition: transform 0.18s ease;
+    }
+
+    .sx__list-event:hover .sx__list-event-arrow,
+    .sx__list-event:focus-visible .sx__list-event-arrow {
+      transform: translateX(3px);
+    }
+
+    // Presionado: confirmación táctil
+    .sx__list-event:active,
+    .sx__time-grid-event:active,
+    .sx__date-grid-event:active,
+    .sx__month-agenda-event:active {
+      filter: brightness(1.28) saturate(1.6);
+    }
+
+    // ── Fondo por estado (todas las vistas) ──
+    // La vista Lista y la agenda mensual renderizan filas internas de
+    // schedule-x sin plantilla propia; el color entra vía additionalClasses.
+    // Usa las vars globales --sx-color-<estado> que registra el calendario.
+    @each $estado in (pending, accepted, rejected, cancelled, completed) {
+      .cita-#{$estado} {
+        background-color: color-mix(in srgb, var(--sx-color-#{$estado}) 9%, transparent);
+        border-left: 3px solid color-mix(in srgb, var(--sx-color-#{$estado}) 55%, transparent);
+      }
+    }
+
+    // La vista lista vuelve a filas limpias: el fondo por estado es solo
+    // para las vistas visuales del calendario (semana/día/agenda mensual).
+    .sx__list-wrapper {
+      .cita-pending,
+      .cita-accepted,
+      .cita-rejected,
+      .cita-cancelled,
+      .cita-completed {
+        background-color: transparent;
+        border-left: none;
+      }
+    }
+  }
+}
+
+// ── schedule-x theme overrides ───────────────────────────────
+// Sobreescribir el tema default para que encaje con K3RNEL
+:host {
+  // Background
+  --sx-color-surface-container:       #{$panel};
+  --sx-color-surface-container-low:   #{$surface};
+  --sx-color-surface-container-high:  #{lighten($panel, 3%)};
+  --sx-color-background:              #{$bg};
+  --sx-color-on-surface:              #{$white};
+  --sx-color-on-surface-variant:      #{$muted};
+  --sx-color-outline:                 #{$border};
+  --sx-color-outline-variant:         #{rgba($border, 0.5)};
+  --sx-color-primary:                 #{$primary};
+  --sx-color-on-primary:              #{$bg};
+
+  // Font
+  --sx-font-family: 'Share Tech Mono', monospace;
+
+  // Header
+  --sx-color-header-background:       #{$surface};
+  --sx-color-header-border:           #{$border};
+
+  // Events
+  --sx-event-border-radius:           0;
+}
+
+// ── Custom sx-event templates ─────────────────────────────────
+// El fondo de cada cita se deriva de su COLOR DE ESTADO (--cita, bindeado
+// en el template): cada vista distingue el estado de un vistazo.
+.sx-event {
+  padding: 4px 8px;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+  border-left: 3px solid transparent;
+
+  &--time {
+    border-left-color: var(--cita, $primary);
+  }
+
+  &--date {
+    border-left-color: var(--cita, $primary);
+    background: color-mix(in srgb, var(--cita, $primary) 14%, transparent);
+  }
+
+  &--agenda {
+    padding: 4px 10px;
+    border-left: 3px solid var(--cita, $primary);
+    background: color-mix(in srgb, var(--cita, $primary) 12%, transparent);
+  }
+
+  &__title {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: $white;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.4;
+  }
+}
+
+// ── Modal overlay ─────────────────────────────────────────────
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba($bg, 0.85);
+  backdrop-filter: blur(4px);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.modal-panel {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  animation: slideUp 0.25s ease;
+
+  // Left accent — green
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+    z-index: 1;
+  }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+// ── Corner brackets (reutilizar u-corner del design system) ──
+.u-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba($primary, 0.6);
+  border-style: solid;
+  z-index: 2;
+
+  &--tl { top: 10px;    left: 10px;   border-width: 1px 0 0 1px; }
+  &--br { bottom: 10px; right: 10px;  border-width: 0 1px 1px 0; }
+}
+
+// ── Modal header ──────────────────────────────────────────────
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid $border;
+
+  &__id {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  &__status {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  color: $muted;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: color 0.2s;
+
+  &:hover { color: $white; }
+
+  mat-icon { font-size: 20px; width: 20px; height: 20px; }
+}
+
+// ── Modal body ────────────────────────────────────────────────
+.modal-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.modal-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.modal-icon {
+  font-size: 18px;
+  width: 18px;
+  height: 18px;
+  color: $muted;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.modal-label {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.16em;
+  color: $border;
+  text-transform: uppercase;
+  margin-bottom: 2px;
+}
+
+.modal-value {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: $white;
+}
+
+.modal-sub {
+  display: block;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: $muted;
+  margin-top: 2px;
+}
+
+// ── Modal actions ─────────────────────────────────────────────
+.modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 16px 24px 24px;
+  border-top: 1px solid $border;
+}
+
+.modal-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 1px solid $border;
+  padding: 10px 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  transition: all 0.2s;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+
+  mat-icon { font-size: 16px; width: 16px; height: 16px; }
+
+  &:disabled { opacity: 0.45; cursor: not-allowed; }
+
+  &--accept {
+    color: $success;
+    border-color: rgba($success, 0.4);
+    background: rgba($success, 0.06);
+    &:not(:disabled):hover { background: rgba($success, 0.14); box-shadow: 0 0 12px rgba($success, 0.2); }
+  }
+
+  &--reject {
+    color: $danger;
+    border-color: rgba($danger, 0.4);
+    background: rgba($danger, 0.06);
+    &:not(:disabled):hover { background: rgba($danger, 0.14); box-shadow: 0 0 12px rgba($danger, 0.2); }
+  }
+
+  &--complete {
+    color: $secondary;
+    border-color: rgba($secondary, 0.4);
+    background: rgba($secondary, 0.06);
+    &:not(:disabled):hover { background: rgba($secondary, 0.14); box-shadow: 0 0 12px rgba($secondary, 0.2); }
+  }
+
+  &--cancel {
+    color: $muted;
+    border-color: $border;
+    &:not(:disabled):hover { color: $white; border-color: rgba($white, 0.3); }
+  }
+
+  &--info {
+    color: $primary;
+    border-color: rgba($primary, 0.35);
+    background: rgba($primary, 0.04);
+    margin-left: auto;
+    &:hover { background: rgba($primary, 0.1); box-shadow: 0 0 12px rgba($primary, 0.15); }
+  }
+}
+
+// ── Spinner + states (design system) ─────────────────────────
+.u-state-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 96px 24px;
+  gap: 16px;
+}
+
+.u-spinner-ring {
+  position: relative;
+  width: 56px;
+  height: 56px;
+
+  div {
+    position: absolute;
+    width: 100%; height: 100%;
+    border: 2px solid transparent;
+    border-top-color: $primary;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+
+    &:nth-child(2) { width: 80%; height: 80%; top: 10%; left: 10%; border-top-color: $secondary; animation-delay: -0.25s; }
+    &:nth-child(3) { width: 60%; height: 60%; top: 20%; left: 20%; border-top-color: $tertiary; animation-delay: -0.5s; }
+    &:nth-child(4) { width: 40%; height: 40%; top: 30%; left: 30%; border-top-color: $primary; animation-delay: -0.75s; }
+  }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 768px) {
+  .u-header {
+    padding: 20px;
+  }
+
+  .calendar-wrapper {
+    min-height: 380px;
+  }
+
+  .modal-panel {
+    max-width: 100%;
+    margin: 0;
+  }
+
+  .modal-actions {
+    flex-direction: column;
+  }
+
+  .modal-btn--info {
+    margin-left: 0;
+  }
+}
