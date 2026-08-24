@@ -21,7 +21,7 @@ import { ProfessionalProfile } from '../../../core/models/professionalProfile.mo
 import { AppointmentStatus } from '../../../core/models/appointmentStatus.model';
 
 @Component({
-  selector: 'app-appointment-list',
+  selector: 'app-appointment-list-admin',
   standalone: true,
   imports: [
     DatePipe,
@@ -37,10 +37,10 @@ import { AppointmentStatus } from '../../../core/models/appointmentStatus.model'
     MatDatepickerModule,
     MatNativeDateModule,
   ],
-  templateUrl: './appointment-list.html',
-  styleUrl: './appointment-list.scss',
+  templateUrl: './appointment-list-admin.html',
+  styleUrl: './appointment-list-admin.scss',
 })
-export class AppointmentList implements OnInit {
+export class AppointmentListAdmin implements OnInit {
   private readonly appointmentService = inject(AppointmentService);
   private readonly professionalProfileService = inject(ProfessionalProfileService);
 

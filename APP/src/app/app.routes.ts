@@ -14,7 +14,7 @@ import { ProfessionalProfileList } from './pages/professional/professional-list/
 import { ProfessionalDetail } from './pages/professional/professional-detail/professional-detail';
 import { ProfessionalProfileCreatePage } from './pages/professional/professional-create/professional-create';
 import { ProfessionalUpdatePage } from './pages/professional/professional-update/professional-update';
-import { AppointmentList } from './pages/appointment/appointment-list/appointment-list';
+import { AppointmentListAdmin } from './pages/appointment/appointment-list-admin/appointment-list-admin';
 import { AppointmentDetail } from './pages/appointment/appointment-detail/appointment-detail';
 import { AppointmentCreatePage } from './pages/appointment/appointment-create/appointment-create';
 import { authGuard } from './core/guards/auth.guard';
@@ -137,7 +137,7 @@ export const routes: Routes = [
             },
             {
                 path: 'appointment',
-                component: AppointmentList,
+                component: AppointmentListAdmin,
                 title: 'K3RNEL - Appointments',
                 canActivate: [authGuard, roleGuard],
                 data: { roles: ['ADMIN'] },
