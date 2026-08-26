@@ -141,6 +141,14 @@ export class AuthService {
             )
     }
     /**
+     * Refresca el usuario en memoria tras una edición del
+     * perfil para que la UI (header, etc.) refleje los cambios
+     * sin necesidad de volver a iniciar sesión.
+     */
+    actualizarUsuarioLocal(usuario: User): void {
+        this._usuario.set(usuario)
+    }
+    /**
      * Restaura la sesión cuando inicia la aplicación.
      *
      * Debe ejecutarse desde provideAppInitializer().
@@ -207,7 +215,7 @@ export class AuthService {
     ): Observable<User> {
         return this.http
             .post<ApiResponse<User>>(
-                `${this.apiUrl}/user/register`,
+                `${this.apiUrl}/register`,
                 datos
             )
             .pipe(

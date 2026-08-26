@@ -1,0 +1,232 @@
+<main class="us-page">
+  <div class="us-container">
+
+    <!-- ── Page header ─────────────────────────────────────── -->
+    <header class="us-header">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+      <div class="us-scan-line" aria-hidden="true"></div>
+
+      <div class="us-header__inner">
+        <div class="us-header__meta">
+          <div class="us-breadcrumb">
+            <span class="us-tag">K3RNEL</span>
+            <span class="us-tag us-tag--sep">//</span>
+            <span class="us-tag us-tag--active">{{ 'settings.breadcrumb.active' | transloco }}</span>
+          </div>
+          @if (usuario(); as u) {
+          <div class="us-status">
+            <span class="u-pulse-dot" aria-hidden="true"></span>
+            <span class="us-tag us-tag--active">{{ 'profile.status.active' | transloco }}</span>
+          </div>
+          }
+        </div>
+
+        <h1 class="us-headline">
+          {{ 'settings.headline' | transloco }}<span class="us-headline__accent">_</span>
+        </h1>
+
+        <div class="us-header__foot">
+          <p class="us-desc">{{ 'settings.description' | transloco }}</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Profile panel ───────────────────────────────────── -->
+    <section class="us-panel">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+
+      <div class="us-panel__header">
+        <div class="us-panel__icon">
+          <mat-icon aria-hidden="true">badge</mat-icon>
+        </div>
+        <div>
+          <h2 class="us-panel__title">{{ 'settings.profile.title' | transloco }}</h2>
+          <p class="us-panel__subtitle">{{ 'settings.profile.subtitle' | transloco }}</p>
+        </div>
+      </div>
+
+      <form class="us-form" (submit)="$event.preventDefault(); guardarPerfil()" novalidate>
+
+        <!-- Name -->
+        <div class="us-field">
+          <label class="us-field__label" for="settings-name">{{ 'settings.profile.name' | transloco }}</label>
+          <div class="us-field__wrap">
+            <mat-icon class="us-field__icon" aria-hidden="true">person</mat-icon>
+            <input
+              id="settings-name"
+              class="us-field__input"
+              type="text"
+              autocomplete="name"
+              [formField]="profileForm.name"
+              [attr.aria-invalid]="profileForm.name().invalid() ? true : null"
+              aria-describedby="settings-name-error"
+            />
+          </div>
+          @if (profileForm.name().touched() && profileForm.name().invalid()) {
+          <span id="settings-name-error" class="us-field__error" role="alert">
+            {{ profileForm.name().errors()[0].message }}
+          </span>
+          }
+        </div>
+
+        <!-- Email (read-only: identity field, not editable here) -->
+        <div class="us-field">
+          <span class="us-field__label" id="settings-email-label">{{ 'settings.profile.email' | transloco }}</span>
+          <div class="us-static" role="textbox" aria-labelledby="settings-email-label" aria-readonly="true" tabindex="0">
+            <mat-icon aria-hidden="true">mail</mat-icon>
+            <span>{{ usuario()?.email }}</span>
+          </div>
+          <span class="us-field__hint">{{ 'settings.hints.emailLocked' | transloco }}</span>
+        </div>
+
+        <!-- Phone -->
+        <div class="us-field">
+          <label class="us-field__label" for="settings-phone">{{ 'settings.profile.phone' | transloco }}</label>
+          <div class="us-field__wrap">
+            <mat-icon class="us-field__icon" aria-hidden="true">call</mat-icon>
+            <input
+              id="settings-phone"
+              class="us-field__input"
+              type="tel"
+              autocomplete="tel"
+              [formField]="profileForm.phone"
+              [attr.aria-invalid]="profileForm.phone().invalid() ? true : null"
+              aria-describedby="settings-phone-error"
+            />
+          </div>
+          @if (profileForm.phone().touched() && profileForm.phone().invalid()) {
+          <span id="settings-phone-error" class="us-field__error" role="alert">
+            {{ profileForm.phone().errors()[0].message }}
+          </span>
+          }
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" id="save-profile" class="us-btn us-btn--primary" [disabled]="guardandoPerfil()"
+          [attr.aria-busy]="guardandoPerfil()">
+          @if (guardandoPerfil()) {
+          <mat-spinner diameter="16" strokeWidth="2" class="us-btn__spinner"></mat-spinner>
+          <span>{{ 'settings.profile.saving' | transloco }}</span>
+          } @else {
+          <mat-icon aria-hidden="true">save</mat-icon>
+          <span>{{ 'settings.profile.save' | transloco }}</span>
+          }
+        </button>
+
+      </form>
+    </section>
+
+    <!-- ── Password panel ──────────────────────────────────── -->
+    <section class="us-panel us-panel--security">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+
+      <div class="us-panel__header">
+        <div class="us-panel__icon us-panel__icon--security">
+          <mat-icon aria-hidden="true">key</mat-icon>
+        </div>
+        <div>
+          <h2 class="us-panel__title">{{ 'settings.password.title' | transloco }}</h2>
+          <p class="us-panel__subtitle">{{ 'settings.password.subtitle' | transloco }}</p>
+        </div>
+      </div>
+
+      <form class="us-form" (submit)="$event.preventDefault(); guardarPassword()" novalidate>
+
+        <!-- Current password -->
+        <div class="us-field">
+          <label class="us-field__label" for="settings-current-password">{{ 'settings.password.current' | transloco }}</label>
+          <div class="us-field__wrap">
+            <mat-icon class="us-field__icon" aria-hidden="true">lock</mat-icon>
+            <input
+              id="settings-current-password"
+              class="us-field__input us-field__input--password"
+              type="password"
+              autocomplete="current-password"
+              [formField]="passwordForm.currentPassword"
+              placeholder="••••••••••••"
+              [attr.aria-invalid]="passwordForm.currentPassword().invalid() ? true : null"
+              aria-describedby="settings-current-password-error"
+            />
+          </div>
+          @if (passwordForm.currentPassword().touched() && passwordForm.currentPassword().invalid()) {
+          <span id="settings-current-password-error" class="us-field__error" role="alert">
+            {{ passwordForm.currentPassword().errors()[0].message }}
+          </span>
+          }
+        </div>
+
+        <!-- New password -->
+        <div class="us-field">
+          <label class="us-field__label" for="settings-new-password">{{ 'settings.password.new' | transloco }}</label>
+          <div class="us-field__wrap">
+            <mat-icon class="us-field__icon" aria-hidden="true">vpn_key</mat-icon>
+            <input
+              id="settings-new-password"
+              class="us-field__input us-field__input--password"
+              type="password"
+              autocomplete="new-password"
+              [formField]="passwordForm.newPassword"
+              placeholder="••••••••••••"
+              [attr.aria-invalid]="passwordForm.newPassword().invalid() ? true : null"
+              aria-describedby="settings-new-password-error settings-new-password-hint"
+            />
+          </div>
+          @if (passwordForm.newPassword().touched() && passwordForm.newPassword().invalid()) {
+          <span id="settings-new-password-error" class="us-field__error" role="alert">
+            {{ passwordForm.newPassword().errors()[0].message }}
+          </span>
+          }
+          <span id="settings-new-password-hint" class="us-field__hint">{{ 'settings.hints.passwordRule' | transloco }}</span>
+        </div>
+
+        <!-- Confirm new password -->
+        <div class="us-field">
+          <label class="us-field__label" for="settings-confirm-password">{{ 'settings.password.confirm' | transloco }}</label>
+          <div class="us-field__wrap">
+            <mat-icon class="us-field__icon" aria-hidden="true">verified_user</mat-icon>
+            <input
+              id="settings-confirm-password"
+              class="us-field__input us-field__input--password"
+              type="password"
+              autocomplete="new-password"
+              [formField]="passwordForm.confirmPassword"
+              placeholder="••••••••••••"
+              [attr.aria-invalid]="passwordForm.confirmPassword().invalid() ? true : null"
+              aria-describedby="settings-confirm-password-error"
+            />
+          </div>
+          @if (passwordForm.confirmPassword().touched() && passwordForm.confirmPassword().invalid()) {
+          <span id="settings-confirm-password-error" class="us-field__error" role="alert">
+            {{ passwordForm.confirmPassword().errors()[0].message }}
+          </span>
+          }
+        </div>
+
+        <!-- Submit -->
+        <button type="submit" id="save-password" class="us-btn us-btn--secondary" [disabled]="guardandoPassword()"
+          [attr.aria-busy]="guardandoPassword()">
+          @if (guardandoPassword()) {
+          <mat-spinner diameter="16" strokeWidth="2" class="us-btn__spinner"></mat-spinner>
+          <span>{{ 'settings.password.saving' | transloco }}</span>
+          } @else {
+          <mat-icon aria-hidden="true">lock_reset</mat-icon>
+          <span>{{ 'settings.password.save' | transloco }}</span>
+          }
+        </button>
+
+      </form>
+    </section>
+
+    <!-- Sys readout bar -->
+    <div class="us-sys-bar" aria-hidden="true">
+      <span>SYS.UPLINK: <span class="us-sys-bar__val">STABLE</span></span>
+      <span>ENC: <span class="us-sys-bar__val">AES-256</span></span>
+      <span>NODE: <span class="us-sys-bar__val">CR-07</span></span>
+      <span>VER: <span class="us-sys-bar__val">2.1.0</span></span>
+    </div>
+
+  </div>
+</main>

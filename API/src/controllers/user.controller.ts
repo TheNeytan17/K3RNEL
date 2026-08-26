@@ -3,6 +3,7 @@ import { StatusCodes } from "http-status-codes";
 import { userService } from '../services/user.service';
 import { sendSuccess } from '../utils/http-response';
 import { parseId } from '../utils/parse-id';
+import { AppError } from '../utils/app-error';
 import { AuthRequest } from '../middlewares/auth.middleware';
 
 export class UserController {
@@ -107,6 +108,85 @@ export class UserController {
             usuario,
             "Perfil obtenido correctamente"
         );
+    };
+
+    actualizarPerfil = async (request: AuthRequest, response: Response, next: NextFunction) => {
+        const usuarioId = request.user?.id;
+
+        if (!usuarioId) {
+            return response.status(StatusCodes.UNAUTHORIZED).json({
+                success: false,
+                message: "Usuario no autenticado: " + usuarioId,
+            });
+        }
+
+        const usuario = await userService.actualizarPerfil(usuarioId, request.body);
+        return sendSuccess(
+            response,
+            usuario,
+            "Perfil actualizado correctamente"
+        );
+    };
+
+    // Edición administrativa de usuarios: la verificación de rol ADMIN se
+    // hace SIEMPRE en el servidor; el roleGuard del frontend es solo una
+    // primera barrera de UX y no sustituye este chequeo.
+    actualizar = async (request: AuthRequest, response: Response, next: NextFunction) => {
+        const usuarioAutenticado = request.user;
+
+        if (!usuarioAutenticado || usuarioAutenticado.role !== 'ADMIN') {
+            throw AppError.forbidden("Solo un administrador puede editar usuarios");
+        }
+
+        const id = parseId(request.params.id);
+
+        const usuario = await userService.actualizar(id, request.body);
+        return sendSuccess(
+            response,
+            usuario,
+            "Usuario actualizado correctamente"
+        );
+    };
+
+    cambiarPassword = async (request: AuthRequest, response: Response, next: NextFunction) => {
+        const usuarioId = request.user?.id;
+
+        if (!usuarioId) {
+            return response.status(StatusCodes.UNAUTHORIZED).json({
+                success: false,
+                message: "Usuario no autenticado: " + usuarioId,
+            });
+        }
+
+        try {
+            await userService.cambiarPassword(
+                usuarioId,
+                request.body.currentPassword,
+                request.body.newPassword
+            );
+
+            return sendSuccess(
+                response,
+                null,
+                "Contraseña actualizada correctamente"
+            );
+        } catch (error) {
+            const message = error instanceof Error
+                ? error.message
+                : "Credenciales incorrectas";
+
+            if (
+                message === "Correo o contraseña incorrectos" ||
+                message === "El usuario se encuentra inactivo"
+            ) {
+                return response.status(StatusCodes.UNAUTHORIZED).json({
+                    success: false,
+                    message: "Credenciales incorrectas",
+                });
+            }
+
+            next(error);
+        }
     };
 }
 

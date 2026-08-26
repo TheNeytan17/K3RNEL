@@ -1,0 +1,201 @@
+<main class="uu-page">
+  <div class="uu-container">
+
+    <!-- ── Page header ─────────────────────────────────────── -->
+    <header class="uu-header">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+      <div class="uu-scan-line" aria-hidden="true"></div>
+
+      <div class="uu-header__inner">
+        <div class="uu-header__meta">
+          <div class="uu-breadcrumb">
+            <span class="uu-tag">K3RNEL</span>
+            <span class="uu-tag uu-tag--sep">//</span>
+            <a routerLink="/users" class="uu-tag uu-tag--link">{{ 'user.list.breadcrumb.active' | transloco }}</a>
+            <span class="uu-tag uu-tag--sep">//</span>
+            <span class="uu-tag uu-tag--active">{{ 'userUpdate.breadcrumb.active' | transloco }}</span>
+          </div>
+          @if (cargando()) {
+          <div class="uu-status">
+            <span class="u-pulse-dot" aria-hidden="true"></span>
+            <span class="uu-tag">{{ 'user.detail.loading' | transloco }}</span>
+          </div>
+          }
+        </div>
+
+        <h1 class="uu-headline">
+          {{ 'userUpdate.headline' | transloco }}<span class="uu-headline__accent">_</span>
+        </h1>
+
+        <div class="uu-header__foot">
+          <p class="uu-desc">{{ 'userUpdate.description' | transloco }}</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Loading ─────────────────────────────────────────── -->
+    @if (cargando()) {
+    <section class="uu-panel">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+      <div class="uu-state-center">
+        <mat-spinner diameter="36" strokeWidth="3" class="uu-spinner"></mat-spinner>
+        <span class="uu-tag uu-tag--active">{{ 'user.detail.loading' | transloco }}</span>
+      </div>
+    </section>
+    }
+
+    <!-- ── Error ───────────────────────────────────────────── -->
+    @else if (error()) {
+    <section class="uu-panel">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+      <div class="uu-state-center">
+        <div class="uu-state-icon" aria-hidden="true">⚠</div>
+        <p class="uu-state-msg">{{ error() }}</p>
+        <button type="button" class="uu-btn uu-btn--secondary" (click)="cancelar()">
+          {{ 'userUpdate.actions.back' | transloco }}
+        </button>
+      </div>
+    </section>
+    }
+
+    <!-- ── Edit form panel ─────────────────────────────────── -->
+    @else {
+    <section class="uu-panel">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+
+      <div class="uu-panel__header">
+        <div class="uu-panel__icon">
+          <mat-icon aria-hidden="true">manage_accounts</mat-icon>
+        </div>
+        <div>
+          <h2 class="uu-panel__title">{{ 'userUpdate.panel.title' | transloco }}</h2>
+          <p class="uu-panel__subtitle">{{ 'userUpdate.panel.subtitle' | transloco }}</p>
+        </div>
+      </div>
+
+      <form class="uu-form" (submit)="$event.preventDefault(); guardar()" novalidate>
+
+        <!-- Name -->
+        <div class="uu-field">
+          <label class="uu-field__label" for="user-update-name">{{ 'userUpdate.fields.name' | transloco }}</label>
+          <div class="uu-field__wrap">
+            <mat-icon class="uu-field__icon" aria-hidden="true">person</mat-icon>
+            <input
+              id="user-update-name"
+              class="uu-field__input"
+              type="text"
+              autocomplete="name"
+              [formField]="userForm.name"
+              [attr.aria-invalid]="userForm.name().invalid() ? true : null"
+              aria-describedby="user-update-name-error"
+            />
+          </div>
+          @if (userForm.name().touched() && userForm.name().invalid()) {
+          <span id="user-update-name-error" class="uu-field__error" role="alert">
+            {{ userForm.name().errors()[0].message }}
+          </span>
+          }
+        </div>
+
+        <!-- Email (read-only: identity field, not editable in v1) -->
+        <div class="uu-field">
+          <span class="uu-field__label" id="user-update-email-label">{{ 'userUpdate.fields.email' | transloco }}</span>
+          <div class="uu-static" role="textbox" aria-labelledby="user-update-email-label" aria-readonly="true" tabindex="0">
+            <mat-icon aria-hidden="true">mail</mat-icon>
+            <span>{{ usuarioEditado()?.email }}</span>
+          </div>
+          <span class="uu-field__hint">{{ 'userUpdate.hints.emailLocked' | transloco }}</span>
+        </div>
+
+        <!-- Phone -->
+        <div class="uu-field">
+          <label class="uu-field__label" for="user-update-phone">{{ 'userUpdate.fields.phone' | transloco }}</label>
+          <div class="uu-field__wrap">
+            <mat-icon class="uu-field__icon" aria-hidden="true">call</mat-icon>
+            <input
+              id="user-update-phone"
+              class="uu-field__input"
+              type="tel"
+              autocomplete="tel"
+              [formField]="userForm.phone"
+              [attr.aria-invalid]="userForm.phone().invalid() ? true : null"
+              aria-describedby="user-update-phone-error"
+            />
+          </div>
+          @if (userForm.phone().touched() && userForm.phone().invalid()) {
+          <span id="user-update-phone-error" class="uu-field__error" role="alert">
+            {{ userForm.phone().errors()[0].message }}
+          </span>
+          }
+        </div>
+
+        <!-- Role -->
+        <div class="uu-field">
+          <mat-form-field appearance="outline" class="uu-mat-field">
+            <mat-label>{{ 'userUpdate.fields.role' | transloco }}</mat-label>
+            <mat-icon matPrefix aria-hidden="true">badge</mat-icon>
+            <mat-select [formField]="userForm.role"
+              [attr.aria-label]="'userUpdate.fields.role' | transloco">
+              @for (roleItem of roles; track roleItem) {
+              <mat-option [value]="roleItem">{{ ('user.roles.' + roleItem) | transloco }}</mat-option>
+              }
+            </mat-select>
+          </mat-form-field>
+          @if (esAutoedicion()) {
+          <span class="uu-field__hint uu-field__hint--warn" id="user-update-role-hint">
+            {{ 'userUpdate.selfEditHint' | transloco }}
+          </span>
+          }
+        </div>
+
+        <!-- State -->
+        <div class="uu-field">
+          <span class="uu-field__label" id="user-update-state-label">{{ 'userUpdate.fields.state' | transloco }}</span>
+          <mat-checkbox class="uu-checkbox" [formField]="userForm.state"
+            aria-labelledby="user-update-state-label">
+            {{ userModel().state ? ('common.state.online' | transloco) : ('common.state.disabled' | transloco) }}
+          </mat-checkbox>
+          @if (esAutoedicion()) {
+          <span class="uu-field__hint uu-field__hint--warn" id="user-update-state-hint">
+            {{ 'userUpdate.selfEditHint' | transloco }}
+          </span>
+          }
+        </div>
+
+        <!-- Actions -->
+        <div class="uu-actions">
+          <button type="submit" id="save-user" class="uu-btn uu-btn--primary" [disabled]="guardando()"
+            [attr.aria-busy]="guardando()">
+            @if (guardando()) {
+            <mat-spinner diameter="16" strokeWidth="2" class="uu-btn__spinner"></mat-spinner>
+            <span>{{ 'userUpdate.actions.saving' | transloco }}</span>
+            } @else {
+            <mat-icon aria-hidden="true">save</mat-icon>
+            <span>{{ 'userUpdate.actions.save' | transloco }}</span>
+            }
+          </button>
+
+          <button type="button" class="uu-btn uu-btn--secondary" (click)="cancelar()">
+            <mat-icon aria-hidden="true">arrow_back</mat-icon>
+            <span>{{ 'userUpdate.actions.cancel' | transloco }}</span>
+          </button>
+        </div>
+
+      </form>
+    </section>
+    }
+
+    <!-- Sys readout bar -->
+    <div class="uu-sys-bar" aria-hidden="true">
+      <span>SYS.UPLINK: <span class="uu-sys-bar__val">STABLE</span></span>
+      <span>ENC: <span class="uu-sys-bar__val">AES-256</span></span>
+      <span>NODE: <span class="uu-sys-bar__val">CR-07</span></span>
+      <span>VER: <span class="uu-sys-bar__val">2.1.0</span></span>
+    </div>
+
+  </div>
+</main>

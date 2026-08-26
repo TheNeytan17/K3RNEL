@@ -73,7 +73,8 @@
       "enableUser": "Habilitar usuario",
       "disableNode": "Deshabilitar nodo",
       "enableNode": "Habilitar nodo",
-      "editProfile": "Editar perfil"
+      "editProfile": "Editar perfil",
+      "editNode": "Editar nodo"
     },
     "admin": {
       "actionsTitle": "Acciones de administrador"
@@ -230,10 +231,47 @@
       }
     }
   },
+  "userUpdate": {
+    "breadcrumb": {
+      "active": "EDITAR USUARIO"
+    },
+    "headline": "EDITAR_NODO_DE_USUARIO",
+    "description": "// Modifique los parámetros de identidad y los privilegios de acceso de un nodo operador registrado.",
+    "panel": {
+      "title": "PARÁMETROS DEL USUARIO",
+      "subtitle": "// Los cambios se aplican de inmediato al registro de K3RNEL"
+    },
+    "fields": {
+      "name": "Nombre completo",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "role": "Rol",
+      "state": "Estado de la cuenta"
+    },
+    "hints": {
+      "emailLocked": "// El correo no puede modificarse."
+    },
+    "selfEditHint": "// No es posible cambiar su propio rol ni el estado de la cuenta.",
+    "actions": {
+      "save": "Guardar cambios",
+      "saving": "Guardando...",
+      "cancel": "Cancelar",
+      "back": "Volver al registro"
+    },
+    "toasts": {
+      "saved": "Usuario actualizado correctamente",
+      "error": "No fue posible actualizar el usuario."
+    },
+    "errors": {
+      "invalidId": "El identificador del usuario no es válido.",
+      "loadFailed": "No fue posible cargar el usuario."
+    }
+  },
   "pageTitles": {
     "home": "K3RNEL",
     "userList": "K3RNEL - Usuarios",
     "userDetail": "K3RNEL - Detalles de usuario",
+    "userEdit": "K3RNEL - Editar usuario",
     "categoryList": "K3RNEL - Categorías",
     "categoryDetail": "K3RNEL - Detalles de categoría",
     "specialtyList": "K3RNEL - Especialidades",
@@ -256,6 +294,7 @@
     "login": "K3RNEL - Iniciar sesión",
     "register": "K3RNEL - Registro",
     "perfil": "K3RNEL - Perfil",
+    "settings": "K3RNEL - Configuración",
     "unauthorized": "K3RNEL - Sin autorización",
     "reports": "K3RNEL - Reportes",
     "cyberwareSystem": "K3RNEL - Sistema de ciberware",
@@ -623,6 +662,44 @@
       "title": "OPERADOR NO IDENTIFICADO",
       "description": "// No existe información de un operador autenticado en este momento.",
       "action": "Ir al inicio de sesión"
+    }
+  },
+  "settings": {
+    "breadcrumb": {
+      "active": "CONFIGURACIÓN"
+    },
+    "headline": "CONFIGURACIÓN DEL OPERADOR",
+    "description": "// Actualice sus datos de identidad y sus credenciales de acceso en el sistema K3RNEL.",
+    "profile": {
+      "title": "INFORMACIÓN PERSONAL",
+      "subtitle": "// Datos mostrados en las sesiones de su operador",
+      "name": "Nombre completo",
+      "email": "Correo electrónico",
+      "phone": "Teléfono",
+      "save": "Guardar cambios",
+      "saving": "Guardando..."
+    },
+    "password": {
+      "title": "CAMBIAR CONTRASEÑA",
+      "subtitle": "// Actualice su clave de acceso",
+      "current": "Contraseña actual",
+      "new": "Nueva contraseña",
+      "confirm": "Confirmar nueva contraseña",
+      "save": "Actualizar contraseña",
+      "saving": "Actualizando...",
+      "mismatch": "Las contraseñas nuevas no coinciden."
+    },
+    "hints": {
+      "passwordRule": "// Mínimo 8 caracteres.",
+      "emailLocked": "// El correo electrónico no se puede modificar aquí."
+    },
+    "toasts": {
+      "profileSaved": "Perfil actualizado correctamente",
+      "passwordSaved": "Contraseña actualizada correctamente"
+    },
+    "errors": {
+      "profileFailed": "No fue posible actualizar el perfil.",
+      "passwordFailed": "No fue posible actualizar la contraseña."
     }
   },
   "professional": {

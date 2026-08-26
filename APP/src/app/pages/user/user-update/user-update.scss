@@ -1,0 +1,509 @@
+// ────────────────────────────────────────────────────────────
+// K3RNEL — Admin user edit page
+// ────────────────────────────────────────────────────────────
+
+$primary:   #C8FF17;
+$secondary: #00E5FF;
+$tertiary:  #D600FF;
+$bg:        #08090B;
+$surface:   #111317;
+$panel:     #181C20;
+$white:     #F5F7FA;
+$muted:     #97A0AA;
+$border:    #2A3138;
+$danger:    #EF4444;
+
+// ── Page ──────────────────────────────────────────────────────
+.uu-page {
+  min-height: 100vh;
+  background: $bg;
+}
+
+.uu-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+// ── Shared: corner brackets (same as settings page) ───────────
+.u-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba($primary, 0.6);
+  border-style: solid;
+
+  &--tl { top: 10px;    left: 10px;  border-width: 1px 0 0 1px; }
+  &--br { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+}
+
+// ── Shared: pulse dot ─────────────────────────────────────────
+.u-pulse-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $primary;
+  animation: uu-pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes uu-pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba($primary, 0.6); }
+  50%       { box-shadow: 0 0 0 5px rgba($primary, 0); }
+}
+
+// ── Tags ──────────────────────────────────────────────────────
+.uu-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: $muted;
+  text-transform: uppercase;
+
+  &--sep    { color: $border; margin: 0 4px; }
+  &--active { color: $primary; }
+
+  &--link {
+    color: $muted;
+    text-decoration: none;
+
+    &:hover { color: $secondary; }
+  }
+}
+
+// ── Page header ───────────────────────────────────────────────
+.uu-header {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  padding: 40px;
+  margin-bottom: 32px;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+  }
+}
+
+.uu-scan-line {
+  position: absolute;
+  left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba($primary, 0.12), transparent);
+  animation: uu-scan-h 6s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes uu-scan-h {
+  0%   { top: -2px; }
+  100% { top: 100%; }
+}
+
+.uu-header__inner {
+  position: relative;
+  z-index: 1;
+}
+
+.uu-header__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.uu-breadcrumb,
+.uu-status {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.uu-headline {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 900;
+  color: $white;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+
+  &__accent {
+    color: $primary;
+    animation: uu-blink 1s step-end infinite;
+  }
+}
+
+@keyframes uu-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+.uu-header__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid $border;
+}
+
+.uu-desc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: $muted;
+  line-height: 1.7;
+  max-width: 520px;
+}
+
+// ── Panel (card) ──────────────────────────────────────────────
+.uu-panel {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  overflow: hidden;
+  margin-bottom: 32px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+  }
+}
+
+.uu-panel__header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  border-bottom: 1px solid $border;
+}
+
+.uu-panel__icon {
+  width: 36px;
+  height: 36px;
+  background: rgba($primary, 0.08);
+  border: 1px solid rgba($primary, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  flex-shrink: 0;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: $primary;
+  }
+}
+
+.uu-panel__title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: $white;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.uu-panel__subtitle {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: $muted;
+  letter-spacing: 0.08em;
+  margin: 3px 0 0;
+}
+
+// ── Form ──────────────────────────────────────────────────────
+.uu-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px;
+}
+
+// ── Field (same pattern as settings page) ─────────────────────
+.uu-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: $muted;
+    text-transform: uppercase;
+  }
+
+  &__wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  &__icon {
+    position: absolute;
+    left: 14px;
+    z-index: 2;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: $muted;
+    pointer-events: none;
+  }
+
+  &__input {
+    width: 100%;
+    background: $panel;
+    border: 1px solid $border;
+    color: $white;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    padding: 12px 14px 12px 44px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    -webkit-appearance: none;
+    border-radius: 0;
+
+    &::placeholder {
+      color: $muted;
+      opacity: 1;
+    }
+
+    &:focus {
+      border-color: $primary;
+      box-shadow: 0 0 0 1px rgba($primary, 0.2);
+    }
+
+    &[aria-invalid='true'] {
+      border-color: rgba($danger, 0.6);
+    }
+  }
+
+  &__error {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 11px;
+    color: $danger;
+    letter-spacing: 0.08em;
+  }
+
+  &__hint {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: $border;
+    letter-spacing: 0.1em;
+
+    &--warn {
+      color: $tertiary;
+      opacity: 0.9;
+    }
+  }
+}
+
+// ── Material field theming (role select) ──────────────────────
+.uu-mat-field {
+  width: 100%;
+
+  // Outlined border color
+  --mdc-outlined-text-field-outline-color: #{$border};
+  --mdc-outlined-text-field-focus-outline-color: #{$primary};
+  --mdc-outlined-text-field-label-text-color: #{$muted};
+  --mdc-outlined-text-field-input-text-color: #{$white};
+  --mdc-outlined-text-field-container-color: #{$panel};
+
+  .mat-mdc-text-field-wrapper,
+  .mat-mdc-form-field-flex {
+    background-color: $panel;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    border-radius: 0;
+  }
+
+  .mat-mdc-form-field-infix {
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+
+  font-family: 'Share Tech Mono', monospace;
+
+  .mat-mdc-input-element {
+    color: $white !important;
+    caret-color: $primary;
+    font-family: inherit;
+  }
+
+  .mat-mdc-floating-label {
+    color: $muted !important;
+    font-family: 'Share Tech Mono', monospace;
+  }
+
+  .mat-mdc-select-value-text,
+  .mat-mdc-select-arrow {
+    color: $white !important;
+  }
+
+  mat-icon[matprefix] {
+    color: $muted;
+    margin-right: 8px;
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &[aria-disabled='true'],
+  &.mat-mdc-form-field-disabled {
+    opacity: 0.65;
+  }
+}
+
+// ── State checkbox ────────────────────────────────────────────
+.uu-checkbox {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+  color: $white;
+  letter-spacing: 0.08em;
+
+  --mdc-checkbox-selected-icon-color: #{$primary};
+  --mdc-checkbox-selected-hover-icon-color: #{$primary};
+  --mdc-checkbox-selected-focus-icon-color: #{$primary};
+  --mdc-checkbox-selected-pressed-icon-color: #{$primary};
+  --mdc-checkbox-unselected-icon-color: #{$muted};
+  --mdc-checkbox-unselected-hover-icon-color: #{$primary};
+}
+
+// ── Read-only value (email) ───────────────────────────────────
+.uu-static {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba($bg, 0.6);
+  border: 1px dashed $border;
+  color: $white;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  padding: 12px 14px;
+  word-break: break-all;
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+    color: $muted;
+    flex-shrink: 0;
+  }
+}
+
+// ── State blocks (loading / error) ────────────────────────────
+.uu-state-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 64px 24px;
+}
+
+.uu-spinner {
+  --mdc-circular-progress-active-indicator-color: #{$primary};
+}
+
+.uu-state-icon {
+  font-size: 32px;
+  color: $danger;
+}
+
+.uu-state-msg {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: $muted;
+  margin: 0;
+}
+
+// ── Buttons ───────────────────────────────────────────────────
+.uu-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.uu-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  transition: box-shadow 0.25s, transform 0.15s, background 0.2s;
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+
+  mat-icon {
+    font-size: 16px;
+    width: 16px;
+    height: 16px;
+  }
+
+  &__spinner {
+    --mdc-circular-progress-active-indicator-color: #{$bg};
+  }
+
+  &--primary {
+    background: $primary;
+    color: $bg;
+
+    &:hover:not([disabled]) {
+      box-shadow: 0 0 24px rgba($primary, 0.45);
+      transform: translateY(-1px);
+    }
+  }
+
+  &--secondary {
+    background: transparent;
+    color: $secondary;
+    border: 1px solid $secondary;
+
+    &:hover:not([disabled]) {
+      background: rgba($secondary, 0.07);
+      box-shadow: 0 0 16px rgba($secondary, 0.2);
+    }
+  }
+
+  &[disabled] {
+    opacity: 0.7;
+    cursor: not-allowed;
+  }
+}
+
+// ── Sys readout bar ───────────────────────────────────────────
+.uu-sys-bar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 16px;
+  background: rgba($bg, 0.6);
+  border: 1px solid $border;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: $border;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+
+  &__val { color: rgba($primary, 0.5); }
+}

@@ -180,6 +180,12 @@
                     {{ 'common.action.viewNode' | transloco }}
                 </a>
 
+                @if (isAdmin()) {
+                <a class="u-btn u-btn--ghost u-btn--sm" [routerLink]="['/users', user.id, 'edit']">
+                    {{ 'common.action.editNode' | transloco }}
+                </a>
+                }
+
                 <button class="u-btn u-btn--ghost u-btn--sm u-btn--icon"
                     [title]="user.state ? ('common.action.disableUser' | transloco) : ('common.action.enableUser' | transloco)"
                     (click)="toggleState(user.id)">

@@ -21,4 +21,17 @@ export class UserService {
   toggleState(id: number) {
     return this.http.put<ApiResponse<User>>(`${this.apiUrl}/${id}/state`, {});
   }
+
+  // Edición administrativa: solo ADMIN (el API lo valida en el servidor).
+  actualizarUsuario(id: number, data: Partial<Pick<User, 'name' | 'phone' | 'role' | 'state'>>) {
+    return this.http.put<ApiResponse<User>>(`${this.apiUrl}/${id}`, data);
+  }
+
+  actualizarPerfil(data: Pick<User, 'name' | 'phone'>) {
+    return this.http.put<ApiResponse<User>>(`${this.apiUrl}/perfil`, data);
+  }
+
+  cambiarPassword(data: { currentPassword: string; newPassword: string }) {
+    return this.http.put<ApiResponse<null>>(`${this.apiUrl}/perfil/password`, data);
+  }
 } 

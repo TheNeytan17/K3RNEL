@@ -14,6 +14,7 @@ import { RouterLink } from '@angular/router';
 
 //Services
 import { UserService } from '../../../core/services/user.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { User } from '../../../core/models/user.model';
 import { C } from '@angular/cdk/keycodes';
 import { ROL } from '../../../core/models/rol.model';
@@ -38,7 +39,10 @@ import { ROL } from '../../../core/models/rol.model';
 
 export class UserAdminList {
   private readonly userService = inject(UserService);
+  private readonly authService = inject(AuthService);
   private readonly transloco = inject(TranslocoService);
+  //Acceso de administrador (controla la acción Editar en las tarjetas)
+  readonly isAdmin = this.authService.isAdmin;
   //Listado de usuarios
   users = signal<User[]>([]);
   //Filtro de busqueda

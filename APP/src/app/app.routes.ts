@@ -3,6 +3,7 @@ import { MainLayout } from './layout/main-layout/main-layout';
 import { Home } from './pages/home/home';
 import { UserAdminList } from './pages/user/user-admin-list/user-admin-list';
 import { UserDetail } from './pages/user/user-detail/user-detail';
+import { UserUpdate } from './pages/user/user-update/user-update';
 import { CategoryList } from './pages/category/category-list/category-list';
 import { CategoryDetail } from './pages/category/category-detail/category-detail';
 import { ServiceList } from './pages/service/service-list/service-list';
@@ -24,6 +25,7 @@ import { roleGuard } from './core/guards/role.guard';
 import { SinAutorizacion } from './pages/auth/sin-autorizacion/sin-autorizacion';
 import { Login } from './pages/user/login/login';
 import { Perfil } from './pages/perfil/perfil';
+import { UserSettings } from './pages/settings/user-settings/user-settings';
 import { Register } from './pages/user/register/register';
 import { AppointmentProfessionalAgenda } from './pages/appointment/appointment-professional-agenda/appointment-professional-agenda';
 import { AppointmentAdminAgenda } from './pages/appointment/appointment-admin-agenda/appointment-admin-agenda';
@@ -55,6 +57,13 @@ export const routes: Routes = [
                 title: 'pageTitles.userDetail',
                 canActivate: [authGuard, roleGuard],
                 data: { roles: ['ADMIN', 'PROFESSIONAL'] },
+            },
+            {
+                path: 'users/:id/edit',
+                component: UserUpdate,
+                title: 'pageTitles.userEdit',
+                canActivate: [authGuard, roleGuard],
+                data: { roles: ['ADMIN'] },
             },
             {
                 path: 'category',
@@ -210,6 +219,12 @@ export const routes: Routes = [
                 path: 'perfil',
                 component: Perfil,
                 title: 'pageTitles.perfil',
+                canActivate: [authGuard],
+            },
+            {
+                path: 'configuracion',
+                component: UserSettings,
+                title: 'pageTitles.settings',
                 canActivate: [authGuard],
             },
             {

@@ -1,7 +1,7 @@
 import bcrypt from "bcryptjs";
 import { Role } from "../../generated/prisma/client";
 import { prisma } from "../config/prisma";
-import { RegisterUserDto, LoginUserDto } from "../dtos/user.dto";
+import { RegisterUserDto, LoginUserDto, UpdateProfileDto, UpdateUserDto } from "../dtos/user.dto";
 import jwt, { Secret, SignOptions } from "jsonwebtoken";
 import { AppError } from "../utils/app-error";
 
@@ -97,6 +97,74 @@ export const userService = {
         const { password, ...usuarioSinPassword } = usuario;
 
         return usuarioSinPassword;
+    },
+
+    // Auto-edición de perfil: el id SIEMPRE viene del token (ver ruta),
+    // nunca del body ni de params.
+    async actualizarPerfil(id: number, data: UpdateProfileDto) {
+        const usuario = await prisma.user.update({
+            where: { id },
+            data: {
+                name: data.name,
+                phone: data.phone,
+            },
+        });
+        const { password, ...usuarioSinPassword } = usuario;
+
+        return usuarioSinPassword;
+    },
+
+    // Edición administrativa: actualiza SOLO los campos provistos y devuelve
+    // el usuario sin el password (mismo contrato que perfil()).
+    async actualizar(id: number, data: UpdateUserDto) {
+        const usuario = await prisma.user.findUnique({
+            where: { id },
+        });
+        if (!usuario) {
+            throw AppError.notFound("El usuario no existe");
+        }
+
+        // Se construye el payload de forma condicional para no pisar campos
+        // que el administrador no envió.
+        const datosAActualizar: UpdateUserDto = {};
+        if (data.name !== undefined) {
+            datosAActualizar.name = data.name;
+        }
+        if (data.phone !== undefined) {
+            datosAActualizar.phone = data.phone;
+        }
+        if (data.role !== undefined) {
+            datosAActualizar.role = data.role;
+        }
+        if (data.state !== undefined) {
+            datosAActualizar.state = data.state;
+        }
+
+        const usuarioActualizado = await prisma.user.update({
+            where: { id },
+            data: datosAActualizar,
+        });
+        const { password, ...usuarioSinPassword } = usuarioActualizado;
+
+        return usuarioSinPassword;
+    },
+
+    async cambiarPassword(id: number, currentPassword: string, newPassword: string) {
+        const usuario = await prisma.user.findUnique({
+            where: { id }
+        });
+        if (!usuario) {
+            throw new Error("Correo o contraseña incorrectos");
+        }
+        const isPasswordValid = await bcrypt.compare(currentPassword, usuario.password);
+        if (!isPasswordValid) {
+            throw new Error("Correo o contraseña incorrectos");
+        }
+        const hashedPassword = await bcrypt.hash(newPassword, 10);
+        await prisma.user.update({
+            where: { id },
+            data: { password: hashedPassword },
+        });
     },
 };
 
