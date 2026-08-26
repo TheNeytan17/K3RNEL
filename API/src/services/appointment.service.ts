@@ -182,7 +182,71 @@ export const appointmentService = {
         });
     },
 
+    async checkProfessionalScheduleConflict(
+        professionalId: number,
+        appointmentDate: Date,
+        startTime: number,
+        endTime: number,
+        excludeAppointmentId?: number
+    ): Promise<boolean> {
+        // Normalizar la fecha a medianoche para comparar solo el día
+        const startOfDay = new Date(appointmentDate);
+        startOfDay.setHours(0, 0, 0, 0);
+
+        const endOfDay = new Date(appointmentDate);
+        endOfDay.setHours(23, 59, 59, 999);
+
+        // Buscar citas existentes del profesional en esa fecha que no estén canceladas
+        const existingAppointments = await prisma.appointment.findMany({
+            where: {
+                idProfessional: professionalId,
+                appointmentDate: {
+                    gte: startOfDay,
+                    lte: endOfDay,
+                },
+                status: {
+                    in: ['PENDING', 'ACCEPTED', 'COMPLETED'],
+                },
+                // Excluir la cita actual si se está actualizando
+                ...(excludeAppointmentId && { id: { not: excludeAppointmentId } }),
+            },
+            select: {
+                id: true,
+                startTime: true,
+                endTime: true,
+            },
+        });
+
+        // Verificar superposición de horarios
+        // Dos intervalos [start1, end1] y [start2, end2] se superponen si:
+        // start1 < end2 && start2 < end1
+        for (const existing of existingAppointments) {
+            const existingStart = Number(existing.startTime);
+            const existingEnd = Number(existing.endTime);
+
+            if (startTime < existingEnd && existingStart < endTime) {
+                return true; // Hay conflicto
+            }
+        }
+
+        return false; // No hay conflicto
+    },
+
     async crear(data: CreateAppointmentDto) {
+        // 0. Validar que no haya conflicto de horarios con el profesional
+        const hasConflict = await this.checkProfessionalScheduleConflict(
+            data.idProfessional,
+            data.appointmentDate,
+            data.startTime,
+            data.endTime
+        );
+
+        if (hasConflict) {
+            throw AppError.badRequest(
+                "El profesional ya tiene una cita programada en ese horario"
+            );
+        }
+
         // 1. Obtener la información del servicio
         const service = await prisma.service.findUnique({
             where: { id: data.idService },
@@ -337,6 +401,40 @@ export const appointmentService = {
     },
 
     async actualizar(id: number, data: any) {
+        // Si se están modificando campos de fecha/hora o profesional, validar conflicto
+        if (data.appointmentDate || data.startTime || data.endTime || data.idProfessional) {
+            const currentAppointment = await prisma.appointment.findUnique({
+                where: { id },
+                select: {
+                    idProfessional: true,
+                    appointmentDate: true,
+                    startTime: true,
+                    endTime: true,
+                },
+            });
+
+            if (currentAppointment) {
+                const professionalId = data.idProfessional ?? currentAppointment.idProfessional;
+                const appointmentDate = data.appointmentDate ?? currentAppointment.appointmentDate;
+                const startTime = data.startTime ?? Number(currentAppointment.startTime);
+                const endTime = data.endTime ?? Number(currentAppointment.endTime);
+
+                const hasConflict = await this.checkProfessionalScheduleConflict(
+                    professionalId,
+                    appointmentDate,
+                    startTime,
+                    endTime,
+                    id // Excluir la cita actual
+                );
+
+                if (hasConflict) {
+                    throw AppError.badRequest(
+                        "El profesional ya tiene una cita programada en ese horario"
+                    );
+                }
+            }
+        }
+
         return await prisma.appointment.update({
             where: { id },
             data,
