@@ -1,35 +1,6 @@
 import { AppointmentStatus } from "../../generated/prisma/client";
 import { prisma } from "../config/prisma";
-
-// ─────────────────────────────────────────────────────────────
-// Tipos de retorno
-// ─────────────────────────────────────────────────────────────
-
-export interface ReporteCitasPorEstado {
-  resumen: Record<AppointmentStatus, number>;
-  total: number;
-  filtros: { dateFrom?: string; dateTo?: string; professionalId?: number; categoryId?: number };
-}
-
-export interface FilaReporteProfesional {
-  professionalId: number;
-  professionalName: string;
-  totalCitas: number;
-  citasCompletadas: number;
-  citasCanceladas: number;
-  citasAceptadas: number;
-  citasPendientes: number;
-  citasRechazadas: number;
-  ingresoEstimado: number;
-}
-
-export interface FilaReporteCalificaciones {
-  professionalId: number;
-  professionalName: string;
-  totalResenas: number;
-  promedioCalificacion: number;
-  distribucion: Record<number, number>; // { 1: 0, 2: 1, 3: 2, 4: 5, 5: 10 }
-}
+import { ReporteCitasPorEstado, FilaReporteProfesional, FilaReporteCalificaciones, FiltrosCitasPorEstado, FiltrosCitasProfesional, FiltrosCalificaciones } from "../dtos/report.dto";
 
 // ─────────────────────────────────────────────────────────────
 // Report Service
@@ -39,12 +10,7 @@ export const reportService = {
 
   // ── 1. REPORTE DE CITAS POR ESTADO ───────────────────────────
   // Enunciado: Total por cada estado + filtros fecha, profesional, categoría
-  async citasPorEstado(filtros: {
-    dateFrom?: string;
-    dateTo?: string;
-    professionalId?: number;
-    categoryId?: number;
-  }): Promise<ReporteCitasPorEstado> {
+  async citasPorEstado(filtros: FiltrosCitasPorEstado): Promise<ReporteCitasPorEstado> {
 
     const where: any = {};
 
@@ -94,11 +60,7 @@ export const reportService = {
   // ── 2. REPORTE DE CITAS POR PROFESIONAL ──────────────────────
   // Enunciado: Profesional + cantidad de citas completadas
   // Admin: todos | Profesional: solo el suyo
-  async citasPorProfesional(filtros: {
-    professionalId?: number; // si viene = solo ese profesional
-    dateFrom?: string;
-    dateTo?: string;
-  }): Promise<FilaReporteProfesional[]> {
+  async citasPorProfesional(filtros: FiltrosCitasProfesional): Promise<FilaReporteProfesional[]> {
 
     const where: any = {};
 
@@ -175,9 +137,7 @@ export const reportService = {
 
   // ── 3. REPORTE DE CALIFICACIONES ────────────────────────────
   // Enunciado: Profesional + promedio de calificación + cantidad de reseñas
-  async calificaciones(filtros: {
-    professionalId?: number;
-  }): Promise<FilaReporteCalificaciones[]> {
+  async calificaciones(filtros: FiltrosCalificaciones): Promise<FilaReporteCalificaciones[]> {
 
     const where: any = {};
     if (filtros.professionalId) {

@@ -1,6 +1,6 @@
 import { AppointmentStatus, Prisma } from "../../generated/prisma/client";
 import { prisma } from "../config/prisma";
-import { CreateAppointmentDto, UpdateAppointmentDto } from "../dtos/appointment.dto";
+import { CreateAppointmentDto } from "../dtos/appointment.dto";
 import { AppError } from "../utils/app-error";
 
 const VALID_TRANSITIONS: Record<AppointmentStatus, AppointmentStatus[]> = {
@@ -186,7 +186,7 @@ export const appointmentService = {
         // 1. Obtener la información del servicio
         const service = await prisma.service.findUnique({
             where: { id: data.idService },
-            select: { basePrice: true }
+            select: { basePrice: true, allowsImplants: true }
         });
 
         if (!service) {
@@ -200,6 +200,10 @@ export const appointmentService = {
 
         // 2. Procesar implantes SOLO si vienen en la petición
         if (implantsList.length > 0) {
+            if (!service.allowsImplants) {
+                throw AppError.badRequest("El servicio seleccionado no admite instalación de implantes");
+            }
+
             const implantIds = implantsList.map(i => i.id);
 
             await this.validateImplants(implantIds);

@@ -1,6 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { Router } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -8,7 +8,7 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatIconModule } from '@angular/material/icon';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { TranslocoModule } from '@jsverse/transloco';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 import { AuthService } from '../../core/services/auth.service';
 import { ROL } from '../../core/models/rol.model';
@@ -16,7 +16,6 @@ import { ROL } from '../../core/models/rol.model';
 @Component({
   selector: 'app-perfil',
   imports: [
-    DatePipe,
     MatButtonModule,
     MatCardModule,
     MatChipsModule,
@@ -31,7 +30,13 @@ import { ROL } from '../../core/models/rol.model';
 export class Perfil {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly transloco = inject(TranslocoService);
   readonly usuario = this.authService.usuario;
+
+  /** Idioma activo como signal: re-traduce labels al cambiar de idioma */
+  private readonly lang = toSignal(this.transloco.langChanges$, {
+    initialValue: this.transloco.getActiveLang(),
+  });
 
   /**
    * Obtiene las iniciales del usuario para el avatar.
@@ -50,14 +55,15 @@ export class Perfil {
   });
 
   readonly rolDescripcion = computed(() => {
+    this.lang(); // re-traducir al cambiar de idioma
     const role = this.usuario()?.role;
     switch (role) {
       case 'ADMIN':
-        return 'Administrador';
+        return this.transloco.translate('profile.roles.admin');
       case 'USER':
-        return 'Cliente';
+        return this.transloco.translate('profile.roles.client');
       default:
-        return 'Usuario';
+        return this.transloco.translate('profile.roles.fallback');
     }
   });
 

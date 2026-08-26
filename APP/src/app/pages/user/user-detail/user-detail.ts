@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -18,6 +19,7 @@ import { UserService } from '../../../core/services/user.service';
     MatChipsModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    TranslocoModule,
   ],
   templateUrl: './user-detail.html',
   styleUrl: './user-detail.scss',
@@ -25,6 +27,7 @@ import { UserService } from '../../../core/services/user.service';
 export class UserDetail {
   private readonly route = inject(ActivatedRoute);
   private readonly userService = inject(UserService);
+  private readonly transloco = inject(TranslocoService);
 
   user = signal<User | null>(null);
   loading = signal(false);
@@ -34,7 +37,7 @@ export class UserDetail {
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
     if (!id) {
-      this.error.set('The user ID is not valid.');
+      this.error.set(this.transloco.translate('user.detail.error.invalidId'));
       return;
     }
     this.loadUser(id);
@@ -51,7 +54,7 @@ export class UserDetail {
         console.log(response.data)
       },
       error: () => {
-        this.error.set('The user could not be loaded.');
+        this.error.set(this.transloco.translate('user.detail.error.loadFailed'));
         this.loading.set(false);
       },
     });
@@ -65,7 +68,7 @@ export class UserDetail {
         }
       },
       error: () => {
-        this.error.set('The user state could not be toggled.');
+        this.error.set(this.transloco.translate('user.detail.error.toggleFailed'));
       },
     });
   }

@@ -16,7 +16,8 @@ import {
   minLength,
   maxLength,
   validate,
-  pattern
+  pattern,
+  disabled
 } from '@angular/forms/signals'
 
 import { MatCardModule } from '@angular/material/card'
@@ -37,9 +38,11 @@ import {
 
 import { User } from '../../../core/models/user.model'
 import { ServiceService } from '../../../core/services/service.service'
+import { AuthService } from '../../../core/services/auth.service'
 import { Specialty } from '../../../core/models/specialty.model'
 import { Category } from '../../../core/models/category.model'
 import { ProfessionalProfile } from '../../../core/models/professionalProfile.model'
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 
 @Component({
   selector: 'app-service-form',
@@ -55,12 +58,15 @@ import { ProfessionalProfile } from '../../../core/models/professionalProfile.mo
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    TranslocoModule,
   ],
   templateUrl: './service-form.html',
   styleUrl: './service-form.scss',
 })
 export class ServiceForm {
   private readonly serviceService = inject(ServiceService)
+  private readonly transloco = inject(TranslocoService)
+  private readonly auth = inject(AuthService)
 
   service = input<Service | null>(null)
   specialties = input<Specialty[]>([])
@@ -84,30 +90,34 @@ export class ServiceForm {
     specialties: [],
   })
 
+  // Validation messages are resolved lazily at validation time so they
+  // follow the active Transloco language.
   serviceForm = form(this.serviceModel, (path) => {
     //IdProfessional
+    //Un PROFESSIONAL no puede cambiar el profesional asignado.
+    disabled(path.idProfessional, () => this.profesionalBloqueado())
     required(path.idProfessional, {
-      message: 'The professional ID is required'
+      message: () => this.transloco.translate('validation.required')
     })
     //Name
     required(path.name, {
-      message: 'The name is required'
+      message: () => this.transloco.translate('validation.required')
     })
     minLength(path.name, 3, {
-      message: 'Minimum 3 characters'
+      message: () => this.transloco.translate('validation.minLength', { n: 3 })
     })
     maxLength(path.name, 120, {
-      message: 'Maximum 120 characters'
+      message: () => this.transloco.translate('validation.maxLength', { n: 120 })
     })
     pattern(path.name, /^[a-zA-ZÁÉÍÓÚáéíóúÑñ0-9\s:'\-&.]+$/, {
-      message: 'The name can only contain letters, numbers, spaces and basic signs'
+      message: () => this.transloco.translate('validation.patternText')
     })
     validate(path.name, (ctx) => {
       const name = ctx.value().trim()
       if (name.length > 0 && name === name.toUpperCase()) {
         return {
           kind: 'nombreMayusculas',
-          message: 'No escriba todo el nombre en mayúsculas'
+          message: this.transloco.translate('validation.noAllCaps')
         }
       }
       return undefined
@@ -117,20 +127,20 @@ export class ServiceForm {
     if (path.description !== undefined && path.description !== null) {
       //Description
       required(path.description, {
-        message: 'The description is required'
+        message: () => this.transloco.translate('validation.required')
       })
       minLength(path.description, 20, {
-        message: 'The description must have at least 20 characters'
+        message: () => this.transloco.translate('validation.minLength', { n: 20 })
       })
       maxLength(path.description, 500, {
-        message: 'Maximum 500 characters'
+        message: () => this.transloco.translate('validation.maxLength', { n: 500 })
       })
       validate(path.description, (ctx) => {
         const description = ctx.value().trim()
         if (description.length > 0 && description.split(/\s+/).length < 5) {
           return {
             kind: 'descriptionShort',
-            message: 'The description must contain at least 5 words'
+            message: this.transloco.translate('validation.minWords', { n: 5 })
           }
         }
         return undefined
@@ -139,17 +149,17 @@ export class ServiceForm {
 
     //Base Price
     required(path.basePrice, {
-      message: 'The base price is required'
+      message: () => this.transloco.translate('validation.required')
     })
     min(path.basePrice, 0, {
-      message: 'The base price cannot be negative'
+      message: () => this.transloco.translate('validation.notNegative')
     })
     validate(path.basePrice, (ctx) => {
       const basePrice = Number(ctx.value())
       if (!Number.isInteger(basePrice)) {
         return {
           kind: 'basePriceNotInteger',
-          message: 'The base price must be an integer'
+          message: this.transloco.translate('validation.integer')
         }
       }
       return undefined
@@ -157,17 +167,17 @@ export class ServiceForm {
 
     //Estimated Duration
     required(path.estimatedDuration, {
-      message: 'The estimated duration is required'
+      message: () => this.transloco.translate('validation.required')
     })
     min(path.estimatedDuration, 0, {
-      message: 'The estimated duration cannot be negative'
+      message: () => this.transloco.translate('validation.notNegative')
     })
     validate(path.estimatedDuration, (ctx) => {
       const estimatedDuration = Number(ctx.value())
       if (!Number.isInteger(estimatedDuration)) {
         return {
           kind: 'estimatedDurationNotInteger',
-          message: 'The estimated duration must be an integer'
+          message: this.transloco.translate('validation.integer')
         }
       }
       return undefined
@@ -175,7 +185,7 @@ export class ServiceForm {
 
     //Mode
     required(path.mode, {
-      message: 'The mode is required'
+      message: () => this.transloco.translate('validation.required')
     })
 
     validate(path.mode, (ctx) => {
@@ -183,7 +193,7 @@ export class ServiceForm {
       if (!{ PRESENTIAL: true, VIRTUAL: true, HYBRID: true }[mode]) {
         return {
           kind: 'modeInvalid',
-          message: 'The mode must be PRESENTIAL, VIRTUAL or HYBRID'
+          message: this.transloco.translate('validation.mode')
         }
       }
       return undefined
@@ -191,7 +201,7 @@ export class ServiceForm {
 
     //Category
     required(path.categoryId, {
-      message: 'Seleccione una categoría'
+      message: () => this.transloco.translate('validation.required')
     })
 
     //Specialties
@@ -201,7 +211,7 @@ export class ServiceForm {
       if (!specialties || specialties.length === 0) {
         return {
           kind: 'RequiredSpecialties',
-          message: 'Select at least one specialty'
+          message: this.transloco.translate('service.form.specialtiesRequired')
         }
       }
       return undefined
@@ -213,6 +223,25 @@ export class ServiceForm {
   isEdit = computed(() => this.service() !== null)
 
   isSubmitting = computed(() => this.saving())
+
+  /**
+   * Un PROFESSIONAL no puede elegir el profesional asignado: el backend
+   * fuerza su propio perfil (resuelto por JWT), así que la UI preselecciona
+   * y deshabilita el selector para reflejar exactamente esa regla.
+   */
+  readonly profesionalBloqueado = computed(() => this.auth.isProfesional())
+
+  readonly perfilPropioId = computed(() => {
+    if (!this.auth.isProfesional()) return null
+    const userId = this.auth.usuario()?.id
+    const propio = this.professionals().find((p) => p.idUser === userId)
+    return propio?.id ?? null
+  })
+
+  private aplicarBloqueoProfesional(model: ServiceFormModel): ServiceFormModel {
+    const propio = this.perfilPropioId()
+    return propio !== null ? { ...model, idProfessional: propio } : model
+  }
 
   constructor() {
     effect(() => {
@@ -228,7 +257,7 @@ export class ServiceForm {
 
       console.log('Mapped Specialties:', mappedSpecialties)
 
-      this.serviceModel.set({
+      this.serviceModel.set(this.aplicarBloqueoProfesional({
         idProfessional: service.idProfessional ?? 0,
         name: service.name ?? '',
         description: service.description ?? '',
@@ -237,12 +266,22 @@ export class ServiceForm {
         mode: service.mode ?? '',
         categoryId: service.categoryId ?? 0,
         specialties: mappedSpecialties || [],
-      })
+      }))
+    })
+
+    // El listado de profesionales llega de forma asíncrona: cuando aparece el
+    // perfil propio, se fija como valor del selector bloqueado.
+    effect(() => {
+      const propio = this.perfilPropioId()
+      if (propio === null || !this.profesionalBloqueado()) return
+      this.serviceModel.update((model) =>
+        model.idProfessional === propio ? model : { ...model, idProfessional: propio }
+      )
     })
   }
 
   private resetForm() {
-    this.serviceModel.set({
+    this.serviceModel.set(this.aplicarBloqueoProfesional({
       idProfessional: 0,
       name: '',
       description: '',
@@ -251,7 +290,7 @@ export class ServiceForm {
       mode: 'PRESENTIAL',
       categoryId: 0,
       specialties: [],
-    })
+    }))
   }
 
   compareSpecialties(o1: any, o2: any): boolean {
@@ -335,6 +374,6 @@ export class ServiceForm {
       : item;
 
     const match = this.specialties().find(s => Number(s.id) === Number(targetId));
-    return match ? match.name : `Specialty #${targetId}`;
+    return match ? match.name : this.transloco.translate('service.form.specialtyFallback', { id: targetId });
   }
 }

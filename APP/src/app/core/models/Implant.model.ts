@@ -7,7 +7,7 @@ export interface Implant {
     description: string;
     image: string;
     state: boolean;
-    basePrice: number;
+    basePrice: string;
 
     categoryId: number;
     bodyPartId: number;
@@ -25,7 +25,7 @@ export interface CategoryCreateDto {
     description: string;
     image: string;
     state: boolean;
-    basePrice: number;
+    basePrice: string;
 
     categoryId: number;
     bodyPartId: number;
@@ -40,7 +40,7 @@ export interface CategoryUpdateDto {
     description: string;
     image: string;
     state: boolean;
-    basePrice: number;
+    basePrice: string;
 
     categoryId: number;
     bodyPartId: number;

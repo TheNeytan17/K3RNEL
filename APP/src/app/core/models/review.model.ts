@@ -17,3 +17,9 @@ export interface Review {
 
     createdAt: Date;
 }
+
+export interface CrearResenaPayload {
+  idAppointment: number;
+  rating: number;
+  comment?: string;
+}

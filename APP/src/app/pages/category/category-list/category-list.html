@@ -14,29 +14,28 @@
                 <div class="u-header__breadcrumb">
                     <span class="u-tag">K3RNEL</span>
                     <span class="u-tag u-tag--sep">//</span>
-                    <span class="u-tag">DATABASE</span>
+                    <span class="u-tag">{{ 'category.list.breadcrumb.database' | transloco }}</span>
                     <span class="u-tag u-tag--sep">//</span>
-                    <span class="u-tag u-tag--active">CATEGORIES</span>
+                    <span class="u-tag u-tag--active">{{ 'category.list.breadcrumb.active' | transloco }}</span>
                 </div>
                 <div class="u-header__status">
                     <span class="u-pulse-dot"></span>
-                    <span class="u-tag">UPLINK ACTIVE</span>
+                    <span class="u-tag">{{ 'common.uplinkActive' | transloco }}</span>
                 </div>
             </div>
 
             <h1 class="u-headline">
-                CATEGORY<span class="u-headline__accent">_</span>MANAGEMENT
+                {{ 'category.list.headline.part1' | transloco }}<span class="u-headline__accent">_</span>{{ 'category.list.headline.part2' | transloco }}
             </h1>
 
             <div class="u-header__foot">
                 <p class="u-desc">
-                    Registered nodes in the K3RNEL augmentation network.
-                    Manage access, roles, and connection status.
+                    {{ 'common.registryNodesDescription' | transloco }}
                 </p>
                 <!-- Live count -->
                 <div class="u-count-badge">
                     <span class="u-count-badge__num">{{ FilterCategories().length }}</span>
-                    <span class="u-count-badge__label">NODES FOUND</span>
+                    <span class="u-count-badge__label">{{ 'common.nodesFound' | transloco }}</span>
                 </div>
             </div>
         </div>
@@ -49,11 +48,11 @@
 
         <!-- Search -->
         <div class="u-field">
-            <label class="u-field__label">// SEARCH_NODE</label>
+            <label class="u-field__label">{{ 'common.filter.searchNode' | transloco }}</label>
             <div class="u-field__wrap">
                 <span class="u-field__icon" aria-hidden="true">⌕</span>
                 <mat-form-field appearance="outline" class="u-mat-field">
-                    <mat-label class="mat-label">Search by name</mat-label>
+                    <mat-label class="mat-label">{{ 'common.filter.searchByName' | transloco }}</mat-label>
 
                     <input matInput class="mat-input" [ngModel]="search()" (ngModelChange)="search.set($event)" />
                 </mat-form-field>
@@ -62,12 +61,12 @@
 
         <!-- Role -->
         <div class="u-field">
-            <label class="u-field__label">// FILTER_STATE</label>
+            <label class="u-field__label">{{ 'common.filter.state' | transloco }}</label>
             <mat-form-field appearance="outline" class="u-mat-field">
-                <mat-select  class="mat-select" placeholder="  All states" [ngModel]="state()" (ngModelChange)="state.set($event)">
-                    <mat-option class="mat-option" [value]="null">All states</mat-option>
+                <mat-select class="mat-select" [placeholder]="'common.state.all' | transloco" [ngModel]="state()" (ngModelChange)="state.set($event)">
+                    <mat-option class="mat-option" [value]="null">{{ 'common.state.all' | transloco }}</mat-option>
                     @for (stateItem of [true, false]; track stateItem) {
-                    <mat-option class="mat-option" [value]="stateItem">{{ stateItem ? 'Active' : 'Inactive' }}</mat-option>
+                    <mat-option class="mat-option" [value]="stateItem">{{ stateItem ? ('common.state.active' | transloco) : ('common.state.inactive' | transloco) }}</mat-option>
                     }
                 </mat-select>
             </mat-form-field>
@@ -75,7 +74,7 @@
 
         <!-- Clear -->
         <button class="u-btn u-btn--ghost" (click)="clearFilters()">
-            <span>⌫</span> CLEAR FILTERS
+            {{ 'common.filter.clearAll' | transloco }}
         </button>
 
     </div>
@@ -85,14 +84,14 @@
   ══════════════════════════════════════════════════════════ -->
     @if (loading()) {
     <div class="u-state-center">
-        <div class="u-spinner-ring" aria-label="Loading...">
+        <div class="u-spinner-ring" [attr.aria-label]="'common.loading.spinnerAria' | transloco">
             <div></div>
             <div></div>
             <div></div>
             <div></div>
         </div>
         <span class="u-tag u-tag--active" style="margin-top:16px;">
-            RETRIEVING NODE DATA...
+            {{ 'common.loading.retrievingNodes' | transloco }}
         </span>
     </div>
     }
@@ -103,10 +102,10 @@
     @else if (error()) {
     <div class="u-state-error">
         <div class="u-state-error__icon" aria-hidden="true">⚠</div>
-        <p class="u-state-error__title">CONNECTION FAILED</p>
+        <p class="u-state-error__title">{{ 'common.error.connectionFailed' | transloco }}</p>
         <p class="u-state-error__msg">{{ error() }}</p>
         <button class="u-btn u-btn--primary" (click)="loadCategories()">
-            RETRY CONNECTION
+            {{ 'common.error.retry' | transloco }}
         </button>
     </div>
     }
@@ -117,8 +116,8 @@
     @else if (FilterCategories().length === 0) {
     <div class="u-state-center">
         <div class="u-state-empty__icon" aria-hidden="true">◈</div>
-        <p class="u-state-empty__title">NO NODES MATCH QUERY</p>
-        <p class="u-tag">Adjust filters or clear the search to scan the full network.</p>
+        <p class="u-state-empty__title">{{ 'common.empty.noNodesMatch' | transloco }}</p>
+        <p class="u-tag">{{ 'common.empty.adjustFilters' | transloco }}</p>
     </div>
     }
 
@@ -152,11 +151,11 @@
 
                 <!-- Status -->
                 <div class="u-card__field">
-                    <span class="u-card__field-label">STATUS</span>
+                    <span class="u-card__field-label">{{ 'common.label.status' | transloco }}</span>
                     <span class="u-card__field-value" [class.u-status--online]="category.state"
                         [class.u-status--offline]="!category.state">
                         <span class="u-status__dot" aria-hidden="true"></span>
-                        {{ category.state ? 'ONLINE' : 'DISABLED' }}
+                        {{ category.state ? ('common.state.online' | transloco) : ('common.state.disabled' | transloco) }}
                     </span>
                 </div>
 
@@ -165,11 +164,11 @@
             <!-- RIGHT: actions -->
             <div class="u-card__actions">
                 <a class="u-btn u-btn--primary u-btn--sm" [routerLink]="['/category', category.id]">
-                    VIEW NODE ↗
+                    {{ 'common.action.viewNode' | transloco }}
                 </a>
 
                 <button class="u-btn u-btn--ghost u-btn--sm u-btn--icon"
-                    [title]="category.state ? 'Disable user' : 'Enable user'" 
+                    [title]="category.state ? ('common.action.disableUser' | transloco) : ('common.action.enableUser' | transloco)"
                     (click)="toggleState(category.id)">
                     {{ category.state ? '⏸' : '▶' }}
                 </button>

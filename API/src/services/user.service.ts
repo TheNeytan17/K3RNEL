@@ -1,6 +1,7 @@
 import bcrypt from "bcryptjs";
 import { Role } from "../../generated/prisma/client";
 import { prisma } from "../config/prisma";
+import { RegisterUserDto, LoginUserDto } from "../dtos/user.dto";
 import jwt, { Secret, SignOptions } from "jsonwebtoken";
 import { AppError } from "../utils/app-error";
 
@@ -30,12 +31,7 @@ export const userService = {
         });
     },
 
-    async registrar(data: {
-        email: string;
-        password: string;
-        fullName: string;
-        phone: string;
-    }) {
+    async registrar(data: RegisterUserDto) {
         const usuarioExists = await prisma.user.findUnique({
             where: { email: data.email }
         });
@@ -65,7 +61,7 @@ export const userService = {
         }
     },
 
-    async login(data: { email: string; password: string }) {
+    async login(data: LoginUserDto) {
         const usuario = await prisma.user.findUnique({
             where: { email: data.email }
         });

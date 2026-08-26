@@ -1,0 +1,308 @@
+<section class="u-page">
+
+    <!-- ══════════════════════════════════════════════════════════
+       PAGE HEADER
+  ══════════════════════════════════════════════════════════ -->
+    <header class="u-header">
+
+        <!-- Corner markers -->
+        <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+        <div class="u-corner u-corner--br" aria-hidden="true"></div>
+
+        <div class="u-header__inner">
+            <div class="u-header__meta">
+                <div class="u-header__breadcrumb">
+                    <span class="u-tag">K3RNEL</span>
+                    <span class="u-tag u-tag--sep">//</span>
+                    <span class="u-tag">{{ 'implant.listAdmin.breadcrumb.database' | transloco }}</span>
+                    <span class="u-tag u-tag--sep">//</span>
+                    <span class="u-tag u-tag--active">{{ 'implant.listAdmin.breadcrumb.active' | transloco }}</span>
+                </div>
+                <div class="u-header__status">
+                    <span class="u-pulse-dot"></span>
+                    <span class="u-tag">{{ 'common.uplinkActive' | transloco }}</span>
+                </div>
+            </div>
+
+            <h1 class="u-headline">
+                {{ 'implant.listAdmin.headline.part1' | transloco }}<span class="u-headline__accent">_</span>{{ 'implant.listAdmin.headline.part2' | transloco }}
+            </h1>
+
+            <div class="u-header__foot">
+                <p class="u-desc">
+                    {{ 'implant.listAdmin.description' | transloco }}
+                </p>
+                <!-- Live count -->
+                <div class="u-count-badge">
+                    <span class="u-count-badge__num">{{ totalFiltered() }}</span>
+                    <span class="u-count-badge__label">{{ 'common.nodesFound' | transloco }}</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ══════════════════════════════════════════════════════════
+       FILTERS
+  ══════════════════════════════════════════════════════════ -->
+    <div class="u-filters">
+
+        <!-- Search -->
+        <div class="u-field">
+            <label class="u-field__label" for="implant-admin-search">{{ 'common.filter.searchNode' | transloco }}</label>
+            <div class="u-field__wrap">
+                <span class="u-field__icon" aria-hidden="true">⌕</span>
+                <mat-form-field appearance="outline" class="u-mat-field">
+                    <mat-label class="mat-label">{{ 'common.filter.searchByName' | transloco }}</mat-label>
+                    <input id="implant-admin-search" matInput class="mat-input" [ngModel]="search()"
+                        (ngModelChange)="search.set($event)" />
+                </mat-form-field>
+            </div>
+        </div>
+
+        <!-- State -->
+        <div class="u-field">
+            <label class="u-field__label">{{ 'common.filter.state' | transloco }}</label>
+            <mat-form-field appearance="outline" class="u-mat-field">
+                <mat-select class="mat-select" [placeholder]="'common.state.all' | transloco"
+                    [ngModel]="stateFilter()" (ngModelChange)="stateFilter.set($event); onFilterChange()">
+                    <mat-option class="mat-option" [value]="null">{{ 'common.state.all' | transloco }}</mat-option>
+                    <mat-option class="mat-option" [value]="true">{{ 'common.state.active' | transloco }}</mat-option>
+                    <mat-option class="mat-option" [value]="false">{{ 'common.state.inactive' | transloco }}
+                    </mat-option>
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <!-- Body region -->
+        <div class="u-field">
+            <label class="u-field__label">{{ 'implant.listAdmin.filters.bodyRegionLabel' | transloco }}</label>
+            <mat-form-field appearance="outline" class="u-mat-field">
+                <mat-select class="mat-select"
+                    [placeholder]="'implant.listAdmin.filters.allBodyRegions' | transloco"
+                    [ngModel]="bodyPartFilter()" (ngModelChange)="bodyPartFilter.set($event); onFilterChange()">
+                    <mat-option class="mat-option" [value]="null">
+                        {{ 'implant.listAdmin.filters.allBodyRegions' | transloco }}
+                    </mat-option>
+                    @for (region of bodyPartOptions(); track region.id) {
+                    <mat-option class="mat-option" [value]="region.id">{{ region.name }}</mat-option>
+                    }
+                </mat-select>
+            </mat-form-field>
+        </div>
+
+        <!-- Clear -->
+        <button class="u-btn u-btn--ghost" type="button" (click)="clearFilters()">
+            {{ 'common.filter.clearAll' | transloco }}
+        </button>
+
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════
+       LOADING
+  ══════════════════════════════════════════════════════════ -->
+    @if (loading()) {
+    <div class="u-state-center">
+        <div class="u-spinner-ring" [attr.aria-label]="'common.loading.spinnerAria' | transloco">
+            <div></div>
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+        <span class="u-tag u-tag--active" style="margin-top:16px;">
+            {{ 'common.loading.retrievingNodes' | transloco }}
+        </span>
+    </div>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+       ERROR
+  ══════════════════════════════════════════════════════════ -->
+    @else if (error()) {
+    <div class="u-state-error" role="alert">
+        <div class="u-state-error__icon" aria-hidden="true">⚠</div>
+        <p class="u-state-error__title">{{ 'common.error.connectionFailed' | transloco }}</p>
+        <p class="u-state-error__msg">{{ error() }}</p>
+        <button class="u-btn u-btn--primary" type="button" (click)="loadImplants()">
+            {{ 'common.error.retry' | transloco }}
+        </button>
+    </div>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+       EMPTY
+  ══════════════════════════════════════════════════════════ -->
+    @else if (filteredImplants().length === 0) {
+    <div class="u-state-center">
+        <div class="u-state-empty__icon" aria-hidden="true">◈</div>
+        <p class="u-state-empty__title">{{ 'common.empty.noNodesMatch' | transloco }}</p>
+        <p class="u-tag">{{ 'common.empty.adjustFilters' | transloco }}</p>
+    </div>
+    }
+
+    <!-- ══════════════════════════════════════════════════════════
+       IMPLANT GRID
+  ══════════════════════════════════════════════════════════ -->
+    @else {
+    <ul class="u-grid" role="list">
+        @for (implante of pagedImplants(); track implante.id; let idx = $index) {
+        <li class="u-card" [class.u-card--online]="implante.state" [class.u-card--offline]="!implante.state">
+
+            <!-- Scan line sweep on hover -->
+            <div class="u-card__scan" aria-hidden="true"></div>
+
+            <!-- Row index (global position across pages) -->
+            <span class="u-card__index" aria-hidden="true">
+                {{ ((safePage() - 1) * pageSize + idx + 1).toString().padStart(2, '0') }}
+            </span>
+
+            <!-- Image stage (contain + dark radial stage, same treatment as cyberware catalog) -->
+            <div class="u-card__stage">
+                <img class="implant-card__img" [src]="imageSvc.getImageUrl(implante.image)"
+                    [alt]="'implant.listAdmin.imageAlt' | transloco: { name: implante.name }"
+                    loading="lazy" width="88" height="88"
+                    onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+                <!-- Fallback shown when the image is missing or fails to load
+                     (same mechanism as cyberware-system / professional-list) -->
+                <div class="implant-card__fallback hidden" aria-hidden="true">
+                    {{ implante.name.charAt(0).toUpperCase() }}
+                </div>
+            </div>
+
+            <!-- Identity + meta -->
+            <div class="u-card__body">
+                <div class="u-card__identity">
+                    <h2 class="u-card__name">{{ implante.name }}</h2>
+                    <span class="u-card__price">$ {{ implante.basePrice | number }}</span>
+                </div>
+
+                <div class="u-card__meta">
+                    <div class="u-card__field">
+                        <span class="u-card__field-label">{{ 'implant.listAdmin.fields.category' | transloco }}</span>
+                        <span class="u-card__field-value">{{ implante.category.name }}</span>
+                    </div>
+
+                    <div class="u-card__field">
+                        <span class="u-card__field-label">{{ 'implant.listAdmin.fields.bodyPart' | transloco }}</span>
+                        <span class="u-card__field-value">{{ implante.bodyPart.name }}</span>
+                    </div>
+
+                    <!-- Status -->
+                    <div class="u-card__field">
+                        <span class="u-card__field-label">{{ 'common.label.status' | transloco }}</span>
+                        <span class="u-card__field-value" [class.u-status--online]="implante.state"
+                            [class.u-status--offline]="!implante.state">
+                            <span class="u-status__dot" aria-hidden="true"></span>
+                            {{ implante.state ? ('common.state.online' | transloco) : ('common.state.disabled' | transloco) }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT: actions -->
+            <div class="u-card__actions">
+                <button class="u-btn u-btn--ghost u-btn--sm u-btn--icon" type="button"
+                    [title]="implante.state ? ('common.action.disableNode' | transloco) : ('common.action.enableNode' | transloco)"
+                    [attr.aria-label]="implante.state ? ('common.action.disableNode' | transloco) : ('common.action.enableNode' | transloco)"
+                    (click)="solicitarToggle(implante)">
+                    {{ implante.state ? '⏸' : '▶' }}
+                </button>
+            </div>
+
+        </li>
+        }
+    </ul>
+
+    <!-- ══════════════════════════════════════════════════════════
+       PAGINATION (same pattern as appointment admin list)
+  ══════════════════════════════════════════════════════════ -->
+    <nav class="u-pagination"
+        [attr.aria-label]="'implant.listAdmin.pagination.navAria' | transloco">
+
+        <!-- Page indicator -->
+        <div class="u-pagination__info">
+            <span class="u-tag">
+                {{ 'implant.listAdmin.pagination.pageOf' | transloco: { current: safePage(), total: totalPages() } }}
+            </span>
+            <span class="u-tag u-tag--sep">//</span>
+            <span class="u-tag u-tag--active">
+                {{ 'implant.listAdmin.pagination.total' | transloco: { n: totalFiltered() } }}
+            </span>
+        </div>
+
+        <!-- Navigation buttons -->
+        <div class="u-pagination__buttons">
+            <button type="button" class="u-btn u-btn--ghost u-btn--sm u-pagination__btn"
+                [disabled]="safePage() === 1"
+                [attr.aria-label]="'common.pagination.prev' | transloco"
+                (click)="cambiarPagina(safePage() - 1)">
+                {{ 'common.pagination.prev' | transloco }}
+            </button>
+
+            @for (p of pagesArray(); track p) {
+            <button type="button" class="u-btn u-btn--sm u-pagination__btn"
+                [class.u-btn--primary]="p === safePage()"
+                [class.u-btn--ghost]="p !== safePage()"
+                [attr.aria-label]="'implant.listAdmin.pagination.goToPage' | transloco: { n: p }"
+                [attr.aria-current]="p === safePage() ? 'page' : null"
+                (click)="cambiarPagina(p)">
+                {{ p }}
+            </button>
+            }
+
+            <button type="button" class="u-btn u-btn--ghost u-btn--sm u-pagination__btn"
+                [disabled]="safePage() >= totalPages()"
+                [attr.aria-label]="'common.pagination.next' | transloco"
+                (click)="cambiarPagina(safePage() + 1)">
+                {{ 'common.pagination.next' | transloco }}
+            </button>
+        </div>
+    </nav>
+    }
+</section>
+
+<!-- ═══ CONFIRM MODAL (same pattern as appointment admin agenda) ═══ -->
+@if (pendingToggle(); as pend) {
+<div class="cx-overlay" (click)="cerrarModal()" role="dialog" aria-modal="true"
+    [attr.aria-label]="'implant.listAdmin.confirm.ariaLabel' | transloco">
+    <div class="cx-modal" (click)="$event.stopPropagation()"
+        [style.--accent]="pend.action === 'deactivate' ? '#EF4444' : '#22C55E'">
+
+        <div class="cx-topbar">
+            <mat-icon class="cx-warn-icon">gavel</mat-icon>
+            <span class="cx-tag">{{ 'implant.listAdmin.confirm.warnTag' | transloco }}</span>
+        </div>
+
+        <h3 class="cx-title">{{ 'implant.listAdmin.confirm.title.' + pend.action | transloco }}</h3>
+        <p class="cx-question">{{ 'implant.listAdmin.confirm.question.' + pend.action | transloco }}</p>
+
+        <div class="cx-cita">
+            <span class="cx-cita__servicio">{{ pend.implant.name }}</span>
+            <span class="cx-cita__detalle">
+                $ {{ pend.implant.basePrice | number }} · {{ pend.implant.category.name }} ·
+                {{ pend.implant.bodyPart.name }}
+            </span>
+        </div>
+
+        @if (errorAccion()) {
+        <p class="cx-error" role="alert">{{ errorAccion() }}</p>
+        }
+
+        <div class="cx-actions">
+            <button type="button" class="cx-btn cx-btn--ghost" (click)="cerrarModal()" [disabled]="procesando()">
+                {{ 'implant.listAdmin.confirm.keep' | transloco }}
+            </button>
+            <button type="button" class="cx-btn"
+                [class.cx-btn--deactivate]="pend.action === 'deactivate'"
+                [class.cx-btn--reactivate]="pend.action === 'reactivate'"
+                (click)="confirmarToggle()" [disabled]="procesando()">
+                @if (procesando()) {
+                <mat-icon>hourglass_top</mat-icon>
+                } @else {
+                <mat-icon>done_all</mat-icon>
+                }
+                {{ 'implant.listAdmin.confirm.yes.' + pend.action | transloco }}
+            </button>
+        </div>
+    </div>
+</div>
+}

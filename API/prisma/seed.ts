@@ -70,7 +70,7 @@ async function main() {
             address:          "Alajuela/Alajuela/San Jose Neighborhood",
             hourlyRate:       350.0,
             isAvailable:      true,
-            image:            "ignacio-santos.jpg",
+            image:            "ignacio-santos.png",
         },
     });
     await prisma.professionalProfile.create({
@@ -83,7 +83,7 @@ async function main() {
             address:          "Alajuela/Orotina/Labrador",
             hourlyRate:       420.0,
             isAvailable:      true,
-            image:            "alfonso-portocarrero.jpg",
+            image:            "alfonso-portocarrero.png",
         },
     });
     await prisma.professionalProfile.create({
@@ -103,7 +103,7 @@ async function main() {
     // Professional 4 — unavailable (isAvailable: false)
     await prisma.user.create({
         data: {
-            name: "Ryx Caldwell", email: "ryx@k3rnel.com", password: PASSWORD,
+            name: "Victor Vektor", email: "vic@k3rnel.com", password: PASSWORD,
             phone: "31898523", role: Role.PROFESSIONAL, state: true,
             professionalProfile: {
                 create: {
@@ -114,7 +114,7 @@ async function main() {
                     address:          "San Jose/San Jose/Escalante",
                     hourlyRate:       310.0,
                     isAvailable:      false,
-                    image:            "ryx-caldwell.jpg",
+                    image:            "Viktor Vektor.webp",
                 },
             },
         },
@@ -122,7 +122,7 @@ async function main() {
     // Professional 5 — virtual only
     await prisma.user.create({
         data: {
-            name: "Cipher Osei", email: "cipher@k3rnel.com", password: PASSWORD,
+            name: "Nina Kraviz", email: "nina@k3rnel.com", password: PASSWORD,
             phone: "31898524", role: Role.PROFESSIONAL, state: true,
             professionalProfile: {
                 create: {
@@ -133,7 +133,7 @@ async function main() {
                     address:          "Heredia/Heredia/Digital Sector",
                     hourlyRate:       310.0,
                     isAvailable:      true,
-                    image:            "cipher-osei.jpg",
+                    image:            "Nina_Kraviz.webp",
                 },
             },
         },
@@ -202,15 +202,15 @@ async function main() {
     // ============================================================
 
     // Ignacio Santos — Class A Implant Neurosurgeon
-    await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Class A Implant Neurosurgeon"] } },     category: { connect: { id: categoryMap["Neural Augmentation"]  } }, name: "Implant Installation",           description: "Surgical procedure to install any implant from the K3RNEL catalog. Includes pre-scan mapping, AI-guided surgery, initial calibration, and a 48-hour recovery protocol.", basePrice: 3500.0, estimatedDuration: 3.0, mode: Mode.PRESENTIAL, state: true  } });
+    await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Class A Implant Neurosurgeon"] } },     category: { connect: { id: categoryMap["Neural Augmentation"]  } }, name: "Implant Installation",           description: "Surgical procedure to install any implant from the K3RNEL catalog. Includes pre-scan mapping, AI-guided surgery, initial calibration, and a 48-hour recovery protocol.", basePrice: 3500.0, estimatedDuration: 3.0, mode: Mode.PRESENTIAL, state: true, allowsImplants: true } });
     await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Class A Implant Neurosurgeon"] } },     category: { connect: { id: categoryMap["Neural Augmentation"]  } }, name: "Implant Extraction",             description: "Surgical removal of any active, corrupted, or incompatible implant. Includes hardware forensic analysis and a compatibility report for reinstallation.",                      basePrice: 900.0,  estimatedDuration: 2.0, mode: Mode.PRESENTIAL, state: true  } });
     await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Class A Implant Neurosurgeon"] } },     category: { connect: { id: categoryMap["Digital Diagnostics"] } }, name: "Implant Calibration",            description: "Fine-tuning of any installed implant: sensory thresholds, latency, signal filters, and firmware updates. Compatible with the full catalog.",                              basePrice: 750.0,  estimatedDuration: 1.0, mode: Mode.PRESENTIAL, state: true  } });
     // Alfonso Portocarrero — Cybernetic Prosthetics Designer
-    await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Cybernetic Prosthetics Designer"] } },  category: { connect: { id: categoryMap["Bionic Prosthetics"]  } }, name: "Implant Installation",           description: "Neural installation and bonding of any implant, specialized in limb prosthetics. Includes a 72-hour neural bonding process and haptic feedback calibration.",              basePrice: 5000.0, estimatedDuration: 4.0, mode: Mode.PRESENTIAL, state: true  } });
+    await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Cybernetic Prosthetics Designer"] } },  category: { connect: { id: categoryMap["Bionic Prosthetics"]  } }, name: "Implant Installation",           description: "Neural installation and bonding of any implant, specialized in limb prosthetics. Includes a 72-hour neural bonding process and haptic feedback calibration.",              basePrice: 5000.0, estimatedDuration: 4.0, mode: Mode.PRESENTIAL, state: true, allowsImplants: true } });
     await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Cybernetic Prosthetics Designer"] } },  category: { connect: { id: categoryMap["Digital Diagnostics"] } }, name: "Firmware Audit",                 description: "Deep analysis of any active implant firmware. Detects backdoors, data leaks, and vulnerabilities. Delivers a technical report and an optional security patch.",            basePrice: 1200.0, estimatedDuration: 1.5, mode: Mode.HYBRID,      state: true  } });
     await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Cybernetic Prosthetics Designer"] } },  category: { connect: { id: categoryMap["Bionic Prosthetics"]  } }, name: "Post-Augmentation Rehabilitation", description: "Neurological and physical recovery protocol after any implant installation. Includes progressive calibration and rejection monitoring.",                              basePrice: 600.0,  estimatedDuration: 1.5, mode: Mode.HYBRID,      state: true  } });
     // Guillermo Conejo — Medical Biohacking Consultant
-    await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Medical Biohacking Consultant"] } },    category: { connect: { id: categoryMap["Integrated Wearables"]}}, name: "Implant Installation",           description: "Outpatient installation of any implant specialized in subdermal devices and wearables. Performed under local anesthesia or light sedation.",                              basePrice: 400.0,  estimatedDuration: 1.0, mode: Mode.PRESENTIAL, state: true  } });
+    await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Medical Biohacking Consultant"] } },    category: { connect: { id: categoryMap["Integrated Wearables"]}}, name: "Implant Installation",           description: "Outpatient installation of any implant specialized in subdermal devices and wearables. Performed under local anesthesia or light sedation.",                              basePrice: 400.0,  estimatedDuration: 1.0, mode: Mode.PRESENTIAL, state: true, allowsImplants: true } });
     await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Medical Biohacking Consultant"] } },    category: { connect: { id: categoryMap["Nanotechnology"]      } }, name: "Nanobot Therapy",                description: "Administration of a nanobot swarm for tissue repair, sealing leaking implants, and bone regeneration. Swarm activated by RF signal and neutralized after 72 hours.",      basePrice: 2100.0, estimatedDuration: 2.0, mode: Mode.PRESENTIAL, state: true  } });
     await prisma.service.create({ data: { professionalProfile: { connect: { id: profileMap["Medical Biohacking Consultant"] } },    category: { connect: { id: categoryMap["Digital Diagnostics"] } }, name: "Biohacking Consultation",        description: "Assessment and augmentation planning session. Compatibility analysis between implants and a personalized improvement roadmap. Virtual or in-person.",                     basePrice: 250.0,  estimatedDuration: 1.0, mode: Mode.HYBRID,      state: true  } });
     // Cipher Osei — Wearable Integration Specialist (extra service, inactive for testing)
@@ -333,38 +333,38 @@ async function main() {
     // ============================================================
     const implantData = [
         // Frontal Cortex / Cognitive Enhancement
-        { name: "Camillo RAM Manager",         description: "Neural RAM manager that redistributes cognitive resources in real time to optimize simultaneous multi-task processing.",                                             image: "camillo-ram-manager.jpg",       basePrice: 1200.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
-        { name: "Ex-Disk",                     description: "Neural external storage disk that expands short-term memory capacity. Compatible with third-generation RAM-Bio modules.",                                          image: "ex-disk.jpg",                  basePrice: 950.0,  cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
-        { name: "Heal-On-Kill",                description: "Adrenergic feedback chip that releases repair nanobots into the bloodstream when a threat is neutralized.",                                                        image: "heal-on-kill.jpg",             basePrice: 1800.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
-        { name: "Limbic System Enhancement",   description: "Limbic system upgrade for precise emotional control and selective suppression of stress responses in high-risk situations.",                                       image: "limbic-enhancement.jpg",       basePrice: 2200.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
-        { name: "Mechatronic Core",            description: "Subcortical mechatronic core that synchronizes implants from different manufacturers through a unified neural communication protocol.",                             image: "mechatronic-core.jpg",         basePrice: 3100.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
-        { name: "Memory Boost",                description: "Episodic memory amplifier. Increases clarity and speed of memory retrieval by 340%.",                                                                             image: "memory-boost.jpg",             basePrice: 780.0,  cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
-        { name: "RAM Upgrade",                 description: "Second-generation neural RAM expansion. Increases parallel processing capacity without modifying the existing synaptic architecture.",                             image: "ram-upgrade.jpg",              basePrice: 1400.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
-        { name: "Self-Ice",                    description: "Neural self-defense system that temporarily freezes implant connections under hack attack. Activates autonomous counter-firewalls.",                               image: "self-ice.jpg",                 basePrice: 2600.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
-        { name: "Visual Cortex Support",       description: "Visual cortex support that improves optical implant information processing and reduces visual response latency.",                                                  image: "visual-cortex-support.jpg",    basePrice: 1650.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
+        { name: "Camillo RAM Manager",         description: "Neural RAM manager that redistributes cognitive resources in real time to optimize simultaneous multi-task processing.",                                             image: "camillo-ram-manager.png",       basePrice: 1200.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
+        { name: "Ex-Disk",                     description: "Neural external storage disk that expands short-term memory capacity. Compatible with third-generation RAM-Bio modules.",                                          image: "ex-disk.webp",                  basePrice: 950.0,  cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
+        { name: "Heal-On-Kill",                description: "Adrenergic feedback chip that releases repair nanobots into the bloodstream when a threat is neutralized.",                                                        image: "heal-on-kill.webp",             basePrice: 1800.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
+        { name: "Limbic System Enhancement",   description: "Limbic system upgrade for precise emotional control and selective suppression of stress responses in high-risk situations.",                                       image: "limbic-system-enhancement.webp", basePrice: 2200.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
+        { name: "Mechatronic Core",            description: "Subcortical mechatronic core that synchronizes implants from different manufacturers through a unified neural communication protocol.",                             image: "mechatronic-core.webp",         basePrice: 3100.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
+        { name: "Memory Boost",                description: "Episodic memory amplifier. Increases clarity and speed of memory retrieval by 340%.",                                                                             image: "memory-boost.png",             basePrice: 780.0,  cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
+        { name: "RAM Upgrade",                 description: "Second-generation neural RAM expansion. Increases parallel processing capacity without modifying the existing synaptic architecture.",                             image: "ram-upgrade.png",              basePrice: 1400.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
+        { name: "Self-Ice",                    description: "Neural self-defense system that temporarily freezes implant connections under hack attack. Activates autonomous counter-firewalls.",                               image: "self-ice.webp",                 basePrice: 2600.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
+        { name: "Visual Cortex Support",       description: "Visual cortex support that improves optical implant information processing and reduces visual response latency.",                                                  image: "visual-cortex-support.png",    basePrice: 1650.0, cat: "Cognitive Enhancement",    bp: "Frontal Cortex"   },
         // Ocular System / Optical System
-        { name: "Ocular System Mk1",           description: "First-generation digital retina. Basic night vision, 4x optical zoom, and short-range thermal signature detection.",                                               image: "ocular-mk1.jpg",               basePrice: 1100.0, cat: "Optical System",           bp: "Ocular System"    },
-        { name: "Ocular System Mk2",           description: "Second-generation digital retina. Adds electromagnetic vision, 8K recording, and biometric identification HUD.",                                                   image: "ocular-mk2.jpg",               basePrice: 2400.0, cat: "Optical System",           bp: "Ocular System"    },
-        { name: "Ocular System Mk3",           description: "Third-generation digital retina. Quantum vision, materials analysis, threat detection at 800 m, and AES-512 encrypted visual feed.",                              image: "ocular-mk3.jpg",               basePrice: 4800.0, cat: "Optical System",           bp: "Ocular System"    },
+        { name: "Ocular System Mk1",           description: "First-generation digital retina. Basic night vision, 4x optical zoom, and short-range thermal signature detection.",                                               image: "kiroshi-optics.webp",          basePrice: 1100.0, cat: "Optical System",           bp: "Ocular System"    },
+        { name: "Ocular System Mk2",           description: "Second-generation digital retina. Adds electromagnetic vision, 8K recording, and biometric identification HUD.",                                                   image: "kiroshi-optics.webp",          basePrice: 2400.0, cat: "Optical System",           bp: "Ocular System"    },
+        { name: "Ocular System Mk3",           description: "Third-generation digital retina. Quantum vision, materials analysis, threat detection at 800 m, and AES-512 encrypted visual feed.",                              image: "kiroshi-optics.webp",          basePrice: 4800.0, cat: "Optical System",           bp: "Ocular System"    },
         // Operating System / Cognitive Enhancement
-        { name: "QianT Sandevistan — Warp Dancer", description: "Temporal slowdown operating system. Stretches time perception up to 5x for 8 seconds. The most coveted implant in the black market.",                       image: "qiant-sandevistan.jpg",        basePrice: 8500.0, cat: "Cognitive Enhancement",    bp: "Operating System" },
-        { name: "Militech Berserk Mk5",        description: "Military-grade berserk combat system. Increases strength, reaction speed, and damage resistance by 200% for 12 seconds.",                                         image: "militech-berserk-mk5.jpg",     basePrice: 7200.0, cat: "Cognitive Enhancement",    bp: "Operating System" },
-        { name: "Biodyne Berserk",             description: "Civilian version of the berserk system. Controlled pain suppression and adrenaline boost. No corporate licensing restrictions.",                                   image: "biodyne-berserk.jpg",          basePrice: 3900.0, cat: "Cognitive Enhancement",    bp: "Operating System" },
+        { name: "QianT Sandevistan — Warp Dancer", description: "Temporal slowdown operating system. Stretches time perception up to 5x for 8 seconds. The most coveted implant in the black market.",                       image: "qiant-sandevistan-warp-dancer.webp", basePrice: 8500.0, cat: "Cognitive Enhancement",    bp: "Operating System" },
+        { name: "Militech Berserk Mk5",        description: "Military-grade berserk combat system. Increases strength, reaction speed, and damage resistance by 200% for 12 seconds.",                                         image: "MilitechBerserkMk5.webp",      basePrice: 7200.0, cat: "Cognitive Enhancement",    bp: "Operating System" },
+        { name: "Biodyne Berserk",             description: "Civilian version of the berserk system. Controlled pain suppression and adrenaline boost. No corporate licensing restrictions.",                                   image: "biodyne-berserk.webp",         basePrice: 3900.0, cat: "Cognitive Enhancement",    bp: "Operating System" },
         // Hands / Combat Enhancement
-        { name: "Ballistic Coprocessor",       description: "Ballistic coprocessor that calculates projectile trajectories in real time and adjusts hand position to maximize shooting accuracy.",                              image: "ballistic-coprocessor.jpg",    basePrice: 2800.0, cat: "Combat Enhancement",       bp: "Hands"            },
-        { name: "Smart Link",                  description: "Direct neural link with smart weapons. Synchronizes the weapon sight with the user's retina. Compatible with smart models from 9mm and up.",                      image: "smart-link.jpg",               basePrice: 1900.0, cat: "Combat Enhancement",       bp: "Hands"            },
+        { name: "Ballistic Coprocessor",       description: "Ballistic coprocessor that calculates projectile trajectories in real time and adjusts hand position to maximize shooting accuracy.",                              image: "ballistic-coprocessor.webp",   basePrice: 2800.0, cat: "Combat Enhancement",       bp: "Hands"            },
+        { name: "Smart Link",                  description: "Direct neural link with smart weapons. Synchronizes the weapon sight with the user's retina. Compatible with smart models from 9mm and up.",                      image: "smart-link.webp",              basePrice: 1900.0, cat: "Combat Enhancement",       bp: "Hands"            },
         // Arms / Combat Enhancement
-        { name: "Gorilla Arms",                description: "Titanium and carbon-fiber arms with industrial servomotors. 800 kg crushing force. Compatible with Smart Link.",                                                   image: "gorilla-arms.jpg",             basePrice: 5500.0, cat: "Combat Enhancement",       bp: "Arms"             },
-        { name: "Mantis Blades",               description: "Retractable tungsten blades integrated into the forearm. Deploy in 40ms. Replaceable monowire edge.",                                                             image: "mantis-blades.jpg",            basePrice: 4700.0, cat: "Combat Enhancement",       bp: "Arms"             },
-        { name: "Monowire",                    description: "Retractable monomolecular cable from the wrist. Can cut light armor. Length control up to 3m through a neural interface.",                                        image: "monowire.jpg",                 basePrice: 3600.0, cat: "Combat Enhancement",       bp: "Arms"             },
+        { name: "Gorilla Arms",                description: "Titanium and carbon-fiber arms with industrial servomotors. 800 kg crushing force. Compatible with Smart Link.",                                                   image: "gorilla-arms-1.webp",          basePrice: 5500.0, cat: "Combat Enhancement",       bp: "Arms"             },
+        { name: "Mantis Blades",               description: "Retractable tungsten blades integrated into the forearm. Deploy in 40ms. Replaceable monowire edge.",                                                             image: "mantis-blades-1.webp",         basePrice: 4700.0, cat: "Combat Enhancement",       bp: "Arms"             },
+        { name: "Monowire",                    description: "Retractable monomolecular cable from the wrist. Can cut light armor. Length control up to 3m through a neural interface.",                                        image: "monowire-1.webp",              basePrice: 3600.0, cat: "Combat Enhancement",       bp: "Arms"             },
         // Legs / Augmented Mobility
-        { name: "Fortified Ankles",            description: "Ankles reinforced with alloy shock absorbers. Allow falls from 20m without structural damage and increase sprint speed by 25%.",                                   image: "fortified-ankles.jpg",         basePrice: 2100.0, cat: "Augmented Mobility",       bp: "Legs"             },
-        { name: "Lynx Paws",                   description: "Absorbent polymer foot pads that eliminate footsteps on hard surfaces. Essential for infiltration operations.",                                                    image: "lynx-paws.jpg",                basePrice: 1750.0, cat: "Augmented Mobility",       bp: "Legs"             },
-        { name: "Reinforced Tendons",          description: "Synthetic Kevlar tendons that double vertical jump capability and reduce post-exertion muscle recovery time.",                                                     image: "reinforced-tendons.jpg",       basePrice: 2900.0, cat: "Augmented Mobility",       bp: "Legs"             },
+        { name: "Fortified Ankles",            description: "Ankles reinforced with alloy shock absorbers. Allow falls from 20m without structural damage and increase sprint speed by 25%.",                                   image: "fortified-ankles.webp",        basePrice: 2100.0, cat: "Augmented Mobility",       bp: "Legs"             },
+        { name: "Lynx Paws",                   description: "Absorbent polymer foot pads that eliminate footsteps on hard surfaces. Essential for infiltration operations.",                                                    image: "lynx-paws.webp",               basePrice: 1750.0, cat: "Augmented Mobility",       bp: "Legs"             },
+        { name: "Reinforced Tendons",          description: "Synthetic Kevlar tendons that double vertical jump capability and reduce post-exertion muscle recovery time.",                                                     image: "reinforced-tendons.webp",      basePrice: 2900.0, cat: "Augmented Mobility",       bp: "Legs"             },
         // Skeleton / Structural Reinforcement
-        { name: "Bionic Lungs",                description: "Bionic lungs that filter contaminants and allow extended breath-holding up to 12 minutes. Includes an environmental toxin sensor.",                               image: "bionic-lungs.jpg",             basePrice: 6200.0, cat: "Structural Reinforcement",  bp: "Skeleton"         },
-        { name: "Bionic Joints",               description: "Titanium-carbon joints with an expanded range of motion. Eliminate arthritis and natural wear. 10-year warranty.",                                                image: "bionic-joints.jpg",            basePrice: 3800.0, cat: "Structural Reinforcement",  bp: "Skeleton"         },
-        { name: "Titanium Bones",              description: "Microporous titanium-coated skeleton. Increases bone strength by 500% and reduces the X-ray signature to evade basic scanners.",                                  image: "titanium-bones.jpg",           basePrice: 9800.0, cat: "Structural Reinforcement",  bp: "Skeleton"         },
+        { name: "Bionic Lungs",                description: "Bionic lungs that filter contaminants and allow extended breath-holding up to 12 minutes. Includes an environmental toxin sensor.",                               image: "bionic-lungs.webp",            basePrice: 6200.0, cat: "Structural Reinforcement",  bp: "Skeleton"         },
+        { name: "Bionic Joints",               description: "Titanium-carbon joints with an expanded range of motion. Eliminate arthritis and natural wear. 10-year warranty.",                                                image: "bionic-joints.webp",           basePrice: 3800.0, cat: "Structural Reinforcement",  bp: "Skeleton"         },
+        { name: "Titanium Bones",              description: "Microporous titanium-coated skeleton. Increases bone strength by 500% and reduces the X-ray signature to evade basic scanners.",                                  image: "titanium-bones.webp",          basePrice: 9800.0, cat: "Structural Reinforcement",  bp: "Skeleton"         },
     ];
 
     for (const imp of implantData) {

@@ -1,6 +1,6 @@
 <section class="page-container">
     @if (loading()) {
-        <p>Cargando datos del formulario...</p>
+        <p>{{ 'professional.create.loading' | transloco }}</p>
     } @else {
         @if (error()) {
             <p class="error-message">

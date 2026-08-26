@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -18,6 +19,7 @@ import { Category } from '../../../core/models/category.model';
     MatChipsModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    TranslocoModule,
   ],
   templateUrl: './category-detail.html',
   styleUrl: './category-detail.scss',
@@ -25,6 +27,7 @@ import { Category } from '../../../core/models/category.model';
 export class CategoryDetail {
   private readonly route = inject(ActivatedRoute);
   private readonly categoryService = inject(CategoryService);
+  private readonly transloco = inject(TranslocoService);
 
   category = signal<Category | null>(null);
   loading = signal(false);
@@ -34,7 +37,7 @@ export class CategoryDetail {
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
     if (!id) {
-      this.error.set('The category ID is not valid.');
+      this.error.set(this.transloco.translate('category.detail.error.invalidId'));
       return;
     }
     this.loadCategory(id);
@@ -51,7 +54,7 @@ export class CategoryDetail {
         console.log(response.data)
       },
       error: () => {
-        this.error.set('The category could not be loaded.');
+        this.error.set(this.transloco.translate('category.detail.error.loadFailed'));
         this.loading.set(false);
       },
     });
@@ -65,7 +68,7 @@ export class CategoryDetail {
         }
       },
       error: () => {
-        this.error.set('The category state could not be toggled.');
+        this.error.set(this.transloco.translate('category.detail.error.toggleFailed'));
       },
     });
   }

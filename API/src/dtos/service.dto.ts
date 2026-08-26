@@ -3,9 +3,12 @@ import { Mode, Role } from "../../generated/prisma/enums";
 import { specialtiesService } from "../services/specialties.service";
 
 export const createServiceSchema = z.object({
+    // Optional: PROFESSIONAL actors get their own profile id forced server-side,
+    // so clients are never trusted with ownership.
     idProfessional: z
         .number()
-        .nonnegative("Hourly rate must be greater than or equal to 0."),
+        .nonnegative("Hourly rate must be greater than or equal to 0.")
+        .optional(),
 
     name: z
         .string()

@@ -5,7 +5,7 @@
     <mat-icon class="!text-[18px] transition-transform group-hover:-translate-x-1">
         arrow_back
     </mat-icon>
-    Back To Professional Registry
+    {{ 'professional.detail.backToRegistry' | transloco }}
 </a>
 
 
@@ -21,7 +21,7 @@
     </div>
 
     <span class="font-mono text-[11px] tracking-[0.16em] text-[#C8FF17] uppercase">
-        Loading professional profile...
+        {{ 'professional.detail.loading' | transloco }}
     </span>
 
 </div>
@@ -30,7 +30,7 @@
 @else if(error()) {
 <div class="border border-red-500/30 bg-red-500/5 p-16 text-center">
     <p class="font-[Orbitron] text-xl text-red-400">
-        PROFILE ACCESS DENIED
+        {{ 'professional.detail.error.accessDenied' | transloco }}
     </p>
     <p class="mt-4 font-mono text-sm text-[#97A0AA]">
         {{error()}}
@@ -64,7 +64,7 @@ bg-gradient-to-b from-transparent via-[#00E5FF] to-transparent">
                 </span>
 
                 <span class="text-[#97A0AA]">
-                    Professional Registry
+                    {{ 'professional.detail.breadcrumb.registry' | transloco }}
                 </span>
 
                 <span class="text-[#2A3138]">
@@ -72,7 +72,7 @@ bg-gradient-to-b from-transparent via-[#00E5FF] to-transparent">
                 </span>
 
                 <span class="text-[#00E5FF]">
-                    Profile
+                    {{ 'professional.detail.breadcrumb.profile' | transloco }}
                 </span>
 
             </div>
@@ -81,7 +81,7 @@ bg-gradient-to-b from-transparent via-[#00E5FF] to-transparent">
             <span class="font-mono text-[10px] uppercase tracking-widest"
                 [class.text-[#C8FF17]]="professional.isAvailable" [class.text-[#97A0AA]]="!professional.isAvailable">
 
-                {{professional.isAvailable ? 'AVAILABLE' : 'OFFLINE'}}
+                {{ professional.isAvailable ? ('professional.detail.status.available' | transloco) : ('professional.detail.status.offline' | transloco) }}
 
             </span>
 
@@ -151,7 +151,7 @@ font-mono text-xs text-[#00E5FF]">
                     <span class="border border-[#C8FF17]/40 px-3 py-1
 font-mono text-xs text-[#C8FF17]">
 
-                        {{professional.yearsOfExperience}} YEARS EXP
+                        {{ 'professional.detail.badge.yearsExp' | transloco: { n: professional.yearsOfExperience } }}
 
                     </span>
 
@@ -160,8 +160,9 @@ font-mono text-xs text-[#C8FF17]">
                     <span class="border border-[#D600FF]/40 px-3 py-1
 font-mono text-xs text-[#D600FF]">
 
-                        {{professional.specialties.length}} SPECIALT{{professional.specialties.length === 1 ? 'Y' :
-                        'IES'}}
+                        {{ professional.specialties.length === 1
+                            ? ('professional.detail.badge.specialty' | transloco: { count: professional.specialties.length })
+                            : ('professional.detail.badge.specialties' | transloco: { count: professional.specialties.length }) }}
 
                     </span>
 
@@ -195,7 +196,7 @@ font-mono text-xs text-[#D600FF]">
 
                 <h2 class="mb-6 font-[Orbitron] text-sm tracking-widest text-[#F5F7FA] uppercase">
 
-                    Professional Description
+                    {{ 'professional.detail.sections.description' | transloco }}
 
                 </h2>
 
@@ -219,7 +220,7 @@ font-mono text-xs text-[#D600FF]">
                 <div class="absolute inset-y-0 left-0 w-[2px] bg-[#D600FF]/40"></div>
 
                 <h2 class="mb-6 font-[Orbitron] text-sm tracking-widest uppercase text-[#D600FF]">
-                    Specialties Matrix
+                    {{ 'professional.detail.sections.specialtiesMatrix' | transloco }}
                 </h2>
 
                 @if (professional.specialties.length > 0) {
@@ -243,7 +244,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
                 } @else {
 
                 <p class="font-mono text-xs uppercase tracking-widest text-[#2A3138]">
-                    No specialties registered for this node.
+                    {{ 'professional.detail.specialtiesEmpty' | transloco }}
                 </p>
 
                 }
@@ -262,7 +263,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
 
                 <h2 class="mb-6 font-[Orbitron] text-sm tracking-widest uppercase text-[#F5F7FA]">
 
-                    Service Configuration
+                    {{ 'professional.detail.sections.configuration' | transloco }}
 
                 </h2>
 
@@ -273,7 +274,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
 
                     <div>
                         <p class="font-mono text-[10px] text-[#2A3138] uppercase">
-                            Title
+                            {{ 'professional.detail.fields.title' | transloco }}
                         </p>
                         <p class="mt-2 text-[#F5F7FA] font-bold">
                             {{professional.title}}
@@ -285,7 +286,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
                     <div>
 
                         <p class="font-mono text-[10px] text-[#2A3138] uppercase">
-                            Hourly Rate
+                            {{ 'professional.detail.fields.hourlyRate' | transloco }}
                         </p>
 
 
@@ -302,7 +303,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
                     <div>
 
                         <p class="font-mono text-[10px] text-[#2A3138] uppercase">
-                            Location
+                            {{ 'professional.detail.fields.location' | transloco }}
                         </p>
 
 
@@ -317,12 +318,12 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
                     <div>
 
                         <p class="font-mono text-[10px] text-[#2A3138] uppercase">
-                            Operation Mode
+                            {{ 'professional.detail.fields.mode' | transloco }}
                         </p>
 
 
                         <p class="mt-2 text-[#00E5FF]">
-                            {{professional.mode}}
+                            {{ ('service.list.modalityOptions.' + professional.mode) | transloco }}
                         </p>
 
                     </div>
@@ -353,7 +354,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
 
 
                 <h2 class="mb-6 font-[Orbitron] text-sm uppercase tracking-widest">
-                    User Identity
+                    {{ 'professional.detail.sections.identity' | transloco }}
                 </h2>
 
 
@@ -365,7 +366,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
                     <div>
 
                         <p class="font-mono text-[10px] text-[#2A3138]">
-                            EMAIL
+                            {{ 'professional.detail.fields.email' | transloco }}
                         </p>
 
                         <p class="break-all text-[#F5F7FA]">
@@ -379,7 +380,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
                     <div>
 
                         <p class="font-mono text-[10px] text-[#2A3138]">
-                            PHONE
+                            {{ 'professional.detail.fields.phone' | transloco }}
                         </p>
 
                         <p>
@@ -403,7 +404,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
 
 
                 <h2 class="mb-6 font-[Orbitron] uppercase tracking-widest">
-                    Professional Stats
+                    {{ 'professional.detail.sections.stats' | transloco }}
                 </h2>
 
 
@@ -414,7 +415,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
                     <div>
 
                         <p class="font-mono text-xs text-[#97A0AA]">
-                            EXPERIENCE
+                            {{ 'professional.detail.statsLabels.experience' | transloco }}
                         </p>
 
                         <p class="text-3xl font-[Orbitron] text-[#00E5FF]">
@@ -427,7 +428,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
                     <div>
 
                         <p class="font-mono text-xs text-[#97A0AA]">
-                            SPECIALTIES
+                            {{ 'professional.detail.statsLabels.specialties' | transloco }}
                         </p>
 
                         <p class="text-3xl font-[Orbitron] text-[#D600FF]">
@@ -449,10 +450,9 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
         <div class="flex flex-wrap items-center justify-between gap-6">
             <div>
                 <h2 class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em]
-                   uppercase text-[#F5F7FA]">Administrator Actions</h2>
+                   uppercase text-[#F5F7FA]">{{ 'common.admin.actionsTitle' | transloco }}</h2>
                 <p class="mt-2 max-w-md font-mono text-[12px] leading-relaxed text-[#97A0AA]">
-                    Modify the professional profile, suspend the account, or change access privileges.
-                    All actions are logged and audited.
+                    {{ 'professional.detail.adminActionsDesc' | transloco }}
                 </p>
             </div>
 
@@ -464,7 +464,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
                  uppercase text-[#08090B] transition-all duration-200
                  hover:shadow-[0_0_24px_rgba(200,255,23,0.45)] hover:-translate-y-px
                  [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
-                    <mat-icon class="!text-[16px]">edit</mat-icon> Edit Profile
+                    <mat-icon class="!text-[16px]">edit</mat-icon> {{ 'common.action.editProfile' | transloco }}
                 </button>
 
                 <!-- Toggle state -->
@@ -476,7 +476,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
                     [class.hover:bg-[#97A0AA]/8]="professional.isAvailable" [class.text-[#C8FF17]]="!professional.isAvailable"
                     [class.border-[#C8FF17]/40]="!professional.isAvailable" [class.hover:bg-[#C8FF17]/8]="!professional.isAvailable">
                     <mat-icon class="!text-[16px]">{{ professional.isAvailable ? 'block' : 'check_circle' }}</mat-icon>
-                    {{ professional.isAvailable ? 'Disable Node' : 'Enable Node' }}
+                    {{ professional.isAvailable ? ('common.action.disableNode' | transloco) : ('common.action.enableNode' | transloco) }}
                 </button>
 
             </div>
@@ -484,7 +484,7 @@ transition-colors hover:border-[#D600FF]/70 hover:bg-[#D600FF]/10">
     </section>
     <footer class="mt-8 border-t border-[#2A3138] pt-6
 font-mono text-[10px] uppercase tracking-[0.2em] text-[#2A3138]">
-        K3RNEL OS // PROFESSIONAL NODE {{professional.id}}
+        {{ 'professional.detail.footer.node' | transloco: { id: professional.id } }}
     </footer>
 </div>
 }

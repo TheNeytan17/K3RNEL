@@ -4,11 +4,12 @@ import { forkJoin } from 'rxjs'
 import { ProfessionalForm } from '../../../shared/components/professional-form/professional-form'
 import { ProfessionalProfile, ProfessionalProfileCreateDto, ProfessionalProfileUpdateDto } from '../../../core/models/professionalProfile.model'
 import { ProfessionalProfileService } from '../../../core/services/professionalProfile.service'
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 
 @Component({
     selector: 'app-professional-edit-page',
     standalone: true,
-    imports: [ProfessionalForm],
+    imports: [ProfessionalForm, TranslocoModule],
     templateUrl: './professional-update.html',
     styleUrls: ['./professional-update.scss'],
 })
@@ -16,6 +17,7 @@ export class ProfessionalUpdatePage {
     private readonly route = inject(ActivatedRoute)
     private readonly router = inject(Router)
     private readonly professionalProfileService = inject(ProfessionalProfileService)
+    private readonly transloco = inject(TranslocoService)
     professionalProfile = signal<ProfessionalProfile | null>(null)
     loading = signal(true)
     saving = signal(false)
@@ -26,7 +28,7 @@ export class ProfessionalUpdatePage {
     }
     cargarDatosFormulario() {
         if (!this.id) {
-            this.error.set('The id of the professional profile is not valid')
+            this.error.set(this.transloco.translate('professional.update.invalidId'))
             this.loading.set(false)
             return
         }
@@ -39,7 +41,7 @@ export class ProfessionalUpdatePage {
                 this.professionalProfile.set(professionalProfile.data)
             },
             error: () => {
-                this.error.set('Cant load the form data')
+                this.error.set(this.transloco.translate('professional.update.loadError'))
             },
             complete: () => {
                 this.loading.set(false)
@@ -58,7 +60,7 @@ export class ProfessionalUpdatePage {
                     this.router.navigate(['/professional/', this.id])
                 },
                 error: () => {
-                    this.error.set('No se pudo actualizar el perfil profesional')
+                    this.error.set(this.transloco.translate('professional.update.saveFailed'))
                 },
                 complete: () => {
                     this.saving.set(false)

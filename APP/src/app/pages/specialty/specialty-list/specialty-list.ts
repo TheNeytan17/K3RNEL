@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -29,6 +30,7 @@ import { SpecialtyService } from '../../../core/services/specialty.service';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    TranslocoModule,
   ],
   templateUrl: './specialty-list.html',
   styleUrl: './specialty-list.scss',
@@ -36,6 +38,7 @@ import { SpecialtyService } from '../../../core/services/specialty.service';
 
 export class SpecialtyList {
   private readonly specialtyService = inject(SpecialtyService);
+  private readonly transloco = inject(TranslocoService);
   //Listado de especialidades
   categories = signal<Specialty[]>([]);
   //Filtro de busqueda
@@ -63,7 +66,7 @@ export class SpecialtyList {
         console.log('Specialties loaded:', response.data);
       },
       error: () => {
-        this.error.set('Specialties cannot be loaded.');
+        this.error.set(this.transloco.translate('specialty.list.errors.load'));
         this.loading.set(false);
       },
     });
@@ -103,7 +106,7 @@ export class SpecialtyList {
         this.ngOnInit();
       },
       error: () => {
-        this.error.set('Specialties cannot be loaded.');
+        this.error.set(this.transloco.translate('specialty.list.errors.load'));
         this.loading.set(false);
       },
     });

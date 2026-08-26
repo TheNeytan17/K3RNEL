@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { TranslocoModule } from '@jsverse/transloco';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -16,6 +16,7 @@ import { RouterLink } from '@angular/router';
 import { C } from '@angular/cdk/keycodes';
 import { Service } from '../../../core/models/service.model';
 import { ServiceService } from '../../../core/services/service.service';
+import { AuthService } from '../../../core/services/auth.service';
 
 @Component({
   selector: 'app-service-list',
@@ -37,6 +38,8 @@ import { ServiceService } from '../../../core/services/service.service';
 
 export class ServiceList {
   private readonly serviceService = inject(ServiceService);
+  private readonly transloco = inject(TranslocoService);
+  private readonly auth = inject(AuthService);
   //Listado de servicios
   services = signal<Service[]>([]);
   //Filtro de busqueda
@@ -68,7 +71,7 @@ export class ServiceList {
         console.log('Services loaded:', response.data);
       },
       error: () => {
-        this.error.set('Services cannot be loaded.');
+        this.error.set(this.transloco.translate('service.list.error.loadFailed'));
         this.loading.set(false);
       },
     });
@@ -79,8 +82,16 @@ export class ServiceList {
     const stateSeleccionado = this.state();
     const modeSeleccionado = this.mode();
     const priceSeleccionado = this.price();
+    // Alcance: un PROFESSIONAL solo visualiza los servicios de su propio perfil.
+    const esProfesional = this.auth.isProfesional();
+    const idUsuarioActual = this.auth.usuario()?.id;
 
     return this.services().filter((service) => {
+      // Primera etapa del pipeline: alcance por propiedad (antes de búsqueda,
+      // estado y precio) para que contador, vacío y filtros usen el conjunto ya acotado.
+      if (esProfesional && service.professionalProfile?.idUser !== idUsuarioActual) {
+        return false;
+      }
       const name = service.name?.toLowerCase() ?? '';
       const coincideTexto = texto.length === 0 || name.includes(texto);
       const coincideState = stateSeleccionado === null || service.state === stateSeleccionado;
@@ -91,6 +102,15 @@ export class ServiceList {
   });
 
   totalServices = computed(() => this.FilterServices().length);
+
+  /**
+   * El toggle de estado solo se muestra para ADMIN o para el profesional
+   * dueño del servicio (la API igualmente lo valida server-side).
+   */
+  puedeAlternarEstado(service: Service): boolean {
+    if (this.auth.isAdmin()) return true;
+    return service.professionalProfile?.idUser === this.auth.usuario()?.id;
+  }
 
   clearFilters(): void {
     this.search.set('');
@@ -107,7 +127,7 @@ export class ServiceList {
         this.ngOnInit();
       },
       error: () => {
-        this.error.set('Services cannot be loaded.');
+        this.error.set(this.transloco.translate('service.list.error.loadFailed'));
         this.loading.set(false);
       },
     });

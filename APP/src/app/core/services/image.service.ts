@@ -4,10 +4,6 @@ import { environment } from '../../../environments/environment.development';
 import { ApiResponse } from '../models/api-response.model';
 import { ImageUploadResponse } from '../models/image.model';
 
-export interface ImageUploadData {
-    filename: string;
-}
-
 @Injectable({
     providedIn: 'root',
 })

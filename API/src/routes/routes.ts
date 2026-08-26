@@ -8,6 +8,7 @@ import { AppointmentRoutes } from './appointment.routes';
 import { ImageRoutes } from './image.routes';
 import { ReviewRoutes } from './review.routes';
 import { ReportRoutes } from './report.routes';
+import { ImplantRoutes } from './implant.routes';
 
 export class AppRoutes {
     static get routes(): Router {
@@ -22,6 +23,7 @@ export class AppRoutes {
         router.use('/images', ImageRoutes.routes)
         router.use('/review', ReviewRoutes.routes)
         router.use('/report', ReportRoutes.routes)
+        router.use('/implant', ImplantRoutes.routes)
         return router;
     }
 }

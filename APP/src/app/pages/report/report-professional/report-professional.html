@@ -1,0 +1,130 @@
+<div class="prof-report-page">
+  <div class="u-page">
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <div class="u-header">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+      <div class="u-header__inner">
+        <div class="u-header__meta">
+          <span class="u-tag">{{ 'report.professional.breadcrumb.role' | transloco }}</span>
+          <span class="u-tag u-tag--sep">/</span>
+          <span class="u-tag u-tag--active">{{ 'report.professional.breadcrumb.active' | transloco }}</span>
+        </div>
+        <h1 class="u-headline">{{ 'report.professional.headline' | transloco }}<span class="u-headline__accent">_</span></h1>
+        <div class="u-header__foot">
+          <p class="u-desc">{{ 'report.professional.description' | transloco }}</p>
+          <div class="u-count-badge">
+            <div class="u-count-badge__num">{{ totalCitas() }}</div>
+            <div class="u-count-badge__label">{{ 'report.professional.countLabel' | transloco }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Filtros de fecha ───────────────────────────────── -->
+    <div class="filters-bar">
+      <div class="filters-bar__label">
+        <mat-icon>tune</mat-icon>
+        <span>{{ 'report.reports.filters.title' | transloco }}</span>
+      </div>
+
+      <div class="filter-field">
+        <label class="filter-field__label" for="rp-desde">{{ 'report.reports.filters.from' | transloco }}</label>
+        <input class="filter-field__input" type="date" id="rp-desde" [formControl]="filtroDesde" />
+      </div>
+
+      <div class="filter-field">
+        <label class="filter-field__label" for="rp-hasta">{{ 'report.reports.filters.to' | transloco }}</label>
+        <input class="filter-field__input" type="date" id="rp-hasta" [formControl]="filtroHasta" />
+      </div>
+
+      <!-- Rangos rápidos -->
+      <div class="quick-ranges" role="group" [attr.aria-label]="'report.reports.filters.quickRanges' | transloco">
+        @for (r of rangos; track r) {
+        <button type="button" class="range-chip" [class.range-chip--active]="rangoActivo() === r"
+          (click)="aplicarRango(r)">{{ 'report.reports.filters.' + labelDe(r) | transloco }}</button>
+        }
+      </div>
+
+      <button class="u-btn u-btn--ghost u-btn--sm" type="button" (click)="limpiarFiltros()">
+        <mat-icon>filter_alt_off</mat-icon>
+        {{ 'report.reports.filters.clear' | transloco }}
+      </button>
+    </div>
+
+    <!-- ── Estados ────────────────────────────────────────── -->
+    @if (cargando()) {
+    <div class="u-state-center" role="status">
+      <div class="u-spinner-ring">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+    } @else if (error()) {
+    <div class="u-state-error" role="alert">
+      <mat-icon class="u-state-error__icon">error_outline</mat-icon>
+      <p class="u-state-error__title">{{ 'report.professional.error.title' | transloco }}</p>
+      <p class="u-state-error__msg">{{ error() }}</p>
+      <button class="u-btn u-btn--sm u-btn--ghost" type="button" (click)="cargar()">
+        <mat-icon>refresh</mat-icon> {{ 'report.reports.error.retry' | transloco }}
+      </button>
+    </div>
+    } @else if (!fila()) {
+    <div class="u-state-empty">
+      <mat-icon class="u-state-empty__icon">event_busy</mat-icon>
+      <p class="u-state-empty__title">{{ 'report.professional.empty.title' | transloco }}</p>
+      <p class="u-state-empty__msg">{{ 'report.professional.empty.msg' | transloco }}</p>
+    </div>
+    } @else {
+
+    <!-- ── Ingreso estimado destacado ─────────────────────── -->
+    <div class="highlight-card">
+      <mat-icon class="highlight-card__icon">payments</mat-icon>
+      <div class="highlight-card__main">
+        <p class="highlight-card__label">{{ 'report.professional.income.label' | transloco }}</p>
+        <p class="highlight-card__name">₡ {{ fila()!.ingresoEstimado }}</p>
+        <p class="highlight-card__sub">{{ 'report.professional.income.hint' | transloco }}</p>
+      </div>
+      <div class="highlight-card__side">
+        <span class="highlight-card__rate-num">{{ tasaCompletado() }}%</span>
+        <span class="highlight-card__rate-label">{{ 'report.professional.completionRate' | transloco }}</span>
+      </div>
+    </div>
+
+    <!-- ── Tarjetas por estado ────────────────────────────── -->
+    <div class="stat-grid" role="list" [attr.aria-label]="'report.professional.chart.title' | transloco">
+      @for (e of estados; track e) {
+      <div class="stat-card" role="listitem" [style.border-top-color]="colorMap[e]" [style.--accent]="colorMap[e]">
+        <span class="stat-card__value" [style.color]="colorMap[e]">{{ contadorDe(e) }}</span>
+        <span class="stat-card__label">{{ 'report.reports.status.' + e | transloco }}</span>
+      </div>
+      }
+    </div>
+
+    <!-- ── Distribución por estado ────────────────────────── -->
+    <div class="chart-panel">
+      <h2 class="chart-panel__title">
+        <mat-icon>bar_chart</mat-icon>
+        {{ 'report.professional.chart.title' | transloco }}
+      </h2>
+      <div class="dist-rows">
+        @for (e of estados; track e) {
+        <div class="dist-row">
+          <span class="dist-row__dot" [style.background]="colorMap[e]" aria-hidden="true"></span>
+          <span class="dist-row__name">{{ 'report.reports.status.' + e | transloco }}</span>
+          <div class="mini-bar dist-row__bar" role="img"
+            [attr.aria-label]="contadorDe(e) + ' · ' + ('report.reports.status.' + e | transloco)">
+            <div class="mini-bar__fill" [style.width.%]="anchoBarra(e)" [style.background]="colorMap[e]"></div>
+          </div>
+          <span class="dist-row__num">{{ contadorDe(e) }}</span>
+          <span class="dist-row__pct">{{ porcentaje(e) }}%</span>
+        </div>
+        }
+      </div>
+    </div>
+    }
+  </div>
+</div>

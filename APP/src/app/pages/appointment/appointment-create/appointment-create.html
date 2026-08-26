@@ -1,19 +1,58 @@
-<section class="page-container">
-    @if (loading()) {
-        <p>Cargando datos del formulario...</p>
-    } @else {
-        @if (error()) {
-            <p class="error-message">
-                {{ error() }}
-            </p>
-        }
+<div class="u-page">
 
-        <app-appointment-form
-            [service]="service()"
-            [user]="usuario()"
-            [saving]="saving()"
-            (guardar)="guardar($event)"
-            (cancelar)="cancelar()"
-        />
-    }
-</section>
+  @if (loading()) {
+  <div class="u-state-center">
+    <div class="u-spinner-ring" role="status" [attr.aria-label]="'appointment.create.loading' | transloco">
+      <div></div>
+      <div></div>
+      <div></div>
+    </div>
+  </div>
+  } @else {
+
+  <!-- ── Page header ──────────────────────────────────────── -->
+  <header class="u-header">
+    <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+    <div class="u-corner u-corner--br" aria-hidden="true"></div>
+
+    <div class="u-header__inner">
+      <div class="u-header__meta">
+        <div class="u-header__breadcrumb">
+          <span class="u-tag">K3RNEL</span>
+          <span class="u-tag u-tag--sep">//</span>
+          <span class="u-tag">{{ 'appointment.form.crumb' | transloco }}</span>
+          <span class="u-tag u-tag--sep">//</span>
+          <span class="u-tag u-tag--active">{{ 'appointment.form.crumbCreate' | transloco }}</span>
+        </div>
+        <div class="u-header__status">
+          <span class="u-pulse-dot" aria-hidden="true"></span>
+          <span class="u-tag u-tag--active">{{ 'appointment.form.statusCreate' | transloco }}</span>
+        </div>
+      </div>
+
+      <h1 class="u-headline">{{ 'appointment.form.titleCreate' | transloco }}<span class="u-headline__accent">_</span></h1>
+
+      <div class="u-header__foot">
+        <p class="u-desc">{{ 'appointment.form.descCreate' | transloco }}</p>
+        <span class="u-tag">// {{ 'appointment.create.hudTag' | transloco }}</span>
+      </div>
+    </div>
+  </header>
+
+  @if (error()) {
+  <div class="u-alert" role="alert">
+    <mat-icon class="u-alert__icon" aria-hidden="true">error_outline</mat-icon>
+    <p>{{ error() }}</p>
+  </div>
+  }
+
+  <app-appointment-form
+    [service]="service()"
+    [user]="usuario()"
+    [saving]="saving()"
+    [implantIds]="implantIds()"
+    (guardar)="guardar($event)"
+    (cancelar)="cancelar()"
+  />
+  }
+</div>

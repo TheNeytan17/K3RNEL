@@ -4,17 +4,19 @@ import { Router }                    from '@angular/router'
 import { ProfessionalProfileCreateDto, ProfessionalProfileUpdateDto } from '../../../core/models/professionalProfile.model'
 import { ProfessionalProfileService }                                  from '../../../core/services/professionalProfile.service'
 import { ProfessionalForm }                                            from '../../../shared/components/professional-form/professional-form'
+import { TranslocoModule, TranslocoService }                           from '@jsverse/transloco'
 
 @Component({
   selector:    'app-professional-profile-create-page',
   standalone:  true,
-  imports:     [ProfessionalForm],
+  imports:     [ProfessionalForm, TranslocoModule],
   templateUrl: './professional-create.html',
 })
 export class ProfessionalProfileCreatePage {
 
   private readonly router                     = inject(Router)
   private readonly professionalProfileService = inject(ProfessionalProfileService)
+  private readonly transloco                  = inject(TranslocoService)
 
   saving = signal(false)
   error  = signal<string | null>(null)
@@ -31,7 +33,7 @@ export class ProfessionalProfileCreatePage {
           this.router.navigate(['/professional'])
         },
         error: () => {
-          this.error.set('Could not register the professional profile. Please try again.')
+          this.error.set(this.transloco.translate('professional.create.submitError'))
           this.saving.set(false)
         },
         complete: () => {

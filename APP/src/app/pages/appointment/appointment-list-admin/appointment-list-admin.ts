@@ -2,6 +2,7 @@ import { Component, computed, inject, signal, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { DatePipe } from '@angular/common';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -36,6 +37,7 @@ import { AppointmentStatus } from '../../../core/models/appointmentStatus.model'
     MatSelectModule,
     MatDatepickerModule,
     MatNativeDateModule,
+    TranslocoModule,
   ],
   templateUrl: './appointment-list-admin.html',
   styleUrl: './appointment-list-admin.scss',
@@ -43,6 +45,7 @@ import { AppointmentStatus } from '../../../core/models/appointmentStatus.model'
 export class AppointmentListAdmin implements OnInit {
   private readonly appointmentService = inject(AppointmentService);
   private readonly professionalProfileService = inject(ProfessionalProfileService);
+  private readonly transloco = inject(TranslocoService);
 
   // Listado de citas
   appointments = signal<Appointment[]>([]);
@@ -87,7 +90,7 @@ export class AppointmentListAdmin implements OnInit {
         this.loading.set(false);
       },
       error: (err) => {
-        this.error.set(err.message || 'Error de conexión con la red');
+        this.error.set(err.message || this.transloco.translate('appointment.listAdmin.errors.connection'));
         this.loading.set(false);
       }
     });

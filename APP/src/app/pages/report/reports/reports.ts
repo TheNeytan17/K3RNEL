@@ -28,12 +28,12 @@ import {
   BarController,
 } from 'chart.js';
 
+import { ReportService } from '../../../core/services/report.service';
 import {
-  ReportService,
   ReporteCitasPorEstado,
   FilaReporteProfesional,
   FilaReporteCalificaciones,
-} from '../../../core/services/report.service';
+} from '../../../core/models/report.model';
 import { jsPDF } from 'jspdf';
 
 // Registrar controladores/elementos de Chart.js que usaremos

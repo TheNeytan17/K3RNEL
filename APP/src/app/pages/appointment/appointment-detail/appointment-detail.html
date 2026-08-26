@@ -11,31 +11,83 @@
       <!-- Breadcrumb & Nav -->
       <div class="u-header__meta">
         <div class="u-header__breadcrumb">
-          <a routerLink="/appointments" class="u-tag u-tag--link">← Appointments</a>
+          <a routerLink="/appointments" class="u-tag u-tag--link">← {{ 'appointment.detail.breadcrumb.appointments' | transloco }}</a>
           <span class="u-tag u-tag--sep">//</span>
-          <span class="u-tag u-tag--active">Record #{{ appointment()?.id || '---' }}</span>
+          <span class="u-tag u-tag--active">{{ 'appointment.detail.record' | transloco: { id: appointment()?.id || '---' } }}</span>
         </div>
         <div class="u-header__status">
           <span class="u-pulse-dot" [style.background-color]="getStatusColor(appointment()?.status)"></span>
           <span class="u-tag" [style.color]="getStatusColor(appointment()?.status)">
-            {{ appointment()?.status || 'UNKNOWN' }}
+            {{ appointment()?.status
+              ? ('appointment.agenda.status.' + appointment()?.status | transloco)
+              : ('appointment.detail.status.unknown' | transloco) }}
           </span>
         </div>
       </div>
+
+      <!-- Status action buttons (same rules as the agenda pages) -->
+      @if (appointment(); as app) {
+      <div class="u-header__actions">
+        @if (app.status === 'PENDING') {
+        <button
+          type="button"
+          class="u-action-btn u-action-btn--accept"
+          (click)="solicitarAccion(app, 'accept')"
+          [disabled]="procesando()"
+        >
+          <mat-icon>check_circle</mat-icon>
+          {{ 'appointment.agenda.actions.accept' | transloco }}
+        </button>
+        <button
+          type="button"
+          class="u-action-btn u-action-btn--reject"
+          (click)="solicitarAccion(app, 'reject')"
+          [disabled]="procesando()"
+        >
+          <mat-icon>cancel</mat-icon>
+          {{ 'appointment.agenda.actions.reject' | transloco }}
+        </button>
+        }
+
+        @if (app.status === 'ACCEPTED') {
+        <button
+          type="button"
+          class="u-action-btn u-action-btn--complete"
+          (click)="solicitarAccion(app, 'complete')"
+          [disabled]="procesando() || !puedoCompletar(app)"
+          [title]="puedoCompletar(app)
+            ? ('appointment.agenda.actions.completeTitle' | transloco)
+            : ('appointment.agenda.actions.completeDisabledTitle' | transloco)"
+        >
+          <mat-icon>done_all</mat-icon>
+          {{ 'appointment.agenda.actions.complete' | transloco }}
+        </button>
+        <button
+          type="button"
+          class="u-action-btn u-action-btn--cancel"
+          (click)="solicitarAccion(app, 'cancel')"
+          [disabled]="procesando()"
+        >
+          <mat-icon>block</mat-icon>
+          {{ 'appointment.agenda.actions.cancel' | transloco }}
+        </button>
+        }
+      </div>
+      }
 
       <!-- Headline & Price -->
       <div class="u-header__foot">
         <div>
           <h1 class="u-headline">
-            NEURAL_CONSULT<span class="u-headline__accent">_</span>DETAIL
+            {{ 'appointment.detail.headline.part1' | transloco }}<span class="u-headline__accent">_</span>{{ 'appointment.detail.headline.part2' | transloco }}
           </h1>
           <p class="u-desc">
-            Cybernetic appointment record, client requirements, service parameters, and hardware list.
+            {{ 'appointment.detail.description' | transloco }}
           </p>
         </div>
 
         <div class="u-price-badge" *ngIf="appointment()">
-          <span class="u-price-badge__label">Total Session Cost</span>
+          <span class="u-price-badge__label">{{ 'appointment.detail.price.label' | transloco }}</span>
           <span class="u-price-badge__num">₡ {{ appointment()?.totalPrice }}</span>
         </div>
       </div>
@@ -53,16 +105,16 @@
       <div></div>
       <div></div>
     </div>
-    <span class="u-tag u-tag--active">Retrieving neural appointment matrix...</span>
+    <span class="u-tag u-tag--active">{{ 'appointment.detail.loading' | transloco }}</span>
   </div>
   }
 
   @else if (error()) {
   <div class="u-state-error">
     <span class="u-state-error__icon">⚠</span>
-    <h2 class="u-state-error__title">Access Protocol Denied</h2>
+    <h2 class="u-state-error__title">{{ 'appointment.detail.error.title' | transloco }}</h2>
     <p class="u-state-error__msg">{{ error() }}</p>
-    <a routerLink="/appointments" class="u-btn u-btn--primary">Return to List</a>
+    <a routerLink="/appointments" class="u-btn u-btn--primary">{{ 'appointment.detail.error.returnToList' | transloco }}</a>
   </div>
   }
 
@@ -77,27 +129,27 @@
       <div class="u-overview-bar">
 
         <div class="u-overview-item">
-          <span class="u-label">// Session_Date</span>
+          <span class="u-label">{{ 'appointment.detail.labels.sessionDate' | transloco }}</span>
           <span class="u-value">{{ app.appointmentDate | date:'yyyy-MM-dd':'UTC'}}</span>
         </div>
 
         <div class="u-overview-item">
-          <span class="u-label">// Time_Window</span>
+          <span class="u-label">{{ 'appointment.detail.labels.timeWindow' | transloco }}</span>
           <span class="u-value u-value--cyan">
             {{ formatTime(app.startTime.toString()) }}
           </span>
         </div>
 
         <div class="u-overview-item">
-          <span class="u-label">// Modality</span>
-          <span class="u-value u-value--magenta">{{ app.mode }}</span>
+          <span class="u-label">{{ 'appointment.detail.labels.modality' | transloco }}</span>
+          <span class="u-value u-value--magenta">{{ 'service.list.modalityOptions.' + app.mode | transloco }}</span>
         </div>
 
         <div class="u-overview-item">
-          <span class="u-label">// Status</span>
+          <span class="u-label">{{ 'appointment.detail.labels.status' | transloco }}</span>
           <span class="u-value-status" [style.color]="getStatusColor(app.status)">
             <span class="u-status__dot" [style.background-color]="getStatusColor(app.status)"></span>
-            {{ app.status }}
+            {{ 'appointment.agenda.status.' + app.status | transloco }}
           </span>
         </div>
 
@@ -107,7 +159,7 @@
     <!-- ── CLIENT (CLIENTE) ────────────────────────────────── -->
     <div class="u-section">
       <div class="u-section__header">
-        <span class="u-section__title">// Client_Profile</span>
+        <span class="u-section__title">{{ 'appointment.detail.section.clientProfile' | transloco }}</span>
         <span class="u-tag">ID: #{{ app.user.id }}</span>
       </div>
 
@@ -126,8 +178,8 @@
     <!-- ── PROFESSIONAL (OPERADOR) ─────────────────────────── -->
     <div class="u-section">
       <div class="u-section__header">
-        <span class="u-section__title">// Operator_Profile</span>
-        <span class="u-tag u-tag--active">Available</span>
+        <span class="u-section__title">{{ 'appointment.detail.section.operatorProfile' | transloco }}</span>
+        <span class="u-tag u-tag--active">{{ 'appointment.detail.tag.available' | transloco }}</span>
       </div>
 
       <div class="u-profile-card">
@@ -138,7 +190,7 @@
           <h3 class="u-profile-name">{{ app.professional.user.name }}</h3>
           <p class="u-profile-title">{{ app.professional.title }}</p>
           <p class="u-profile-meta">{{ app.professional.address }}</p>
-          <p class="u-profile-meta">{{ app.professional.yearsOfExperience }} Yrs Experience</p>
+          <p class="u-profile-meta">{{ 'appointment.detail.professional.experience' | transloco: { count: app.professional.yearsOfExperience } }}</p>
         </div>
       </div>
     </div>
@@ -146,8 +198,8 @@
     <!-- ── SERVICE DETAILS (SERVICIO) ──────────────────────── -->
     <div class="u-section u-section--full">
       <div class="u-section__header">
-        <span class="u-section__title">// Target_Service</span>
-        <span class="u-tag u-tag--magenta">Base: ₡ {{ app.service.basePrice }}</span>
+        <span class="u-section__title">{{ 'appointment.detail.section.targetService' | transloco }}</span>
+        <span class="u-tag u-tag--magenta">{{ 'appointment.detail.service.baseTag' | transloco: { price: app.service.basePrice } }}</span>
       </div>
 
       <div class="u-service-box">
@@ -157,12 +209,12 @@
         </div>
         <div class="u-service-meta">
           <div class="u-meta-block">
-            <span class="u-label">Duration</span>
+            <span class="u-label">{{ 'appointment.agenda.fields.duration' | transloco }}</span>
             <span class="u-value">{{ durationHrs(app) }} HRS</span>
           </div>
           <div class="u-meta-block">
-            <span class="u-label">Service Modality</span>
-            <span class="u-value">{{ app.service.mode }}</span>
+            <span class="u-label">{{ 'appointment.detail.meta.modality' | transloco }}</span>
+            <span class="u-value">{{ 'service.list.modalityOptions.' + app.service.mode | transloco }}</span>
           </div>
         </div>
       </div>
@@ -171,20 +223,20 @@
     <!-- ── USER & PROFESSIONAL COMMENTS (DESCRIPCIÓN/NOTAS) ─── -->
     <div class="u-section u-section--full">
       <div class="u-section__header">
-        <span class="u-section__title">// Session_Notes & User_Query</span>
+        <span class="u-section__title">{{ 'appointment.detail.section.sessionNotes' | transloco }}</span>
       </div>
 
       <div class="u-comments-grid">
         <!-- Client Comment -->
         <div class="u-comment-box">
-          <span class="u-comment-label">User Inquiry / Symptoms:</span>
-          <p class="u-comment-text">{{ app.userComment || 'No user comments registered for this session.' }}</p>
+          <span class="u-comment-label">{{ 'appointment.detail.comments.userInquiry' | transloco }}</span>
+          <p class="u-comment-text">{{ app.userComment || ('appointment.detail.comments.noUserComment' | transloco) }}</p>
         </div>
 
         <!-- Professional Comment -->
         <div class="u-comment-box u-comment-box--pro">
-          <span class="u-comment-label">Operator Observations:</span>
-          <p class="u-comment-text">{{ app.professionalComment || 'Pending operator assessment and notes.' }}</p>
+          <span class="u-comment-label">{{ 'appointment.detail.comments.operatorNotes' | transloco }}</span>
+          <p class="u-comment-text">{{ app.professionalComment || ('appointment.detail.comments.pendingOperatorNotes' | transloco) }}</p>
         </div>
       </div>
     </div>
@@ -192,13 +244,13 @@
     <!-- ── IMPLANTS LIST (LISTA DE IMPLANTES) ──────────────── -->
     <div class="u-section u-section--full">
       <div class="u-section__header">
-        <span class="u-section__title">// Required_Cyberware_Implants</span>
-        <span class="u-tag u-tag--active">{{ app.appointmentImplants?.length || 0 }} Units Assigned</span>
+        <span class="u-section__title">{{ 'appointment.detail.section.requiredImplants' | transloco }}</span>
+        <span class="u-tag u-tag--active">{{ 'appointment.detail.implants.unitsAssigned' | transloco: { count: app.appointmentImplants?.length || 0 } }}</span>
       </div>
 
       @if (app.appointmentImplants?.length === 0) {
       <div class="u-empty-implants">
-        <span class="u-desc">No additional hardware implants configured for this procedure.</span>
+        <span class="u-desc">{{ 'appointment.detail.implants.empty' | transloco }}</span>
       </div>
       } @else {
       <div class="u-implants-grid">
@@ -217,7 +269,7 @@
           <p class="u-implant-desc">{{ item.implant.description }}</p>
 
           <div class="u-implant-card__footer">
-            <span class="u-label">Unit Price</span>
+            <span class="u-label">{{ 'appointment.detail.implants.unitPrice' | transloco }}</span>
             <span class="u-implant-price">₡ {{ item.unitPrice }}</span>
           </div>
         </div>
@@ -232,13 +284,13 @@
     @if (app.status === 'COMPLETED') {
     <div class="u-section u-section--full u-review-panel">
       <div class="u-section__header">
-        <span class="u-section__title">// Client_Review</span>
-        <span class="u-tag u-tag--active">Session Completed</span>
+        <span class="u-section__title">{{ 'appointment.detail.section.clientReview' | transloco }}</span>
+        <span class="u-tag u-tag--active">{{ 'appointment.detailUser.review.tag' | transloco }}</span>
       </div>
 
       @if (review(app); as r) {
       <div class="u-review-card">
-        <div class="u-review-stars" aria-label="Rating: {{ r.rating }} of 5">
+        <div class="u-review-stars" [attr.aria-label]="'appointment.detail.review.ratingAria' | transloco: { rating: r.rating }">
           @for (s of stars(r.rating); track $index) {
           <span class="u-star" [class.u-star--off]="!s">★</span>
           }
@@ -246,7 +298,7 @@
         @if (r.comment) {
         <p class="u-review-comment">“{{ r.comment }}”</p>
         } @else {
-        <p class="u-review-comment u-review-comment--empty">No written comment was left with this rating.</p>
+        <p class="u-review-comment u-review-comment--empty">{{ 'appointment.detailUser.review.noComment' | transloco }}</p>
         }
         <div class="u-review-meta">
           <span>{{ r.user?.name || app.user.name }}</span>
@@ -255,7 +307,7 @@
       </div>
       } @else {
       <div class="u-empty-implants">
-        <span class="u-desc">This completed session has not received a client review yet.</span>
+        <span class="u-desc">{{ 'appointment.detail.review.empty' | transloco }}</span>
       </div>
       }
     </div>
@@ -264,13 +316,13 @@
     <!-- ── STATUS HISTORY (HISTORIAL DE ESTADOS) ───────────── -->
     <div class="u-section u-section--full">
       <div class="u-section__header">
-        <span class="u-section__title">// Status_History_Log</span>
-        <span class="u-tag">{{ app.appointmentStatusHistory?.length || 0 }} Events Recorded</span>
+        <span class="u-section__title">{{ 'appointment.detail.section.statusHistory' | transloco }}</span>
+        <span class="u-tag">{{ 'appointment.detail.history.eventsCount' | transloco: { count: app.appointmentStatusHistory?.length || 0 } }}</span>
       </div>
 
       @if (!app.appointmentStatusHistory?.length) {
       <div class="u-empty-implants">
-        <span class="u-desc">No status transitions have been recorded for this appointment.</span>
+        <span class="u-desc">{{ 'appointment.detail.history.empty' | transloco }}</span>
       </div>
       } @else {
       <div class="u-history-timeline">
@@ -280,16 +332,16 @@
           <div class="u-history-body">
             <div class="u-history-head">
               @if (h.oldStatus) {
-              <span class="u-history-from">{{ h.oldStatus }}</span>
+              <span class="u-history-from">{{ 'appointment.agenda.status.' + h.oldStatus | transloco }}</span>
               <span class="u-history-arrow">→</span>
               }
-              <span class="u-history-to" [style.color]="getStatusColor(h.status)">{{ h.status }}</span>
+              <span class="u-history-to" [style.color]="getStatusColor(h.status)">{{ 'appointment.agenda.status.' + h.status | transloco }}</span>
               <span class="u-history-date">{{ h.changedAt | date:'yyyy-MM-dd HH:mm' }}</span>
             </div>
             @if (h.comment) {
             <p class="u-history-comment">{{ h.comment }}</p>
             }
-            <span class="u-history-actor">by {{ h.user?.name || 'System' }}</span>
+            <span class="u-history-actor">{{ 'appointment.detail.history.by' | transloco }} {{ h.user?.name || ('appointment.detail.history.system' | transloco) }}</span>
           </div>
         </div>
         }
@@ -299,3 +351,62 @@
   </div>
   }
 </section>
+
+<!-- ═══ ACTION CONFIRMATION MODAL (same as agenda pages) ═══ -->
+@if (accionPendiente(); as pend) {
+<div class="cx-overlay" (click)="cerrarModalAccion()" role="dialog" aria-modal="true"
+  [attr.aria-label]="'appointment.agenda.confirm.ariaLabel' | transloco">
+  <div class="cx-modal" (click)="$event.stopPropagation()" [style.--cx-accent]="accionColor(pend.accion)">
+
+    <div class="cx-topbar">
+      <mat-icon class="cx-warn-icon">gavel</mat-icon>
+      <span class="cx-tag">{{ 'appointment.agenda.confirm.warnTag' | transloco }}</span>
+    </div>
+
+    <h3 class="cx-title">{{ 'appointment.agenda.confirm.title.' + pend.accion | transloco }}</h3>
+    <p class="cx-question">{{ 'appointment.agenda.confirm.question.' + pend.accion | transloco }}</p>
+
+    <div class="cx-cita">
+      <span class="cx-cita__servicio">{{ pend.cita.service.name }}</span>
+      <span class="cx-cita__detalle">
+        {{ pend.cita.appointmentDate | date:'yyyy-MM-dd':'UTC'}} · {{ formatTime(pend.cita.startTime.toString()) }}
+        — {{ pend.cita.user.name }}
+      </span>
+    </div>
+
+    @if (pend.accion === 'reject') {
+    <label class="cx-motivo-label" for="cx-motivo">
+      {{ 'appointment.agenda.confirm.motivoLabel' | transloco }}
+    </label>
+    <input id="cx-motivo" type="text" class="cx-motivo"
+      [placeholder]="'appointment.agenda.confirm.motivoPlaceholder' | transloco"
+      [ngModel]="motivoRechazo()"
+      (ngModelChange)="motivoRechazo.set($event)" />
+    }
+
+    @if (errorAccion()) {
+    <p class="cx-error">{{ errorAccion() }}</p>
+    }
+
+    <div class="cx-actions">
+      <button type="button" class="cx-btn cx-btn--ghost"
+        (click)="cerrarModalAccion()" [disabled]="procesando()">
+        {{ 'appointment.agenda.confirm.keep' | transloco }}
+      </button>
+      <button type="button" class="cx-btn"
+        [class.cx-btn--accept]="pend.accion === 'accept'"
+        [class.cx-btn--reject]="pend.accion === 'reject'"
+        [class.cx-btn--cancel]="pend.accion === 'cancel'"
+        [class.cx-btn--complete]="pend.accion === 'complete'"
+        (click)="confirmarAccion()" [disabled]="procesando()">
+        @if (procesando()) {
+        <mat-icon>hourglass_top</mat-icon>
+        } @else {
+        <mat-icon>done_all</mat-icon>
+        }
+        {{ 'appointment.agenda.confirm.yes.' + pend.accion | transloco }}
+      </button>
+    </div>
+  </div>
+</div>
+}

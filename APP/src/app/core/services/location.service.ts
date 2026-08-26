@@ -1,11 +1,7 @@
 import { Injectable, inject } from '@angular/core'
 import { HttpClient } from '@angular/common/http'
 import { Observable, map, of } from 'rxjs'
-
-export interface LocationOption {
-  id: string
-  name: string
-}
+import { LocationOption } from '../models/location.model'
 
 @Injectable({ providedIn: 'root' })
 export class LocationService {

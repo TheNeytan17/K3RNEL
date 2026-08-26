@@ -12,12 +12,15 @@ import { ServiceForm } from '../../../shared/components/service-form/service-for
 import { Specialty } from '../../../core/models/specialty.model'
 import { Category } from '../../../core/models/category.model'
 import { ProfessionalProfile } from '../../../core/models/professionalProfile.model'
+import { AuthService } from '../../../core/services/auth.service'
+import { NotificationService } from '../../../core/services/notification.service'
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 
 
 @Component({
   selector: 'app-service-edit-page',
   standalone: true,
-  imports: [ServiceForm],
+  imports: [ServiceForm, TranslocoModule],
   templateUrl: './service-update.html',
   styleUrls: ['./service-update.scss'],
 })
@@ -28,6 +31,9 @@ export class ServiceUpdatePage {
   private readonly categoryService = inject(CategoryService)
   private readonly specialtyService = inject(SpecialtyService)
   private readonly professionalProfileService = inject(ProfessionalProfileService)
+  private readonly auth = inject(AuthService)
+  private readonly notificaciones = inject(NotificationService)
+  private readonly transloco = inject(TranslocoService)
 
   categories = signal<Category[]>([])
   specialties = signal<Specialty[]>([])
@@ -45,7 +51,7 @@ export class ServiceUpdatePage {
 
   cargarDatosFormulario() {
     if (!this.id) {
-      this.error.set('El identificador del servicio no es válido')
+      this.error.set(this.transloco.translate('service.detail.error.invalidId'))
       this.loading.set(false)
       return
     }
@@ -60,11 +66,29 @@ export class ServiceUpdatePage {
       next: ({ categories, specialties, service, professionalProfile }) => {
         this.categories.set(categories.data ?? [])
         this.specialties.set(specialties.data ?? [])
-        this.service.set(service.data ?? null)
         this.professionals.set(professionalProfile.data ?? [])
+
+        const data = service.data ?? null
+
+        // ── OWNER CHECK (roleGuard solo valida el rol) ──────────
+        // Un PROFESSIONAL solo puede editar servicios de su propio perfil;
+        // cualquier otro caso redirige sin renderizar datos del servicio.
+        const esPropietario =
+          data?.professionalProfile?.idUser === this.auth.usuario()?.id
+
+        if (this.auth.isProfesional() && !esPropietario) {
+          this.loading.set(false)
+          this.notificaciones.warning(
+            this.transloco.translate('service.update.notOwner'),
+          )
+          void this.router.navigate(['/service'])
+          return
+        }
+
+        this.service.set(data)
       },
       error: () => {
-        this.error.set('No se pudo cargar la información del servicio')
+        this.error.set(this.transloco.translate('service.detail.error.loadFailed'))
       },
       complete: () => {
         this.loading.set(false)
@@ -84,7 +108,7 @@ export class ServiceUpdatePage {
           this.router.navigate(['/service/', this.id])
         },
         error: () => {
-          this.error.set('Cant save the service data')
+          this.error.set(this.transloco.translate('service.update.saveFailed'))
         },
         complete: () => {
           this.saving.set(false)

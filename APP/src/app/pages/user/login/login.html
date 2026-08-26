@@ -46,7 +46,7 @@
                 type="email"
                 autocomplete="email"
                 [formField]="loginForm.email"
-                placeholder="operator@k3rnel.net"
+                [placeholder]="'auth.login.email.placeholder' | transloco"
               />
             </div>
             @if (loginForm.email().touched() && loginForm.email().invalid()) {
@@ -73,7 +73,9 @@
                 type="button"
                 class="auth-field__toggle"
                 (click)="ocultarPassword.update(v => !v)"
-                [attr.aria-label]="ocultarPassword() ? 'Show password' : 'Hide password'"
+                [attr.aria-label]="ocultarPassword()
+                  ? ('auth.login.password.show' | transloco)
+                  : ('auth.login.password.hide' | transloco)"
               >
                 <mat-icon>{{ ocultarPassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
               </button>

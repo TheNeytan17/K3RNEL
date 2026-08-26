@@ -13,13 +13,13 @@
                 <div class="u-header__breadcrumb">
                     <span class="u-tag">K3RNEL</span>
                     <span class="u-tag u-tag--sep">//</span>
-                    <span class="u-tag">Network</span>
+                    <span class="u-tag">{{ 'appointment.listAdmin.breadcrumb.network' | transloco }}</span>
                     <span class="u-tag u-tag--sep">//</span>
-                    <span class="u-tag u-tag--active">Appointments</span>
+                    <span class="u-tag u-tag--active">{{ 'appointment.listAdmin.breadcrumb.active' | transloco }}</span>
                 </div>
                 <div class="u-header__status">
                     <span class="u-pulse-dot"></span>
-                    <span class="u-tag u-tag--active">Schedule Sync Active</span>
+                    <span class="u-tag u-tag--active">{{ 'appointment.listAdmin.syncActive' | transloco }}</span>
                 </div>
             </div>
 
@@ -27,11 +27,10 @@
             <div class="u-header__foot">
                 <div>
                     <h1 class="u-headline">
-                        APPOINTMENTS<span class="u-headline__accent">_</span>LIST
+                        {{ 'appointment.listAdmin.headline.part1' | transloco }}<span class="u-headline__accent">_</span>{{ 'appointment.listAdmin.headline.part2' | transloco }}
                     </h1>
                     <p class="u-desc">
-                        Scheduled cybernetic sessions and neural consults across the K3RNEL network.
-                        Filter by professional, status, and target date.
+                        {{ 'appointment.listAdmin.description' | transloco }}
                     </p>
                 </div>
 
@@ -39,13 +38,13 @@
                     <!-- Live count (Alineado a la derecha) -->
                     <div class="u-count-badge self-end">
                         <span class="u-count-badge__num">{{ totalAppointments() }}</span>
-                        <span class="u-count-badge__label">Appointments Found</span>
+                        <span class="u-count-badge__label">{{ 'appointment.listAdmin.countLabel' | transloco }}</span>
                     </div>
 
                     <!-- Acciones (Alineado a la izquierda por defecto) -->
                     <div class="u-header__actions self-end">
                         <a [routerLink]="['/appointment', 'create']" class="u-btn u-btn--primary">
-                            + Add Appointment
+                            {{ 'appointment.listAdmin.add' | transloco }}
                         </a>
                     </div>
                 </div>
@@ -60,11 +59,11 @@
 
         <!-- Filter by Professional -->
         <div class="u-field">
-            <label class="u-field__label">// Filter_Professional</label>
+            <label class="u-field__label">{{ 'appointment.listAdmin.filters.professionalLabel' | transloco }}</label>
             <mat-form-field appearance="outline" class="u-mat-field">
-                <mat-select class="mat-select" placeholder="All professionals" [ngModel]="professional()"
+                <mat-select class="mat-select" [placeholder]="'appointment.listAdmin.filters.allProfessionals' | transloco" [ngModel]="professional()"
                     (ngModelChange)="professional.set($event); onFilterChange()">
-                    <mat-option class="mat-option" [value]="null">All professionals</mat-option>
+                    <mat-option class="mat-option" [value]="null">{{ 'appointment.listAdmin.filters.allProfessionals' | transloco }}</mat-option>
                     @for (pro of professionals(); track pro.id) {
                     <mat-option class="mat-option" [value]="pro.id">
                         {{ pro.user.name }}
@@ -76,13 +75,13 @@
 
         <!-- Filter by Status -->
         <div class="u-field">
-            <label class="u-field__label">// Filter_Status</label>
+            <label class="u-field__label">{{ 'appointment.listAdmin.filters.statusLabel' | transloco }}</label>
             <mat-form-field appearance="outline" class="u-mat-field">
-                <mat-select class="mat-select" placeholder="All statuses" [ngModel]="state()"
+                <mat-select class="mat-select" [placeholder]="'appointment.listAdmin.filters.allStatuses' | transloco" [ngModel]="state()"
                     (ngModelChange)="state.set($event); onFilterChange()">
-                    <mat-option class="mat-option" [value]="null">All statuses</mat-option>
+                    <mat-option class="mat-option" [value]="null">{{ 'appointment.listAdmin.filters.allStatuses' | transloco }}</mat-option>
                     @for (st of statusOptions; track st) {
-                    <mat-option class="mat-option" [value]="st">{{ st }}</mat-option>
+                    <mat-option class="mat-option" [value]="st">{{ ('appointment.agenda.status.' + st) | transloco }}</mat-option>
                     }
                 </mat-select>
             </mat-form-field>
@@ -90,7 +89,7 @@
 
         <!-- Filter by Date Range -->
         <div class="u-field">
-            <label class="u-field__label" for="flt-from">// From_Date</label>
+            <label class="u-field__label" for="flt-from">{{ 'appointment.listAdmin.filters.fromDate' | transloco }}</label>
             <mat-form-field appearance="outline" class="u-mat-field">
                 <input matInput id="flt-from" class="mat-input" type="date"
                     [ngModel]="dateFrom()"
@@ -99,7 +98,7 @@
         </div>
 
         <div class="u-field">
-            <label class="u-field__label" for="flt-to">// To_Date</label>
+            <label class="u-field__label" for="flt-to">{{ 'appointment.listAdmin.filters.toDate' | transloco }}</label>
             <mat-form-field appearance="outline" class="u-mat-field">
                 <input matInput id="flt-to" class="mat-input" type="date"
                     [ngModel]="dateTo()"
@@ -109,7 +108,7 @@
 
         <!-- Clear -->
         <button (click)="clearFilters()" class="u-btn u-btn--ghost">
-            ⌫ Clear
+            {{ 'common.filter.clear' | transloco }}
         </button>
 
     </div>
@@ -125,7 +124,7 @@
             <div></div>
             <div></div>
         </div>
-        <span class="u-tag u-tag--active">Scanning appointment schedule...</span>
+        <span class="u-tag u-tag--active">{{ 'appointment.listAdmin.loading' | transloco }}</span>
     </div>
     }
 
@@ -135,10 +134,10 @@
     @else if (error()) {
     <div class="u-state-error">
         <span class="u-state-error__icon">⚠</span>
-        <h2 class="u-state-error__title">Network Connection Failed</h2>
+        <h2 class="u-state-error__title">{{ 'common.error.connectionFailed' | transloco }}</h2>
         <p class="u-state-error__msg">{{ error() }}</p>
         <button (click)="loadAppointments()" class="u-btn u-btn--primary">
-            Retry Connection
+            {{ 'common.error.retry' | transloco }}
         </button>
     </div>
     }
@@ -149,8 +148,8 @@
     @else if (FilterAppointments().length === 0) {
     <div class="u-state-center">
         <span class="u-state-empty__icon">◈</span>
-        <p class="u-state-empty__title">No Appointments Match Query</p>
-        <p class="u-desc">Adjust filters or clear parameters to scan full schedule.</p>
+        <p class="u-state-empty__title">{{ 'appointment.listAdmin.empty.title' | transloco }}</p>
+        <p class="u-desc">{{ 'appointment.listAdmin.empty.desc' | transloco }}</p>
     </div>
     }
 
@@ -182,7 +181,7 @@
                     <h2 class="u-card__name">{{ app.user.name }}</h2>
                     <!-- PROFESIONAL -->
                     <p class="u-card__email">
-                        <span style="color: #97A0AA;">Operator:</span> {{ app.professional.user.name || ('Prof. #' + app.idProfessional) }}
+                        <span style="color: #97A0AA;">{{ 'appointment.listAdmin.card.operator' | transloco }}</span> {{ app.professional.user.name || ('appointment.listAdmin.card.professionalFallback' | transloco: { id: app.idProfessional }) }}
                     </p>
                 </div>
             </div>
@@ -192,17 +191,17 @@
 
                 <!-- 3. SERVICIO -->
                 <div class="u-card__field">
-                    <span class="u-card__field-label">Service</span>
+                    <span class="u-card__field-label">{{ 'appointment.listAdmin.card.service' | transloco }}</span>
                     <span class="u-card__field-value">
                         <span class="u-role-pill u-role-pill--pro">
-                            {{ app.service.name || ('Service #' + app.idService) }}
+                            {{ app.service.name || ('appointment.listAdmin.card.serviceFallback' | transloco: { id: app.idService }) }}
                         </span>
                     </span>
                 </div>
 
                 <!-- FECHA -->
                 <div class="u-card__field">
-                    <span class="u-card__field-label">Date</span>
+                    <span class="u-card__field-label">{{ 'appointment.listAdmin.card.date' | transloco }}</span>
                     <span class="u-card__field-value" style="color: #F5F7FA;">
                         {{ app.appointmentDate | date:'yyyy-MM-dd':'UTC'}}
                     </span>
@@ -210,7 +209,7 @@
 
                 <!-- HORA -->
                 <div class="u-card__field">
-                    <span class="u-card__field-label">Time</span>
+                    <span class="u-card__field-label">{{ 'appointment.listAdmin.card.time' | transloco }}</span>
                     <span class="u-card__field-value" style="color: #00E5FF; font-weight: 700;">
                         {{ formatTime(app.startTime) }}
                     </span>
@@ -218,12 +217,12 @@
 
                 <!-- 6. ESTADO DINÁMICO -->
                 <div class="u-card__field">
-                    <span class="u-card__field-label">Status</span>
+                    <span class="u-card__field-label">{{ 'common.label.status' | transloco }}</span>
                     <span class="u-card__field-value"
                         [style.color]="app.status === 'PENDING' ? '#FFB800' : app.status === 'ACCEPTED' ? '#C8FF17' : app.status === 'REJECTED' ? '#D600FF' : app.status === 'CANCELLED' ? '#EF4444' : '#00E5FF'">
                         <span class="u-status__dot"
                             [style.background-color]="app.status === 'PENDING' ? '#FFB800' : app.status === 'ACCEPTED' ? '#C8FF17' : app.status === 'REJECTED' ? '#D600FF' : app.status === 'CANCELLED' ? '#EF4444' : '#00E5FF'"></span>
-                        {{ app.status }}
+                        {{ ('appointment.agenda.status.' + app.status) | transloco }}
                     </span>
                 </div>
             </div>
@@ -231,7 +230,7 @@
             <!-- ACTIONS -->
             <div class="u-card__actions">
                 <a [routerLink]="['/appointment', app.id]" class="u-btn u-btn--primary u-btn--sm">
-                    View Record ↗
+                    {{ 'appointment.listAdmin.card.viewRecord' | transloco }}
                 </a>
             </div>
         </li>
@@ -245,25 +244,25 @@
         
         <!-- Info de registros -->
         <div style="display: flex; align-items: center; gap: 0.5rem;">
-            <span class="u-tag">Page {{ currentPage() }} of {{ totalPages() }}</span>
+            <span class="u-tag">{{ 'appointment.listAdmin.pagination.pageOf' | transloco: { current: currentPage(), total: totalPages() } }}</span>
             <span class="u-tag u-tag--sep">//</span>
-            <span class="u-tag u-tag--active">Total: {{ totalAppointments() }}</span>
+            <span class="u-tag u-tag--active">{{ 'appointment.listAdmin.pagination.total' | transloco: { n: totalAppointments() } }}</span>
         </div>
 
         <!-- Botones de navegación -->
         <div style="display: flex; align-items: center; gap: 0.35rem;">
             <!-- Prev -->
-            <button 
-                (click)="cambiarPagina(currentPage() - 1)" 
+            <button
+                (click)="cambiarPagina(currentPage() - 1)"
                 [disabled]="currentPage() === 1"
                 class="u-btn u-btn--ghost u-btn--sm"
                 style="min-width: 0; padding: 0.4rem 0.75rem;">
-                ‹ Prev
+                {{ 'common.pagination.prev' | transloco }}
             </button>
 
             <!-- Números de Página (1, 2, 3...) -->
             @for (p of pagesArray(); track p) {
-            <button 
+            <button
                 (click)="cambiarPagina(p)"
                 class="u-btn u-btn--sm"
                 [class.u-btn--primary]="p === currentPage()"
@@ -274,12 +273,12 @@
             }
 
             <!-- Next -->
-            <button 
-                (click)="cambiarPagina(currentPage() + 1)" 
+            <button
+                (click)="cambiarPagina(currentPage() + 1)"
                 [disabled]="currentPage() >= totalPages()"
                 class="u-btn u-btn--ghost u-btn--sm"
                 style="min-width: 0; padding: 0.4rem 0.75rem;">
-                Next ›
+                {{ 'common.pagination.next' | transloco }}
             </button>
         </div>
     </div>

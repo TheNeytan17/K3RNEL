@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
@@ -18,6 +19,7 @@ import { ProfessionalProfileService } from '../../../core/services/professionalP
     MatChipsModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    TranslocoModule,
   ],
   templateUrl: './professional-detail.html',
   styleUrl: './professional-detail.scss',
@@ -25,6 +27,7 @@ import { ProfessionalProfileService } from '../../../core/services/professionalP
 export class ProfessionalDetail {
   private readonly route = inject(ActivatedRoute);
   private readonly professionalProfileService = inject(ProfessionalProfileService);
+  private readonly transloco = inject(TranslocoService);
 
   professionalProfile = signal<ProfessionalProfile | null>(null);
   loading = signal(false);
@@ -34,7 +37,7 @@ export class ProfessionalDetail {
     const id = Number(this.route.snapshot.paramMap.get('id'));
 
     if (!id) {
-      this.error.set('The professional profile ID is not valid.');
+      this.error.set(this.transloco.translate('professional.detail.error.invalidId'));
       return;
     }
     this.loadProfessionalProfile(id);
@@ -51,7 +54,7 @@ export class ProfessionalDetail {
         console.log(response.data)
       },
       error: () => {
-        this.error.set('The professional profile could not be loaded.');
+        this.error.set(this.transloco.translate('professional.detail.error.loadFailed'));
         this.loading.set(false);
       },
     });
@@ -65,7 +68,7 @@ export class ProfessionalDetail {
         }
       },
       error: () => {
-        this.error.set('The professional profile state could not be toggled.');
+        this.error.set(this.transloco.translate('professional.detail.error.toggleFailed'));
       },
     });
   }

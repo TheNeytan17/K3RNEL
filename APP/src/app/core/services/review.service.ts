@@ -2,13 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from '../../../environments/environment.development';
-import { Review } from '../models/review.model';
-
-export interface CrearResenaPayload {
-  idAppointment: number;
-  rating: number;
-  comment?: string;
-}
+import { Review, CrearResenaPayload } from '../models/review.model';
 
 @Injectable({ providedIn: 'root' })
 export class ReviewService {

@@ -12,6 +12,7 @@ export interface Service {
     estimatedDuration: number;
     mode : MODE;
     state: boolean;
+    allowsImplants: boolean;
     categoryId: number;
 
     category: Category;

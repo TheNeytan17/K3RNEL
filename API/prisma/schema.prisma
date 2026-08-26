@@ -96,6 +96,7 @@ model Service {
   estimatedDuration Decimal @db.Decimal(3, 2) //Horas
   mode              Mode    @default(PRESENTIAL)
   state             Boolean @default(true)
+  allowsImplants    Boolean @default(false)
   categoryId        Int
 
   professionalProfile ProfessionalProfile @relation(fields: [idProfessional], references: [id])

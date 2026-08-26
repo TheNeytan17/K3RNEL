@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -29,6 +30,7 @@ import { ROL } from '../../../core/models/rol.model';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    TranslocoModule,
   ],
   templateUrl: './user-admin-list.html',
   styleUrl: './user-admin-list.scss',
@@ -36,6 +38,7 @@ import { ROL } from '../../../core/models/rol.model';
 
 export class UserAdminList {
   private readonly userService = inject(UserService);
+  private readonly transloco = inject(TranslocoService);
   //Listado de usuarios
   users = signal<User[]>([]);
   //Filtro de busqueda
@@ -63,7 +66,7 @@ export class UserAdminList {
         console.log('Users loaded:', response.data);
       },
       error: () => {
-        this.error.set('Users cannot be loaded.');
+        this.error.set(this.transloco.translate('user.list.errors.load'));
         this.loading.set(false);
       },
     });
@@ -103,7 +106,7 @@ export class UserAdminList {
         this.ngOnInit();
       },
       error: () => {
-        this.error.set('Users cannot be loaded.');
+        this.error.set(this.transloco.translate('user.list.errors.load'));
         this.loading.set(false);
       },
     });

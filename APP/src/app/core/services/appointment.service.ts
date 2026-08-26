@@ -4,27 +4,7 @@ import { inject, Injectable } from '@angular/core';
 import { environment } from '../../../environments/environment.development';
 import { Observable } from 'rxjs';
 import { ApiPaginatedResponse, ApiResponse } from '../models/api-response.model';
-import { Appointment, AppointmentCreateDto, AppointmentUpdateDto } from '../models/appointment.model';
-
-export interface AppointmentStatusHistory {
-  id: number;
-  idAppointment: number;
-  previousStatus: string | null;
-  newStatus: string;
-  comment?: string;
-  changedAt: string;
-}
-
-export interface AppointmentListResponse {
-  success: boolean;
-  meta: {
-    page: number;
-    limit: number;
-    total: number;
-    pages: number;
-  };
-  data: Appointment[];
-}
+import { Appointment, AppointmentCreateDto, AppointmentUpdateDto, AppointmentListResponse } from '../models/appointment.model';
 
 @Injectable({ providedIn: 'root' })
 export class AppointmentService {

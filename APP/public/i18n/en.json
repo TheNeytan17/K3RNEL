@@ -10,7 +10,12 @@
     "categories": "CATEGORIES",
     "specialties": "SPECIALTIES",
     "services": "SERVICES",
-    "reports": "REPORTS"
+    "reports": "REPORTS",
+    "myReports": "REPORT",
+    "cyberware": "CYBERWARE",
+    "brandSubtitle": "// AUGMENTATION MARKETPLACE",
+    "sysOnline": "SYS_ONLINE",
+    "userMenuAria": "User menu"
   },
   "actions": {
     "back": "Go back",
@@ -23,18 +28,251 @@
       "createError": "Could not register the service. Please try again."
     }
   },
+  "common": {
+    "pagination": {
+      "prev": "‹ Prev",
+      "next": "Next ›"
+    },
+    "error": {
+      "retry": "Retry Connection",
+      "connectionFailed": "Connection failed"
+    },
+    "loading": {
+      "retrievingNodes": "RETRIEVING NODE DATA...",
+      "spinnerAria": "Loading..."
+    },
+    "filter": {
+      "searchNode": "// SEARCH_NODE",
+      "searchByName": "Search by name",
+      "state": "// FILTER_STATE",
+      "clear": "⌫ Clear",
+      "clearAll": "⌫ CLEAR FILTERS"
+    },
+    "state": {
+      "all": "All states",
+      "active": "Active",
+      "inactive": "Inactive",
+      "online": "ONLINE",
+      "disabled": "DISABLED",
+      "nodeOnline": "NODE ONLINE",
+      "nodeDisabled": "NODE DISABLED"
+    },
+    "empty": {
+      "noNodesMatch": "NO NODES MATCH QUERY",
+      "adjustFilters": "Adjust filters or clear the search to scan the full network."
+    },
+    "uplinkActive": "UPLINK ACTIVE",
+    "registryNodesDescription": "Registered nodes in the K3RNEL augmentation network. Manage access, roles, and connection status.",
+    "nodesFound": "NODES FOUND",
+    "label": {
+      "status": "STATUS"
+    },
+    "action": {
+      "viewNode": "VIEW NODE ↗",
+      "disableUser": "Disable user",
+      "enableUser": "Enable user",
+      "disableNode": "Disable Node",
+      "enableNode": "Enable Node",
+      "editProfile": "Edit Profile"
+    },
+    "admin": {
+      "actionsTitle": "Administrator Actions"
+    },
+    "footer": {
+      "connectionSecure": "Connection Secure"
+    }
+  },
+  "category": {
+    "list": {
+      "breadcrumb": {
+        "database": "DATABASE",
+        "active": "CATEGORIES"
+      },
+      "headline": {
+        "part1": "CATEGORY",
+        "part2": "MANAGEMENT"
+      },
+      "errors": {
+        "load": "The categories could not be loaded."
+      }
+    },
+    "detail": {
+      "backToCategories": "Back To Categories",
+      "loading": "Retrieving category file...",
+      "breadcrumb": {
+        "database": "Database",
+        "active": "Categories",
+        "profile": "Category Profile"
+      },
+      "labels": {
+        "categoryId": "Category ID"
+      },
+      "adminActionsDesc": "Edit category details, toggle its active state, or permanently delete it from the database.",
+      "actions": {
+        "edit": "Edit Category"
+      },
+      "footer": {
+        "database": "Category Database // Node {{id}}"
+      },
+      "error": {
+        "accessDenied": "Category Access Denied",
+        "invalidId": "The category ID is not valid.",
+        "loadFailed": "The category could not be loaded.",
+        "toggleFailed": "The category state could not be toggled."
+      }
+    }
+  },
+  "specialty": {
+    "list": {
+      "breadcrumb": {
+        "database": "DATABASE",
+        "active": "SPECIALTIES"
+      },
+      "headline": {
+        "part1": "SPECIALTY",
+        "part2": "MANAGEMENT"
+      },
+      "errors": {
+        "load": "The specialties could not be loaded."
+      }
+    }
+  },
+  "user": {
+    "roles": {
+      "ADMIN": "ADMIN",
+      "PROFESSIONAL": "PROFESSIONAL",
+      "USER": "USER"
+    },
+    "list": {
+      "breadcrumb": {
+        "database": "DATABASE",
+        "active": "USERS"
+      },
+      "headline": {
+        "part1": "USER",
+        "part2": "REGISTRY"
+      },
+      "filters": {
+        "roleLabel": "// FILTER_ROLE",
+        "allRoles": "All roles"
+      },
+      "errors": {
+        "load": "The users could not be loaded."
+      }
+    },
+    "detail": {
+      "backToRegistry": "Back To User Registry",
+      "loading": "Retrieving personnel file...",
+      "breadcrumb": {
+        "database": "Database",
+        "active": "Users",
+        "profile": "Personnel Profile"
+      },
+      "labels": {
+        "userId": "User ID"
+      },
+      "tags": {
+        "verified": "✓ Verified",
+        "secure": "Secure",
+        "experimental": "Experimental",
+        "live": "Live"
+      },
+      "fields": {
+        "phone": "Phone Number",
+        "accountStatus": "Account Status",
+        "role": "Role",
+        "accessLevel": "Access Level",
+        "identifier": "User Identifier",
+        "encryption": "Encryption"
+      },
+      "sections": {
+        "systemLog": "System Log",
+        "augmentations": "Active Augmentations",
+        "security": "Security",
+        "statistics": "Statistics",
+        "activity": "Recent Activity"
+      },
+      "log": {
+        "authCompleted": "User authentication completed.",
+        "neuralSynced": "Neural profile synchronized.",
+        "permissionsValidated": "Access permissions validated.",
+        "implantSyncPending": "Implant sync pending...",
+        "node": "Node:",
+        "roleClearance": "Role clearance:"
+      },
+      "augmentationsEmptyTitle": "No Cyberware Registered",
+      "augmentationsEmptyDesc": "This panel will display installed implants once the Cyberware module is connected to this node.",
+      "metrics": {
+        "trust": "Network Trust",
+        "completion": "Profile Completion",
+        "security": "Security Score"
+      },
+      "activity": {
+        "profileLoaded": "User profile loaded.",
+        "authVerified": "Authentication verified.",
+        "dbSynced": "Database synchronized.",
+        "auditCompleted": "Security audit completed."
+      },
+      "time": {
+        "justNow": "JUST NOW",
+        "minsAgo": "{{n}} MIN AGO",
+        "today": "TODAY"
+      },
+      "adminActionsDesc": "Modify the user profile, suspend the account, or change access privileges. All actions are logged and audited.",
+      "footer": {
+        "database": "Personnel Database // Node {{id}}"
+      },
+      "error": {
+        "accessDenied": "File Access Denied",
+        "invalidId": "The user ID is not valid.",
+        "loadFailed": "The user could not be loaded.",
+        "toggleFailed": "The user state could not be toggled."
+      }
+    }
+  },
   "pageTitles": {
     "home": "K3RNEL",
-    "users": "K3RNEL - Users",
-    "services": "K3RNEL - Services",
-    "serviceForm": "K3RNEL - Service Form",
-    "appointments": "K3RNEL - Appointments"
+    "userList": "K3RNEL - Users",
+    "userDetail": "K3RNEL - User Details",
+    "categoryList": "K3RNEL - Categories",
+    "categoryDetail": "K3RNEL - Category Details",
+    "specialtyList": "K3RNEL - Specialties",
+    "serviceList": "K3RNEL - Services",
+    "serviceCreate": "K3RNEL - Service Form",
+    "serviceDetail": "K3RNEL - Service Details",
+    "serviceUpdate": "K3RNEL - Edit Service",
+    "professionalList": "K3RNEL - Professional Profiles",
+    "professionalAgenda": "K3RNEL - Professional Agenda",
+    "professionalReport": "K3RNEL - My Report",
+    "professionalCreate": "K3RNEL - Professional Profile Form",
+    "professionalUpdate": "K3RNEL - Edit Professional Profile",
+    "professionalDetail": "K3RNEL - Professional Profile Details",
+    "appointmentList": "K3RNEL - Appointments",
+    "appointmentCreate": "K3RNEL - Create Appointment",
+    "appointmentHistory": "K3RNEL - My History",
+    "adminAgenda": "K3RNEL - Admin Agenda",
+    "appointmentDetailUser": "K3RNEL - My Appointment Details",
+    "appointmentDetail": "K3RNEL - Appointment Details",
+    "login": "K3RNEL - Login",
+    "register": "K3RNEL - Register",
+    "perfil": "K3RNEL - Profile",
+    "unauthorized": "K3RNEL - No Authorization",
+    "reports": "K3RNEL - Reports",
+    "cyberwareSystem": "K3RNEL - Cyberware System",
+    "implantList": "K3RNEL - Implants"
   },
   "header": {
     "profile": {
+      "menuAria": "Profile menu",
+      "fallbackName": "Operator",
       "show": "Show Profile ↗",
       "settings": "Settings ↗",
-      "logout": "Logout"
+      "logout": "Logout",
+      "roles": {
+        "admin": "Admin",
+        "professional": "Professional",
+        "client": "Client"
+      }
     }
   },
   "footer": {
@@ -84,14 +322,63 @@
       "node": "NODE: CR-07",
       "latency": "LATENCY: 4ms",
       "encryption": "ENC: AES-512 ●"
-    }
+    },
+    "legal": "© {{year}} K3RNEL SYSTEMS. ALL AUGMENTATIONS RESERVED."
   },
   "service": {
     "form": {
-      "...": "...ya existente..."
+      "crumb": "Service Registry",
+      "crumbEdit": "Edit Service",
+      "crumbCreate": "Create Service",
+      "statusEdit": "Patching Record",
+      "statusCreate": "Awaiting Input",
+      "titleEdit": "Update Service",
+      "titleCreate": "Create Service",
+      "descEdit": "Modify an existing professional service in the K3RNEL network.",
+      "descCreate": "Register a new service available for augmentation operators.",
+      "sectionConfig": "Service Configuration",
+      "specialtiesRequired": "Select at least one specialty",
+      "specialtyFallback": "Specialty #{{id}}",
+      "fields": {
+        "professional": "Assigned Professional",
+        "name": "Service Name",
+        "description": "Description",
+        "basePrice": "Base Price",
+        "duration": "Estimated Duration",
+        "durationUnit": "hour",
+        "modality": "Modality",
+        "category": "Category",
+        "addSpecialty": "Add Specialty",
+        "professionalLockedHint": "Service assigned to your own professional profile"
+      },
+      "aside": {
+        "assignedTitle": "Assigned Specialties",
+        "emptyTitle": "No Specialties Assigned",
+        "emptyDesc": "Select specialties from the dropdown to assign them to this service.",
+        "removeTitle": "Remove specialty",
+        "clearAll": "✕ Clear all specialties"
+      },
+      "info": {
+        "text": "Specialties define the operator skills required for this service. They are used by clients to filter and discover services."
+      },
+      "actions": {
+        "fieldsRequired": "// All fields marked are required.",
+        "validateNote": "Validate before submitting.",
+        "cancel": "Cancel",
+        "updating": "Updating...",
+        "creating": "Creating...",
+        "update": "Update Service ↗",
+        "create": "Create Service ↗"
+      }
     },
-    "errors": {
-      "...": "...ya existente..."
+    "create": {
+      "loading": "Loading form data...",
+      "loadError": "Could not load the form data"
+    },
+    "update": {
+      "loading": "Loading...",
+      "saveFailed": "Could not save the service data",
+      "notOwner": "You do not have permission to edit this service"
     },
     "list": {
       "breadcrumb": {
@@ -122,7 +409,8 @@
       "loading": "Scanning service matrix...",
       "error": {
         "title": "Network Connection Failed",
-        "retry": "Retry Connection"
+        "retry": "Retry Connection",
+        "loadFailed": "The services could not be loaded."
       },
       "empty": {
         "title": "No Services Match Query",
@@ -177,6 +465,11 @@
         "connectionSecure": "Connection Secure",
         "nodeDisconnected": "Node Disconnected",
         "serviceDb": "Service DB // ID-{{id}}"
+      },
+      "error": {
+        "invalidId": "The service ID is not valid.",
+        "loadFailed": "The service could not be loaded.",
+        "toggleFailed": "The service state could not be updated."
       }
     }
   },
@@ -205,6 +498,9 @@
       },
       "system": {
         "stable": "STABLE"
+      },
+      "error": {
+        "generic": "Could not sign in."
       }
     },
     "register": {
@@ -222,11 +518,27 @@
       },
       "password": {
         "label": "PASSWORD",
+        "show": "Show password",
+        "hide": "Hide password",
         "encrypted_channel": "SYS.ENROLL — ENCRYPTED CHANNEL ACTIVE"
       },
       "confirmPassword": {
         "label": "CONFIRM PASSWORD",
+        "show": "Show password",
+        "hide": "Hide password",
         "mismatch": "Passwords do not match."
+      },
+      "validations": {
+        "fullNameRequired": "Full name is required.",
+        "fullNameMinLength": "Name must be at least 3 characters long.",
+        "fullNameMaxLength": "Name cannot exceed 120 characters.",
+        "phoneRequired": "Phone number is required.",
+        "phoneMinLength": "Phone number must be at least 8 characters long.",
+        "passwordMaxLength": "Password cannot exceed 255 characters.",
+        "confirmPasswordRequired": "You must confirm the password."
+      },
+      "error": {
+        "generic": "Could not complete registration."
       },
       "submit": {
         "registering": "REGISTERING...",
@@ -252,6 +564,22 @@
     }
   },
   "validation": {
+    "required": "This field is required.",
+    "minLength": "Must be at least {{n}} characters long.",
+    "maxLength": "Cannot exceed {{n}} characters.",
+    "minWords": "The description must contain at least {{n}} words.",
+    "integer": "Must be an integer.",
+    "positive": "Must be greater than 0.",
+    "notNegative": "Cannot be negative.",
+    "patternText": "Can only contain letters, numbers, spaces and basic punctuation.",
+    "patternLettersOnly": "Can only contain letters and spaces.",
+    "phoneFormat": "Must be a valid Costa Rican phone number (8 digits).",
+    "mode": "Must be PRESENTIAL, VIRTUAL or HYBRID.",
+    "noAllCaps": "Do not write the entire text in capital letters.",
+    "pastDate": "Cannot be a date in the past.",
+    "hourlyRateMax": "Cannot exceed ₡100,000.",
+    "hourRange": "Hour must be between 0 and 24.",
+    "endAfterStart": "End time must be after the start time.",
     "email": {
       "required": "Email is required.",
       "invalid": "Please enter a valid email address."
@@ -265,6 +593,11 @@
     "breadcrumb": {
       "operator": "OPERATOR",
       "profile": "PROFILE"
+    },
+    "roles": {
+      "admin": "Administrator",
+      "client": "Client",
+      "fallback": "User"
     },
     "status": {
       "active": "SESSION ACTIVE"
@@ -292,7 +625,260 @@
       "action": "Go to login"
     }
   },
+  "professional": {
+    "form": {
+      "crumbRegistry": "PROFESSIONAL_REGISTRY",
+      "crumbEdit": "EDIT_NODE",
+      "crumbCreate": "CREATE_NODE",
+      "statusEdit": "PATCHING RECORD",
+      "statusCreate": "AWAITING INPUT",
+      "titleEdit": "Update Professional",
+      "titleCreate": "Create Professional",
+      "descEdit": "Modify the parameters of an existing professional node in the network.",
+      "descCreate": "Register a new professional operator into the network.",
+      "sectionIdentity": "Identity Core",
+      "sectionConfig": "Professional Configuration",
+      "sectionImage": "Profile Image",
+      "fields": {
+        "fullName": "Full Name",
+        "email": "Email",
+        "phone": "Phone",
+        "password": "Password",
+        "title": "Professional Title",
+        "description": "Description",
+        "yearsExperience": "Years Experience",
+        "modality": "Modality",
+        "baseRate": "Base Rate",
+        "available": "Available for appointments"
+      },
+      "location": {
+        "coordinates": "Location Coordinates",
+        "province": "Province",
+        "canton": "Canton",
+        "district": "District",
+        "error": "No address selected.",
+        "finalAddress": "Final Address",
+        "empty": "No address selected yet"
+      },
+      "image": {
+        "upload": "Upload Image",
+        "uploadError": "The image could not be uploaded."
+      },
+      "actions": {
+        "cancel": "Cancel",
+        "uploading": "Uploading Image...",
+        "updating": "Updating...",
+        "creating": "Creating...",
+        "update": "Update Professional",
+        "create": "Create Professional"
+      }
+    },
+    "create": {
+      "loading": "Loading form data...",
+      "submitError": "Could not register the professional profile. Please try again."
+    },
+    "update": {
+      "loading": "Loading professional profile information...",
+      "invalidId": "The professional profile ID is not valid",
+      "loadError": "Could not load the profile information",
+      "saveFailed": "The professional profile could not be updated"
+    },
+    "list": {
+      "breadcrumb": {
+        "network": "Network",
+        "active": "Operators"
+      },
+      "headline": {
+        "part1": "OPERATOR",
+        "part2": "REGISTRY"
+      },
+      "description": "Certified augmentation operators available in the K3RNEL network. Browse by specialty, modality, and availability status.",
+      "countLabel": "Operators Found",
+      "addOperator": "+ Add Operator",
+      "filters": {
+        "searchLabel": "// Search_Operator",
+        "searchPlaceholder": "Operator name...",
+        "availabilityLabel": "// Filter_Availability",
+        "allOperators": "All operators",
+        "available": "Available",
+        "unavailable": "Unavailable"
+      },
+      "loading": "Scanning operator network...",
+      "empty": {
+        "title": "No Operators Match Query"
+      },
+      "card": {
+        "modality": "Modality",
+        "rateLabel": "Rate / hr",
+        "experience": "Experience",
+        "years": "{{n}} YRS",
+        "available": "AVAILABLE",
+        "unavailable": "UNAVAILABLE",
+        "viewProfile": "View Profile ↗",
+        "markAvailable": "Mark as available",
+        "markUnavailable": "Mark as unavailable"
+      },
+      "errors": {
+        "load": "The professional profiles could not be loaded."
+      }
+    },
+    "detail": {
+      "backToRegistry": "Back To Professional Registry",
+      "loading": "Loading professional profile...",
+      "breadcrumb": {
+        "registry": "Professional Registry",
+        "profile": "Profile"
+      },
+      "status": {
+        "available": "AVAILABLE",
+        "offline": "OFFLINE"
+      },
+      "badge": {
+        "yearsExp": "{{n}} YEARS EXP",
+        "specialty": "{{count}} SPECIALTY",
+        "specialties": "{{count}} SPECIALTIES"
+      },
+      "sections": {
+        "description": "Professional Description",
+        "specialtiesMatrix": "Specialties Matrix",
+        "configuration": "Service Configuration",
+        "identity": "User Identity",
+        "stats": "Professional Stats"
+      },
+      "fields": {
+        "title": "Title",
+        "hourlyRate": "Hourly Rate",
+        "location": "Location",
+        "mode": "Operation Mode",
+        "email": "EMAIL",
+        "phone": "PHONE"
+      },
+      "statsLabels": {
+        "experience": "EXPERIENCE",
+        "specialties": "SPECIALTIES"
+      },
+      "specialtiesEmpty": "No specialties registered for this node.",
+      "adminActionsDesc": "Modify the professional profile, suspend the account, or change access privileges. All actions are logged and audited.",
+      "footer": {
+        "node": "K3RNEL OS // PROFESSIONAL NODE {{id}}"
+      },
+      "error": {
+        "accessDenied": "PROFILE ACCESS DENIED",
+        "invalidId": "The professional profile ID is not valid.",
+        "loadFailed": "The professional profile could not be loaded.",
+        "toggleFailed": "The professional profile state could not be toggled."
+      }
+    }
+  },
   "appointment": {
+    "form": {
+      "crumb": "Appointment Registry",
+      "crumbEdit": "Edit Appointment",
+      "crumbCreate": "Book Appointment",
+      "statusEdit": "Updating Session",
+      "statusCreate": "Awaiting Booking",
+      "titleEdit": "Update Appointment",
+      "titleCreate": "Schedule Appointment",
+      "descEdit": "Modify an existing appointment slot in the K3RNEL network.",
+      "descCreate": "Schedule a new service session with an assigned professional.",
+      "sectionParameters": "Session Parameters",
+      "sectionOverview": "Session Overview",
+      "liveData": "LIVE DATA",
+      "fields": {
+        "service": "Select Service",
+        "selectFirst": "Select a service first",
+        "professionalAuto": "Assigned Professional (Auto-Selected)",
+        "modalityAuto": "Modality (Auto-Selected)",
+        "date": "Appointment Date",
+        "startTime": "Start Time (24h)",
+        "endTime": "End Time (Auto-Calculated)",
+        "notes": "Client Notes / Remarks"
+      },
+      "hints": {
+        "autoProfessional": "★ Automatically loaded from selected service configuration",
+        "autoMode": "★ Loaded from service mode",
+        "endTime": "★ Calculated (+{{hours}}h duration)"
+      },
+      "overview": {
+        "noServiceTitle": "No Service Selected",
+        "noServiceDesc": "Select a service from the form to load auto-assigned professional and modality details.",
+        "serviceLabel": "// Service",
+        "professionalLabel": "// Assigned Professional",
+        "scheduleLabel": "// Schedule",
+        "modeLabel": "// Mode",
+        "implantsLabel": "// Implants",
+        "servicePriceLabel": "// Service Price",
+        "implantsPriceLabel": "// Implants Subtotal",
+        "totalLabel": "// Total",
+        "priceLabel": "// Base Price"
+      },
+      "info": {
+        "label": "// K3RNEL SCHEDULER",
+        "text": "Professional assignment and session modality are directly driven by the selected service parameters."
+      },
+      "actions": {
+        "fieldsRequired": "// All fields marked are required.",
+        "verifyNote": "Verify operator slot before booking.",
+        "cancel": "Cancel",
+        "updating": "Updating...",
+        "booking": "Booking...",
+        "update": "Update Appointment ↗",
+        "create": "Book Appointment ↗"
+      },
+      "implants": {
+        "title": "Selected implants",
+        "remove": "Remove {{name}}"
+      }
+    },
+    "create": {
+      "loading": "Loading form data...",
+      "loadError": "Could not load the form data",
+      "submitError": "Could not register the appointment. Please try again.",
+      "hudTag": "Create appointment"
+    },
+    "listAdmin": {
+      "breadcrumb": {
+        "network": "Network",
+        "active": "Appointments"
+      },
+      "syncActive": "Schedule Sync Active",
+      "headline": {
+        "part1": "APPOINTMENTS",
+        "part2": "LIST"
+      },
+      "description": "Scheduled cybernetic sessions and neural consults across the K3RNEL network. Filter by professional, status, and target date.",
+      "countLabel": "Appointments Found",
+      "add": "+ Add Appointment",
+      "filters": {
+        "professionalLabel": "// Filter_Professional",
+        "allProfessionals": "All professionals",
+        "statusLabel": "// Filter_Status",
+        "allStatuses": "All statuses",
+        "fromDate": "// From_Date",
+        "toDate": "// To_Date"
+      },
+      "loading": "Scanning appointment schedule...",
+      "empty": {
+        "title": "No Appointments Match Query",
+        "desc": "Adjust filters or clear parameters to scan full schedule."
+      },
+      "card": {
+        "operator": "Operator:",
+        "professionalFallback": "Prof. #{{id}}",
+        "service": "Service",
+        "serviceFallback": "Service #{{id}}",
+        "date": "Date",
+        "time": "Time",
+        "viewRecord": "View Record ↗"
+      },
+      "pagination": {
+        "pageOf": "Page {{current}} of {{total}}",
+        "total": "Total: {{n}}"
+      },
+      "errors": {
+        "connection": "Error connecting to the network"
+      }
+    },
     "agenda": {
       "breadcrumb": {
         "active": "AGENDA"
@@ -476,6 +1062,104 @@
         "toastOk": "Review posted successfully",
         "errorSend": "Your review could not be posted"
       }
+    },
+    "detail": {
+      "breadcrumb": {
+        "appointments": "Appointments"
+      },
+      "record": "Record #{{id}}",
+      "headline": {
+        "part1": "NEURAL_CONSULT",
+        "part2": "DETAIL"
+      },
+      "description": "Cybernetic appointment record: client requirements, service parameters, and hardware list.",
+      "price": {
+        "label": "Total Session Cost"
+      },
+      "loading": "Retrieving neural appointment matrix...",
+      "status": {
+        "unknown": "UNKNOWN"
+      },
+      "labels": {
+        "sessionDate": "// Session_Date",
+        "timeWindow": "// Time_Window",
+        "modality": "// Modality",
+        "status": "// Status"
+      },
+      "section": {
+        "clientProfile": "// Client_Profile",
+        "operatorProfile": "// Operator_Profile",
+        "targetService": "// Target_Service",
+        "sessionNotes": "// Session_Notes & User_Query",
+        "requiredImplants": "// Required_Cyberware_Implants",
+        "clientReview": "// Client_Review",
+        "statusHistory": "// Status_History_Log"
+      },
+      "tag": {
+        "available": "Available",
+        "assigned": "Assigned"
+      },
+      "service": {
+        "baseTag": "Base: ₡ {{price}}"
+      },
+      "professional": {
+        "experience": "{{count}} Yrs Experience"
+      },
+      "meta": {
+        "modality": "Service Modality"
+      },
+      "comments": {
+        "userInquiry": "User Inquiry / Symptoms:",
+        "noUserComment": "No user comments registered for this session.",
+        "operatorNotes": "Operator Observations:",
+        "pendingOperatorNotes": "Pending operator assessment and notes."
+      },
+      "implants": {
+        "unitsAssigned": "{{count}} Units Assigned",
+        "empty": "No additional hardware implants configured for this procedure.",
+        "unitPrice": "Unit Price"
+      },
+      "review": {
+        "ratingAria": "Rating: {{rating}} of 5",
+        "empty": "This completed session has not received a client review yet."
+      },
+      "history": {
+        "eventsCount": "{{count}} Events Recorded",
+        "empty": "No status transitions have been recorded for this appointment.",
+        "by": "by",
+        "system": "System"
+      },
+      "error": {
+        "title": "Access Protocol Denied",
+        "returnToList": "Return to List",
+        "invalidId": "The appointment ID is not valid.",
+        "loadFailed": "The appointment could not be loaded."
+      }
+    },
+    "detailUser": {
+      "notOwner": "You are not allowed to view this appointment.",
+      "headline": {
+        "part1": "MY_SESSION",
+        "part2": "DETAIL"
+      },
+      "description": "Your cybernetic appointment record: service parameters, operator notes, hardware list, and your own review.",
+      "error": {
+        "returnToHistory": "Return to History"
+      },
+      "review": {
+        "tag": "Session completed",
+        "formIntro": "Rate the service you received. Your feedback helps us improve.",
+        "starsAria": "Rating from 1 to 5 stars",
+        "starAria": "Rate {{n}} out of 5 stars",
+        "noComment": "This review does not include a written comment.",
+        "commentLabel": "// Comment (optional)",
+        "commentPlaceholder": "Write your comment...",
+        "send": "POST REVIEW",
+        "sending": "POSTING...",
+        "ratingRequired": "You must select a rating before posting.",
+        "toastOk": "Review posted successfully",
+        "errorSend": "Your review could not be posted"
+      }
     }
   },
   "report": {
@@ -548,8 +1232,272 @@
       },
       "export": {
         "pdf": "Export PDF",
-        "generated": "Generado"
+        "generated": "Generated"
       }
+    },
+    "professional": {
+      "breadcrumb": {
+        "role": "PROFESSIONAL",
+        "active": "MY REPORT"
+      },
+      "headline": "MY_APPOINTMENT_REPORT",
+      "description": "Your appointment performance for the selected period. Data belongs exclusively to your professional profile.",
+      "countLabel": "TOTAL APPOINTMENTS",
+      "completionRate": "Completion rate",
+      "income": {
+        "label": "ESTIMATED INCOME",
+        "hint": "Sum of your completed appointments in the period"
+      },
+      "chart": {
+        "title": "Distribution by Status"
+      },
+      "error": {
+        "title": "COULD NOT LOAD",
+        "loadFailed": "Your report could not be loaded. Please try again."
+      },
+      "empty": {
+        "title": "NO APPOINTMENTS IN THIS PERIOD",
+        "msg": "You have no appointments recorded with the current filters."
+      }
+    }
+  },
+  "cyberware": {
+    "system": {
+      "breadcrumb": {
+        "base": "K3RNEL",
+        "active": "CYBERWARE SYSTEM"
+      },
+      "headline": "CYBERWARE SYSTEM",
+      "description": "Browse available implants organized by body part, choose what to install, and book your installation appointment.",
+      "countLabel": "IMPLANTS AVAILABLE",
+      "skeleton": {
+        "groupLabel": "Choose a body part to filter implants",
+        "hotspotAria": "{{name}} — {{count}} implants available"
+      },
+      "meta": {
+        "count": "{{shown}} options · {{total}} in catalog",
+        "selection": "{{count}}/{{total}} assigned"
+      },
+      "loading": {
+        "ariaLabel": "Loading catalog"
+      },
+      "error": {
+        "title": "Error",
+        "retry": "Retry",
+        "loadFailed": "Failed to load implants"
+      },
+      "sectionTitle": "AVAILABLE IMPLANTS",
+      "imageAlt": "Implant image {{name}}",
+      "detail": {
+        "previewTag": "INSTALLATION PREVIEW",
+        "hint": "Select an implant from the catalog to review its installation profile and book your appointment.",
+        "bodyPartLabel": "BODY REGION",
+        "categoryLabel": "CATEGORY",
+        "priceLabel": "ESTIMATED COST",
+        "book": "BOOK INSTALLATION",
+        "close": "CLOSE"
+      }
+    }
+  },
+  "implant": {
+    "listAdmin": {
+      "breadcrumb": {
+        "database": "DATABASE",
+        "active": "IMPLANTS"
+      },
+      "headline": {
+        "part1": "REGISTRY_OF_",
+        "part2": "IMPLANTS"
+      },
+      "description": "Implants registered in K3RNEL's augmentation catalog. Manage their availability and state across the network.",
+      "fields": {
+        "category": "CATEGORY",
+        "bodyPart": "BODY REGION"
+      },
+      "imageAlt": "Implant image {{name}}",
+      "filters": {
+        "bodyRegionLabel": "BODY REGION",
+        "allBodyRegions": "All regions"
+      },
+      "pagination": {
+        "navAria": "Implant registry pagination",
+        "pageOf": "Page {{current}} of {{total}}",
+        "total": "Total: {{n}}",
+        "goToPage": "Go to page {{n}}"
+      },
+      "errors": {
+        "load": "Failed to load implants.",
+        "toggleFailed": "Failed to change the implant state."
+      },
+      "confirm": {
+        "warnTag": "CONFIRMATION",
+        "ariaLabel": "Confirm implant state change",
+        "title": {
+          "deactivate": "DEACTIVATE IMPLANT",
+          "reactivate": "REACTIVATE IMPLANT"
+        },
+        "question": {
+          "deactivate": "Are you sure you want to DEACTIVATE this implant? It will no longer be available in the public catalog.",
+          "reactivate": "Are you sure you want to REACTIVATE this implant? It will become available in the public catalog again."
+        },
+        "keep": "NO, GO BACK",
+        "yes": {
+          "deactivate": "YES, DEACTIVATE",
+          "reactivate": "YES, REACTIVATE"
+        },
+        "toast": {
+          "deactivate": "Implant deactivated successfully",
+          "reactivate": "Implant reactivated successfully"
+        }
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "<INIT_AUGMENTATION_SEQUENCE>",
+      "headline": {
+        "upgrade": "UPGRADE.",
+        "augment": "AUGMENT.",
+        "transcend": "TRANSCEND."
+      },
+      "sub": "K3RNEL IS THE BLACK MARKET'S MOST TRUSTED AUGMENTATION PLATFORM. CONNECT WITH CERTIFIED OPERATORS. CHOOSE YOUR IMPLANTS. BECOME SOMETHING ELSE.",
+      "ctaBook": "BOOK AN OPERATOR ↗",
+      "ctaBrowse": "BROWSE IMPLANTS",
+      "stats": {
+        "operatorsOnline": "OPERATORS ONLINE",
+        "augmentationsToday": "AUGMENTATIONS TODAY",
+        "survivalRate": "SURVIVAL RATE"
+      },
+      "feed": {
+        "title": "// OPERATOR_FEED // LIVE",
+        "uplinkLoad": "NEURAL UPLINK LOAD",
+        "role": {
+          "neurosurgeon": "NEUROSURGEON",
+          "prosthetics": "PROSTHETICS",
+          "nanotech": "NANOTECH"
+        },
+        "item1": {
+          "category": "NEURAL AUGMENTATION"
+        },
+        "item2": {
+          "category": "BIONIC PROSTHETICS"
+        },
+        "item3": {
+          "category": "NANOTECHNOLOGY"
+        },
+        "status": {
+          "available": "AVAILABLE",
+          "offline": "OFFLINE"
+        }
+      },
+      "mobile": {
+        "eyebrow": "<INIT_AUGMENTATION>",
+        "sub": "K3RNEL // THE AUGMENTATION MARKETPLACE. BOOK CERTIFIED OPERATORS. SELECT YOUR IMPLANTS."
+      }
+    },
+    "services": {
+      "tag": "// AVAILABLE_PROCEDURES",
+      "heading": {
+        "pre": "WHAT OPERATORS ",
+        "accent": "PERFORM"
+      },
+      "viewAll": "VIEW ALL SERVICES →",
+      "card1": {
+        "title": "IMPLANT INSTALLATION",
+        "description": "AI-guided surgical procedure for any implant in the K3RNEL catalog. Includes 48h recovery protocol and neural bonding verification.",
+        "tag": "{{count}} OPERATORS"
+      },
+      "card2": {
+        "title": "FIRMWARE AUDIT",
+        "description": "Deep-scan active implant firmware. Detects corporate backdoors, data leaks, and unauthorized telemetry. Security patch included."
+      },
+      "card3": {
+        "title": "NANOBOT THERAPY",
+        "description": "RF-activated nanobot swarm for tissue repair, implant seal restoration, and bone regeneration. Neutralized automatically in 72h."
+      },
+      "card4": {
+        "title": "IMPLANT CALIBRATION",
+        "description": "Precision fine-tuning of any installed implant. Sensory thresholds, latency, signal filters, and firmware updates. Full catalog support.",
+        "tag": "1HR SESSION"
+      }
+    },
+    "implants": {
+      "tag": "// CATALOG_HIGHLIGHTS",
+      "heading": {
+        "pre": "TOP-TIER ",
+        "accent": "IMPLANTS"
+      },
+      "viewAll": "FULL CATALOG →",
+      "zone": {
+        "frontalCortex": "FRONTAL CORTEX",
+        "ocular": "OCULAR SYSTEM",
+        "arms": "ARMS",
+        "operatingSys": "OPERATING SYS"
+      },
+      "rarity": {
+        "rare": "RARE",
+        "legendary": "LEGENDARY"
+      },
+      "category": {
+        "cognitive": "COGNITIVE ENHANCEMENT",
+        "optical": "OPTICAL SYSTEM",
+        "combat": "COMBAT ENHANCEMENT"
+      },
+      "chip": {
+        "ocular": "OCULAR"
+      },
+      "items": {
+        "camilloRamManager": {
+          "name": "CAMILLO RAM MANAGER",
+          "description": "Neural RAM redistribution for simultaneous multi-task optimization."
+        },
+        "ocularSystemMk3": {
+          "name": "OCULAR SYSTEM MK3",
+          "description": "Quantum vision, 800m threat detection, AES-512 visual feed encryption."
+        },
+        "mantisBlades": {
+          "name": "MANTIS BLADES",
+          "description": "Tungsten retractable blades. 40ms deploy. Monowire edge replaceable."
+        },
+        "qiantSandevistan": {
+          "name": "QIANT SANDEVISTAN",
+          "description": "Temporal dilation OS. 5x time stretch. 8 seconds. Most coveted implant on the market."
+        }
+      }
+    },
+    "steps": {
+      "tag": "// PROTOCOL_SEQUENCE",
+      "heading": {
+        "pre": "HOW THE ",
+        "accent": "PROCESS",
+        "post": " WORKS"
+      },
+      "step1": {
+        "title": "SELECT OPERATOR",
+        "description": "Browse certified operators by specialty, modality, and availability. Check their profile and ratings."
+      },
+      "step2": {
+        "title": "CHOOSE IMPLANTS",
+        "description": "Select implants from the K3RNEL catalog. Filter by body part, category, and performance specs."
+      },
+      "step3": {
+        "title": "BOOK SESSION",
+        "description": "Schedule your appointment. Set date, time, and modality. System prevents scheduling conflicts automatically."
+      },
+      "step4": {
+        "title": "TRANSCEND",
+        "description": "Your operator accepts, performs the procedure, and you become something more. Leave a rating."
+      }
+    },
+    "cta": {
+      "tag": "// READY_TO_INITIALIZE",
+      "line1": "YOUR BODY IS ",
+      "line1Accent": "HARDWARE.",
+      "line2": "WE PROVIDE THE ",
+      "line2Accent": "UPGRADES.",
+      "sub": "JOIN 2,300+ OPERATORS AND CLIENTS ALREADY ON THE PLATFORM. NO CORPORATE RESTRICTIONS. NO WAITLISTS.",
+      "createAccount": "CREATE YOUR ACCOUNT ↗",
+      "exploreCatalog": "EXPLORE THE CATALOG"
     }
   }
 }

@@ -10,7 +10,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AuthService } from '../../../core/services/auth.service';
 import { LoginRequest } from '../../../core/models/user.model';
-import { TranslocoModule } from '@jsverse/transloco';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 @Component({
   selector: 'app-login',
@@ -33,18 +33,27 @@ export class Login {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
+  private readonly transloco = inject(TranslocoService);
 
   readonly ocultarPassword = signal(true);
   readonly enviando = signal(false);
   readonly errorServidor = signal<string | null>(null);
   readonly model = signal<LoginRequest>({ email: '', password: '' });
 
+  // Validation messages are resolved lazily at validation time so they
+  // follow the active Transloco language.
   readonly loginForm = form(this.model, (path) => {
-    required(path.email, { message: 'Email is required.' });
-    email(path.email, { message: 'Please enter a valid email address.' });
-    required(path.password, { message: 'The password is required.' });
+    required(path.email, {
+      message: () => this.transloco.translate('validation.email.required'),
+    });
+    email(path.email, {
+      message: () => this.transloco.translate('validation.email.invalid'),
+    });
+    required(path.password, {
+      message: () => this.transloco.translate('validation.password.required'),
+    });
     minLength(path.password, 6, {
-      message: 'The password must be at least 6 characters long.',
+      message: () => this.transloco.translate('validation.password.min_length'),
     });
   });
 
@@ -65,7 +74,8 @@ export class Login {
         },
         error: (err) => {
           this.errorServidor.set(
-            err.error?.message ?? 'No fue posible iniciar sesión.'
+            err.error?.message ??
+              this.transloco.translate('auth.login.error.generic')
           );
         },
       });

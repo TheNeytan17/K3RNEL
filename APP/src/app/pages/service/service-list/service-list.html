@@ -213,11 +213,13 @@
                     {{ 'service.list.card.viewService' | transloco }}
                 </a>
 
+                @if (puedeAlternarEstado(service)) {
                 <button (click)="toggleState(service.id)"
                     [title]="(service.state ? 'service.list.card.deactivateTitle' : 'service.list.card.activateTitle') | transloco"
                     class="u-btn u-btn--icon">
                     {{ service.state ? '⏸' : '▶' }}
                 </button>
+                }
             </div>
 
         </li>

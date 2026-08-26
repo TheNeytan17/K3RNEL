@@ -1,0 +1,150 @@
+<div class="cyberware-page">
+  <div class="u-page">
+
+    <!-- ── Header ─────────────────────────────────────────── -->
+    <div class="u-header">
+      <div class="u-corner u-corner--tl" aria-hidden="true"></div>
+      <div class="u-corner u-corner--br" aria-hidden="true"></div>
+      <div class="u-header__inner">
+        <div class="u-header__meta">
+          <span class="u-tag">{{ 'cyberware.system.breadcrumb.base' | transloco }}</span>
+          <span class="u-tag u-tag--sep">/</span>
+          <span class="u-tag u-tag--active">{{ 'cyberware.system.breadcrumb.active' | transloco }}</span>
+        </div>
+        <h1 class="u-headline">{{ 'cyberware.system.headline' | transloco }}<span class="u-headline__accent">_</span></h1>
+        <div class="u-header__foot">
+          <p class="u-desc">{{ 'cyberware.system.description' | transloco }}</p>
+          <div class="u-count-badge">
+            <div class="u-count-badge__num">{{ implantes().length }}</div>
+            <div class="u-count-badge__label">{{ 'cyberware.system.countLabel' | transloco }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Loading / Error states ─────────────────────────── -->
+    @if (cargando()) {
+    <div class="u-state-center">
+      <div class="u-spinner-ring" role="status"
+        [attr.aria-label]="'cyberware.system.loading.ariaLabel' | transloco">
+        <div></div>
+        <div></div>
+        <div></div>
+        <div></div>
+      </div>
+    </div>
+    } @else if (error()) {
+    <div class="u-state-error">
+      <mat-icon class="u-state-error__icon">error_outline</mat-icon>
+      <p class="u-state-error__title">{{ 'cyberware.system.error.title' | transloco }}</p>
+      <p class="u-state-error__msg">{{ error() }}</p>
+      <button type="button" class="u-btn u-btn--sm u-btn--ghost" (click)="cargar()">
+        <mat-icon>refresh</mat-icon> {{ 'cyberware.system.error.retry' | transloco }}
+      </button>
+    </div>
+    } @else {
+
+    <!-- ── Meta line ───────────────────────────────────────── -->
+    <p class="meta-line">
+      <span class="meta-line__accent">▸</span>
+      {{ 'cyberware.system.meta.count' | transloco: { shown: itemsVisibles().length, total: implantes().length } }}
+      @if (seleccionCount() > 0) {
+      <span class="meta-line__separator">·</span>
+      <span class="meta-line__selection">{{ 'cyberware.system.meta.selection' | transloco: { count: seleccionCount(), total: partes().length } }}</span>
+      }
+    </p>
+
+    <!-- ── 3-column layout: cards | hologram | detail ─────── -->
+    <div class="catalog-layout">
+
+      <!-- ── Left: implant cards ──────────────────────────── -->
+      <section class="catalog-items">
+        <h2 class="section-title" id="cw-items-title">{{ 'cyberware.system.sectionTitle' | transloco }}</h2>
+
+        <div class="items-grid" [class.items-grid--two]="grillaDosColumnas()" aria-labelledby="cw-items-title">
+          @for (item of itemsVisibles(); track item.id) {
+          <article class="implant-card card-lift"
+            [class.implant-card--selected]="itemSeleccionado()?.id === item.id"
+            tabindex="0"
+            role="radio"
+            [attr.aria-checked]="itemSeleccionado()?.id === item.id"
+            [attr.aria-label]="item.name"
+            (click)="seleccionarItem(item.id)"
+            (keydown.enter)="seleccionarItem(item.id)"
+            (keydown.space)="seleccionarItem(item.id); $event.preventDefault()">
+            @if (itemSeleccionado()?.id === item.id) {
+            <span class="implant-card__check" aria-hidden="true">
+              <mat-icon>check_circle</mat-icon>
+            </span>
+            }
+            <img class="implant-card__img" [src]="imageSvc.getImageUrl(item.image)"
+              [alt]="'cyberware.system.imageAlt' | transloco: { name: item.name }"
+              loading="lazy" width="280" height="92"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+            <!-- Fallback shown when the image is missing or fails to load (same mechanism as professional-list) -->
+            <div class="implant-card__fallback hidden" aria-hidden="true">
+              {{ item.name.charAt(0).toUpperCase() }}
+            </div>
+            <div class="implant-card__top">
+              <h3 class="implant-card__name" [attr.title]="item.name">{{ item.name }}</h3>
+              <span class="implant-card__price">$ {{ item.basePrice | number }}</span>
+            </div>
+          </article>
+          }
+        </div>
+      </section>
+
+      <!-- ── Center: body hologram (dominant) ─────────────── -->
+      <div class="catalog-center">
+        <div class="skeleton-stage">
+          <app-body-skeleton [partes]="partes()" [conteoPorParte]="conteoPorParte()"
+            [seleccionadaId]="parteSeleccionadaId()" (parteElegida)="seleccionarParte($event)" />
+        </div>
+      </div>
+
+      <!-- ── Right: detail panel for selected implant ─────── -->
+      <aside class="detail-panel" aria-live="polite">
+        @if (itemSeleccionado(); as item) {
+        <p class="u-tag detail-panel__tag">// {{ 'cyberware.system.detail.previewTag' | transloco }}</p>
+        <img class="detail-panel__img" [src]="imageSvc.getImageUrl(item.image)"
+          [alt]="'cyberware.system.imageAlt' | transloco: { name: item.name }"
+          width="332" height="180"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'" />
+        <!-- Fallback shown when the image is missing or fails to load (same mechanism as professional-list) -->
+        <div class="detail-panel__img-fallback hidden" aria-hidden="true">
+          {{ item.name.charAt(0).toUpperCase() }}
+        </div>
+        <h3 class="detail-panel__name">{{ item.name }}</h3>
+        <p class="detail-panel__desc">{{ item.description }}</p>
+
+        <dl class="detail-panel__specs">
+          <div class="detail-panel__row">
+            <dt>{{ 'cyberware.system.detail.bodyPartLabel' | transloco }}</dt>
+            <dd>{{ item.bodyPart.name }}</dd>
+          </div>
+          <div class="detail-panel__row">
+            <dt>{{ 'cyberware.system.detail.categoryLabel' | transloco }}</dt>
+            <dd>{{ item.category.name }}</dd>
+          </div>
+          <div class="detail-panel__row">
+            <dt>{{ 'cyberware.system.detail.priceLabel' | transloco }}</dt>
+            <dd class="detail-panel__price">$ {{ item.basePrice | number }}</dd>
+          </div>
+        </dl>
+
+        <a [routerLink]="['/appointment/create']" [queryParams]="implantsQuery()" class="u-btn u-btn--primary">
+          {{ 'cyberware.system.detail.book' | transloco }} ↗
+        </a>
+        <button type="button" class="u-btn u-btn--ghost u-btn--sm detail-panel__close" (click)="quitarSeleccion()">
+          {{ 'cyberware.system.detail.close' | transloco }}
+        </button>
+        } @else {
+        <p class="u-tag detail-panel__tag">// {{ 'cyberware.system.detail.previewTag' | transloco }}</p>
+        <p class="detail-panel__hint">{{ 'cyberware.system.detail.hint' | transloco }}</p>
+        }
+      </aside>
+
+    </div>
+    }
+  </div>
+</div>

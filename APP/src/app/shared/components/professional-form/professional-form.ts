@@ -39,7 +39,9 @@ import { User } from '../../../core/models/user.model'
 import { ImageService } from '../../../core/services/image.service'
 import { ProfessionalProfileService } from '../../../core/services/professionalProfile.service'
 import { MODE } from '../../../core/models/mode.model'
-import { LocationService, LocationOption } from '../../../core/services/location.service'
+import { LocationService } from '../../../core/services/location.service'
+import { LocationOption } from '../../../core/models/location.model'
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 
 @Component({
   selector: 'app-professional-form',
@@ -55,6 +57,7 @@ import { LocationService, LocationOption } from '../../../core/services/location
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
+    TranslocoModule,
   ],
   templateUrl: './professional-form.html',
   styleUrl: './professional-form.scss',
@@ -63,6 +66,7 @@ export class ProfessionalForm {
   private readonly imageService = inject(ImageService)
   private readonly locationService = inject(LocationService)
   private readonly professionalProfileService = inject(ProfessionalProfileService)
+  private readonly transloco = inject(TranslocoService)
 
   professionalProfile = input<ProfessionalProfile | null>(null)
   user = input<User | null>(null)
@@ -110,26 +114,28 @@ export class ProfessionalForm {
     }
   })
 
+  // Validation messages are resolved lazily at validation time so they
+  // follow the active Transloco language.
   professionalProfileForm = form(this.professionalProfileModel, (path) => {
     //Title
     required(path.title, {
-      message: 'The title is required'
+      message: () => this.transloco.translate('validation.required')
     })
     minLength(path.title, 3, {
-      message: 'Minimum 3 characters'
+      message: () => this.transloco.translate('validation.minLength', { n: 3 })
     })
     maxLength(path.title, 120, {
-      message: 'Maximum 120 characters'
+      message: () => this.transloco.translate('validation.maxLength', { n: 120 })
     })
     pattern(path.title, /^[a-zA-ZÁÉÍÓÚáéíóúÑñ0-9\s:'\-&.]+$/, {
-      message: 'The title can only contain letters, numbers, spaces and basic signs'
+      message: () => this.transloco.translate('validation.patternText')
     })
     validate(path.title, (ctx) => {
       const title = ctx.value().trim()
       if (title.length > 0 && title === title.toUpperCase()) {
         return {
           kind: 'nombreMayusculas',
-          message: 'No escriba todo el nombre en mayúsculas'
+          message: this.transloco.translate('validation.noAllCaps')
         }
       }
       return undefined
@@ -138,20 +144,20 @@ export class ProfessionalForm {
     if (path.description !== undefined && path.description !== null) {
       //Description
       required(path.description, {
-        message: 'The description is required'
+        message: () => this.transloco.translate('validation.required')
       })
       minLength(path.description, 20, {
-        message: 'The description must have at least 20 characters'
+        message: () => this.transloco.translate('validation.minLength', { n: 20 })
       })
       maxLength(path.description, 500, {
-        message: 'Maximum 500 characters'
+        message: () => this.transloco.translate('validation.maxLength', { n: 500 })
       })
       validate(path.description, (ctx) => {
         const description = ctx.value().trim()
         if (description.length > 0 && description.split(/\s+/).length < 5) {
           return {
             kind: 'descriptionShort',
-            message: 'The description must contain at least 5 words'
+            message: this.transloco.translate('validation.minWords', { n: 5 })
           }
         }
         return undefined
@@ -160,17 +166,17 @@ export class ProfessionalForm {
 
     //Years of Experience
     required(path.yearsOfExperience, {
-      message: 'The years of experience is required'
+      message: () => this.transloco.translate('validation.required')
     })
     min(path.yearsOfExperience, 0, {
-      message: 'The years of experience cannot be negative'
+      message: () => this.transloco.translate('validation.notNegative')
     })
     validate(path.yearsOfExperience, (ctx) => {
       const years = Number(ctx.value())
       if (!Number.isInteger(years)) {
         return {
           kind: 'yearsOfExperienceNotInteger',
-          message: 'The years of experience must be an integer'
+          message: this.transloco.translate('validation.integer')
         }
       }
       return undefined
@@ -178,7 +184,7 @@ export class ProfessionalForm {
 
     //Mode
     required(path.mode, {
-      message: 'The mode is required'
+      message: () => this.transloco.translate('validation.required')
     })
 
     validate(path.mode, (ctx) => {
@@ -186,7 +192,7 @@ export class ProfessionalForm {
       if (!{ PRESENTIAL: true, VIRTUAL: true, HYBRID: true }[mode]) {
         return {
           kind: 'modeInvalid',
-          message: 'The mode must be PRESENTIAL, VIRTUAL or HYBRID'
+          message: this.transloco.translate('validation.mode')
         }
       }
       return undefined
@@ -194,69 +200,69 @@ export class ProfessionalForm {
 
     //Address
     required(path.address, {
-      message: 'The address is required'
+      message: () => this.transloco.translate('validation.required')
     })
     minLength(path.address, 5, {
-      message: 'The address must have at least 5 characters'
+      message: () => this.transloco.translate('validation.minLength', { n: 5 })
     })
     maxLength(path.address, 200, {
-      message: 'Maximum 200 characters'
+      message: () => this.transloco.translate('validation.maxLength', { n: 200 })
     })
 
     //Name
     required(path.user.name, {
-      message: 'The name is required'
+      message: () => this.transloco.translate('validation.required')
     })
     minLength(path.user.name, 3, {
-      message: 'Minimum 3 characters'
+      message: () => this.transloco.translate('validation.minLength', { n: 3 })
     })
     maxLength(path.user.name, 100, {
-      message: 'Maximum 100 characters'
+      message: () => this.transloco.translate('validation.maxLength', { n: 100 })
     })
     pattern(path.user.name, /^[a-zA-ZÁÉÍÓÚáéíóúÑñ\s]+$/, {
-      message: 'The name can only contain letters and spaces'
+      message: () => this.transloco.translate('validation.patternLettersOnly')
     })
 
     //Email
     required(path.user.email, {
-      message: 'The email is required'
+      message: () => this.transloco.translate('validation.email.required')
     })
     pattern(path.user.email, /^[^\s@]+@[^\s@]+\.[^\s@]+$/, {
-      message: 'The email must be a valid email address'
+      message: () => this.transloco.translate('validation.email.invalid')
     })
-    
+
     //Password
     required(path.user.password, {
-      message: 'The password is required'
+      message: () => this.transloco.translate('validation.password.required')
     })
     minLength(path.user.password, 6, {
-      message: 'Minimum 6 characters'
+      message: () => this.transloco.translate('validation.password.min_length')
     })
     maxLength(path.user.password, 100, {
-      message: 'Maximum 100 characters'
+      message: () => this.transloco.translate('validation.maxLength', { n: 100 })
     })
 
     //Phone
     required(path.user.phone, {
-      message: 'The phone is required'
+      message: () => this.transloco.translate('validation.required')
     })
     pattern(path.user.phone, /^[0-9]{8}$/, {
-      message: 'The phone must be a valid Costa Rican phone number (8 digits)'
+      message: () => this.transloco.translate('validation.phoneFormat')
     })
 
     //Hourly Rate
     required(path.hourlyRate, {
-      message: 'The hourly rate is required'
+      message: () => this.transloco.translate('validation.required')
     })
     min(path.hourlyRate, 1, {
-      message: 'The hourly rate must be greater than 0'
+      message: () => this.transloco.translate('validation.positive')
     })
     validate(path.hourlyRate, (ctx) => {
       const hourlyRate = Number(ctx.value())
       if (hourlyRate > 100000) {
         return {
           kind: 'hourlyRateExcessive',
-          message: 'The hourly rate cannot exceed ₡100,000'
+          message: this.transloco.translate('validation.hourlyRateMax')
         }
       }
       return undefined
@@ -264,7 +270,7 @@ export class ProfessionalForm {
 
     //Is Available
     required(path.isAvailable, {
-      message: 'The availability is required'
+      message: () => this.transloco.translate('validation.required')
     })
   })
 
@@ -448,7 +454,7 @@ export class ProfessionalForm {
         this.emitirGuardar()
       },
       error: () => {
-        alert('No se pudo subir la imagen')
+        alert(this.transloco.translate('professional.form.image.uploadError'))
       },
       complete: () => {
         this.uploadingImage.set(false)

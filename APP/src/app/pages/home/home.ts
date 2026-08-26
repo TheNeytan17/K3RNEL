@@ -2,6 +2,7 @@ import { AfterViewInit, Component, OnDestroy, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { TranslocoModule } from '@jsverse/transloco';
 interface ContentCard {
   title: string;
   description: string;
@@ -9,7 +10,7 @@ interface ContentCard {
 }
 @Component({
   selector: 'app-home',
-  imports: [MatCardModule, MatIconModule, MatButtonModule],
+  imports: [MatCardModule, MatIconModule, MatButtonModule, TranslocoModule],
   templateUrl: './home.html',
   styleUrl: './home.css',
 })

@@ -245,7 +245,8 @@ export class ClientHistoryComponent {
   }
 
   verDetalle(id: number): void {
-    void this.router.navigate(['/appointment', id]);
+    // Client-facing detail (owner-checked); /appointment/:id is ADMIN/PROFESSIONAL only.
+    void this.router.navigate(['/appointment/my', id]);
   }
 
   abrirModalCancel(cita: Appointment): void {

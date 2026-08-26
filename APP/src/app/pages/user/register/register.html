@@ -140,7 +140,9 @@
                     type="button"
                     class="auth-field__toggle"
                     (click)="ocultarPassword.update(v => !v)"
-                    [attr.aria-label]="ocultarPassword() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+                    [attr.aria-label]="ocultarPassword()
+                      ? ('auth.register.password.show' | transloco)
+                      : ('auth.register.password.hide' | transloco)"
                   >
                     <mat-icon>{{ ocultarPassword() ? 'visibility' : 'visibility_off' }}</mat-icon>
                   </button>
@@ -171,7 +173,9 @@
                     type="button"
                     class="auth-field__toggle"
                     (click)="ocultarConfirm.update(v => !v)"
-                    [attr.aria-label]="ocultarConfirm() ? 'Mostrar contraseña' : 'Ocultar contraseña'"
+                    [attr.aria-label]="ocultarConfirm()
+                      ? ('auth.register.confirmPassword.show' | transloco)
+                      : ('auth.register.confirmPassword.hide' | transloco)"
                   >
                     <mat-icon>{{ ocultarConfirm() ? 'visibility' : 'visibility_off' }}</mat-icon>
                   </button>

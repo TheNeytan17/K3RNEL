@@ -1,4 +1,4 @@
-<div class="pd-panel" role="menu" aria-label="Menú de perfil">
+<div class="pd-panel" role="menu" [attr.aria-label]="'header.profile.menuAria' | transloco">
 
   <!-- Top accent line -->
   <div class="pd-accent-line" aria-hidden="true"></div>
@@ -7,7 +7,7 @@
   <div class="pd-header">
     <div class="pd-avatar" aria-hidden="true">{{ iniciales() }}</div>
     <div class="pd-identity">
-      <div class="pd-name">{{ usuario()?.name ?? 'Operador' }}</div>
+      <div class="pd-name">{{ usuario()?.name ?? ('header.profile.fallbackName' | transloco) }}</div>
       <div class="pd-email">{{ usuario()?.email }}</div>
       <div class="pd-role-pill">◈ {{ nombreRol() }}</div>
     </div>

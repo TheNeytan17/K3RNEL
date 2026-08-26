@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -28,6 +29,7 @@ import { ProfessionalProfileService } from '../../../core/services/professionalP
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    TranslocoModule,
   ],
   templateUrl: './professional-list.html',
   styleUrl: './professional-list.scss',
@@ -35,6 +37,7 @@ import { ProfessionalProfileService } from '../../../core/services/professionalP
 
 export class ProfessionalProfileList {
   private readonly professionalProfileService = inject(ProfessionalProfileService);
+  private readonly transloco = inject(TranslocoService);
   //Listado de perfiles profesionales
   professionalProfiles = signal<ProfessionalProfile[]>([]);
   //Filtro de busqueda
@@ -64,7 +67,7 @@ export class ProfessionalProfileList {
         console.log('Professional profiles loaded:', response.data);
       },
       error: () => {
-        this.error.set('Professional profiles cannot be loaded.');
+        this.error.set(this.transloco.translate('professional.list.errors.load'));
         this.loading.set(false);
       },
     });
@@ -100,7 +103,7 @@ export class ProfessionalProfileList {
         this.ngOnInit();
       },
       error: () => {
-        this.error.set('Professional profiles cannot be loaded.');
+        this.error.set(this.transloco.translate('professional.list.errors.load'));
         this.loading.set(false);
       },
     });

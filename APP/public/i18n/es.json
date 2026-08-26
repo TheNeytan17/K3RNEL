@@ -10,7 +10,12 @@
     "categories": "CATEGORÍAS",
     "specialties": "ESPECIALIDADES",
     "services": "SERVICIOS",
-    "reports": "REPORTES"
+    "reports": "REPORTES",
+    "myReports": "REPORTE",
+    "cyberware": "CIBERWARE",
+    "brandSubtitle": "// MERCADO DE AUGMENTACIÓN",
+    "sysOnline": "SYS_EN_LINEA",
+    "userMenuAria": "Menú de usuario"
   },
   "actions": {
     "back": "Regresar",
@@ -23,18 +28,251 @@
       "createError": "No se pudo registrar el servicio. Intentalo nuevamente."
     }
   },
+  "common": {
+    "pagination": {
+      "prev": "‹ Anterior",
+      "next": "Siguiente ›"
+    },
+    "error": {
+      "retry": "Reintentar conexión",
+      "connectionFailed": "Conexión fallida"
+    },
+    "loading": {
+      "retrievingNodes": "RECUPERANDO DATOS DEL NODO...",
+      "spinnerAria": "Cargando..."
+    },
+    "filter": {
+      "searchNode": "// BUSCAR_NODO",
+      "searchByName": "Buscar por nombre",
+      "state": "// FILTRAR_ESTADO",
+      "clear": "⌫ Limpiar",
+      "clearAll": "⌫ LIMPIAR FILTROS"
+    },
+    "state": {
+      "all": "Todos los estados",
+      "active": "Activo",
+      "inactive": "Inactivo",
+      "online": "EN LÍNEA",
+      "disabled": "DESHABILITADO",
+      "nodeOnline": "NODO EN LÍNEA",
+      "nodeDisabled": "NODO DESHABILITADO"
+    },
+    "empty": {
+      "noNodesMatch": "NINGÚN NODO COINCIDE CON LA BÚSQUEDA",
+      "adjustFilters": "Ajuste los filtros o limpie la búsqueda para escanear toda la red."
+    },
+    "uplinkActive": "ENLACE ACTIVO",
+    "registryNodesDescription": "Nodos registrados en la red de augmentación de K3RNEL. Gestione accesos, roles y estado de conexión.",
+    "nodesFound": "NODOS ENCONTRADOS",
+    "label": {
+      "status": "ESTADO"
+    },
+    "action": {
+      "viewNode": "VER NODO ↗",
+      "disableUser": "Deshabilitar usuario",
+      "enableUser": "Habilitar usuario",
+      "disableNode": "Deshabilitar nodo",
+      "enableNode": "Habilitar nodo",
+      "editProfile": "Editar perfil"
+    },
+    "admin": {
+      "actionsTitle": "Acciones de administrador"
+    },
+    "footer": {
+      "connectionSecure": "Conexión segura"
+    }
+  },
+  "category": {
+    "list": {
+      "breadcrumb": {
+        "database": "BASE_DE_DATOS",
+        "active": "CATEGORÍAS"
+      },
+      "headline": {
+        "part1": "GESTIÓN_DE_",
+        "part2": "CATEGORÍAS"
+      },
+      "errors": {
+        "load": "No fue posible cargar las categorías."
+      }
+    },
+    "detail": {
+      "backToCategories": "Volver a categorías",
+      "loading": "Recuperando archivo de categoría...",
+      "breadcrumb": {
+        "database": "Base de datos",
+        "active": "Categorías",
+        "profile": "Perfil de categoría"
+      },
+      "labels": {
+        "categoryId": "ID de categoría"
+      },
+      "adminActionsDesc": "Edite los detalles de la categoría, cambie su estado activo o elimínela permanentemente de la base de datos.",
+      "actions": {
+        "edit": "Editar categoría"
+      },
+      "footer": {
+        "database": "Base de datos de categorías // Nodo {{id}}"
+      },
+      "error": {
+        "accessDenied": "Acceso a la categoría denegado",
+        "invalidId": "El identificador de la categoría no es válido.",
+        "loadFailed": "No fue posible cargar la categoría.",
+        "toggleFailed": "No fue posible cambiar el estado de la categoría."
+      }
+    }
+  },
+  "specialty": {
+    "list": {
+      "breadcrumb": {
+        "database": "BASE_DE_DATOS",
+        "active": "ESPECIALIDADES"
+      },
+      "headline": {
+        "part1": "GESTIÓN_DE_",
+        "part2": "ESPECIALIDADES"
+      },
+      "errors": {
+        "load": "No fue posible cargar las especialidades."
+      }
+    }
+  },
+  "user": {
+    "roles": {
+      "ADMIN": "ADMINISTRADOR",
+      "PROFESSIONAL": "PROFESIONAL",
+      "USER": "USUARIO"
+    },
+    "list": {
+      "breadcrumb": {
+        "database": "BASE_DE_DATOS",
+        "active": "USUARIOS"
+      },
+      "headline": {
+        "part1": "REGISTRO_DE_",
+        "part2": "USUARIOS"
+      },
+      "filters": {
+        "roleLabel": "// FILTRAR_ROL",
+        "allRoles": "Todos los roles"
+      },
+      "errors": {
+        "load": "No fue posible cargar los usuarios."
+      }
+    },
+    "detail": {
+      "backToRegistry": "Volver al registro de usuarios",
+      "loading": "Recuperando expediente de personal...",
+      "breadcrumb": {
+        "database": "Base de datos",
+        "active": "Usuarios",
+        "profile": "Perfil de personal"
+      },
+      "labels": {
+        "userId": "ID de usuario"
+      },
+      "tags": {
+        "verified": "✓ Verificado",
+        "secure": "Seguro",
+        "experimental": "Experimental",
+        "live": "En vivo"
+      },
+      "fields": {
+        "phone": "Número de teléfono",
+        "accountStatus": "Estado de la cuenta",
+        "role": "Rol",
+        "accessLevel": "Nivel de acceso",
+        "identifier": "Identificador de usuario",
+        "encryption": "Cifrado"
+      },
+      "sections": {
+        "systemLog": "Registro del sistema",
+        "augmentations": "Augmentaciones activas",
+        "security": "Seguridad",
+        "statistics": "Estadísticas",
+        "activity": "Actividad reciente"
+      },
+      "log": {
+        "authCompleted": "Autenticación del usuario completada.",
+        "neuralSynced": "Perfil neural sincronizado.",
+        "permissionsValidated": "Permisos de acceso validados.",
+        "implantSyncPending": "Sincronización de implantes pendiente...",
+        "node": "Nodo:",
+        "roleClearance": "Nivel de rol:"
+      },
+      "augmentationsEmptyTitle": "No hay ciberware registrado",
+      "augmentationsEmptyDesc": "Este panel mostrará los implantes instalados una vez que el módulo de ciberware se conecte a este nodo.",
+      "metrics": {
+        "trust": "Confianza de red",
+        "completion": "Perfil completado",
+        "security": "Índice de seguridad"
+      },
+      "activity": {
+        "profileLoaded": "Perfil de usuario cargado.",
+        "authVerified": "Autenticación verificada.",
+        "dbSynced": "Base de datos sincronizada.",
+        "auditCompleted": "Auditoría de seguridad completada."
+      },
+      "time": {
+        "justNow": "AHORA MISMO",
+        "minsAgo": "HACE {{n}} MIN",
+        "today": "HOY"
+      },
+      "adminActionsDesc": "Modifique el perfil del usuario, suspenda la cuenta o cambie los privilegios de acceso. Todas las acciones quedan registradas y auditadas.",
+      "footer": {
+        "database": "Base de datos de personal // Nodo {{id}}"
+      },
+      "error": {
+        "accessDenied": "Acceso al expediente denegado",
+        "invalidId": "El identificador del usuario no es válido.",
+        "loadFailed": "No fue posible cargar el usuario.",
+        "toggleFailed": "No fue posible cambiar el estado del usuario."
+      }
+    }
+  },
   "pageTitles": {
     "home": "K3RNEL",
-    "users": "K3RNEL - Usuarios",
-    "services": "K3RNEL - Servicios",
-    "serviceForm": "K3RNEL - Formulario de servicio",
-    "appointments": "K3RNEL - Citas"
+    "userList": "K3RNEL - Usuarios",
+    "userDetail": "K3RNEL - Detalles de usuario",
+    "categoryList": "K3RNEL - Categorías",
+    "categoryDetail": "K3RNEL - Detalles de categoría",
+    "specialtyList": "K3RNEL - Especialidades",
+    "serviceList": "K3RNEL - Servicios",
+    "serviceCreate": "K3RNEL - Formulario de servicio",
+    "serviceDetail": "K3RNEL - Detalles de servicio",
+    "serviceUpdate": "K3RNEL - Editar servicio",
+    "professionalList": "K3RNEL - Perfiles profesionales",
+    "professionalAgenda": "K3RNEL - Agenda profesional",
+    "professionalReport": "K3RNEL - Mi reporte",
+    "professionalCreate": "K3RNEL - Formulario de perfil profesional",
+    "professionalUpdate": "K3RNEL - Editar perfil profesional",
+    "professionalDetail": "K3RNEL - Detalles del perfil profesional",
+    "appointmentList": "K3RNEL - Citas",
+    "appointmentCreate": "K3RNEL - Crear cita",
+    "appointmentHistory": "K3RNEL - Mi historial",
+    "adminAgenda": "K3RNEL - Agenda administrativa",
+    "appointmentDetailUser": "K3RNEL - Detalles de mi cita",
+    "appointmentDetail": "K3RNEL - Detalles de la cita",
+    "login": "K3RNEL - Iniciar sesión",
+    "register": "K3RNEL - Registro",
+    "perfil": "K3RNEL - Perfil",
+    "unauthorized": "K3RNEL - Sin autorización",
+    "reports": "K3RNEL - Reportes",
+    "cyberwareSystem": "K3RNEL - Sistema de ciberware",
+    "implantList": "K3RNEL - Implantes"
   },
   "header": {
     "profile": {
+      "menuAria": "Menú de perfil",
+      "fallbackName": "Operador",
       "show": "Ver perfil ↗",
       "settings": "Configuración ↗",
-      "logout": "Cerrar sesión"
+      "logout": "Cerrar sesión",
+      "roles": {
+        "admin": "Admin",
+        "professional": "Profesional",
+        "client": "Cliente"
+      }
     }
   },
   "footer": {
@@ -84,14 +322,63 @@
       "node": "NODO: CR-07",
       "latency": "LATENCIA: 4ms",
       "encryption": "ENC: AES-512 ●"
-    }
+    },
+    "legal": "© {{year}} K3RNEL SYSTEMS. TODOS LOS DERECHOS DE AUGMENTACIÓN RESERVADOS."
   },
   "service": {
     "form": {
-      "...": "...ya existente..."
+      "crumb": "Registro de servicios",
+      "crumbEdit": "Editar servicio",
+      "crumbCreate": "Crear servicio",
+      "statusEdit": "Actualizando registro",
+      "statusCreate": "Esperando datos",
+      "titleEdit": "Actualizar servicio",
+      "titleCreate": "Crear servicio",
+      "descEdit": "Modifique un servicio profesional existente en la red K3RNEL.",
+      "descCreate": "Registre un nuevo servicio disponible para los operadores de augmentación.",
+      "sectionConfig": "Configuración del servicio",
+      "specialtiesRequired": "Seleccione al menos una especialidad",
+      "specialtyFallback": "Especialidad #{{id}}",
+      "fields": {
+        "professional": "Profesional asignado",
+        "name": "Nombre del servicio",
+        "description": "Descripción",
+        "basePrice": "Precio base",
+        "duration": "Duración estimada",
+        "durationUnit": "hora",
+        "modality": "Modalidad",
+        "category": "Categoría",
+        "addSpecialty": "Agregar especialidad",
+        "professionalLockedHint": "Servicio asignado a su propio perfil profesional"
+      },
+      "aside": {
+        "assignedTitle": "Especialidades asignadas",
+        "emptyTitle": "Sin especialidades asignadas",
+        "emptyDesc": "Seleccione especialidades en el menú desplegable para asignarlas a este servicio.",
+        "removeTitle": "Quitar especialidad",
+        "clearAll": "✕ Quitar todas las especialidades"
+      },
+      "info": {
+        "text": "Las especialidades definen las habilidades del operador que requiere este servicio. Los clientes las usan para filtrar y descubrir servicios."
+      },
+      "actions": {
+        "fieldsRequired": "// Todos los campos marcados son obligatorios.",
+        "validateNote": "Valide antes de enviar.",
+        "cancel": "Cancelar",
+        "updating": "Actualizando...",
+        "creating": "Creando...",
+        "update": "Actualizar servicio ↗",
+        "create": "Crear servicio ↗"
+      }
     },
-    "errors": {
-      "...": "...ya existente..."
+    "create": {
+      "loading": "Cargando datos del formulario...",
+      "loadError": "No se pudieron cargar los datos del formulario"
+    },
+    "update": {
+      "loading": "Cargando...",
+      "saveFailed": "No se pudo guardar la información del servicio",
+      "notOwner": "No tiene permisos para editar este servicio"
     },
     "list": {
       "breadcrumb": {
@@ -122,7 +409,8 @@
       "loading": "Escaneando matriz de servicios...",
       "error": {
         "title": "Falló la conexión de red",
-        "retry": "Reintentar conexión"
+        "retry": "Reintentar conexión",
+        "loadFailed": "No fue posible cargar los servicios."
       },
       "empty": {
         "title": "Ningún servicio coincide con la búsqueda",
@@ -177,6 +465,11 @@
         "connectionSecure": "Conexión segura",
         "nodeDisconnected": "Nodo desconectado",
         "serviceDb": "Base de servicios // ID-{{id}}"
+      },
+      "error": {
+        "invalidId": "El identificador del servicio no es válido.",
+        "loadFailed": "No fue posible cargar el servicio.",
+        "toggleFailed": "No fue posible cambiar el estado del servicio."
       }
     }
   },
@@ -205,6 +498,9 @@
       },
       "system": {
         "stable": "ESTABLE"
+      },
+      "error": {
+        "generic": "No fue posible iniciar sesión."
       }
     },
     "register": {
@@ -222,11 +518,27 @@
       },
       "password": {
         "label": "CONTRASEÑA",
+        "show": "Mostrar contraseña",
+        "hide": "Ocultar contraseña",
         "encrypted_channel": "SYS.ENROLL — CANAL CIFRADO ACTIVO"
       },
       "confirmPassword": {
         "label": "CONFIRMAR CONTRASEÑA",
+        "show": "Mostrar contraseña",
+        "hide": "Ocultar contraseña",
         "mismatch": "Las contraseñas no coinciden."
+      },
+      "validations": {
+        "fullNameRequired": "El nombre completo es obligatorio.",
+        "fullNameMinLength": "El nombre debe tener al menos 3 caracteres.",
+        "fullNameMaxLength": "El nombre no puede superar 120 caracteres.",
+        "phoneRequired": "El teléfono es obligatorio.",
+        "phoneMinLength": "El teléfono debe tener al menos 8 caracteres.",
+        "passwordMaxLength": "La contraseña no puede superar 255 caracteres.",
+        "confirmPasswordRequired": "Debe confirmar la contraseña."
+      },
+      "error": {
+        "generic": "No fue posible completar el registro."
       },
       "submit": {
         "registering": "REGISTRANDO...",
@@ -252,6 +564,22 @@
     }
   },
   "validation": {
+    "required": "Este campo es obligatorio.",
+    "minLength": "Debe tener al menos {{n}} caracteres.",
+    "maxLength": "No puede superar {{n}} caracteres.",
+    "minWords": "La descripción debe contener al menos {{n}} palabras.",
+    "integer": "Debe ser un número entero.",
+    "positive": "Debe ser mayor que 0.",
+    "notNegative": "No puede ser negativo.",
+    "patternText": "Solo puede contener letras, números, espacios y signos básicos.",
+    "patternLettersOnly": "Solo puede contener letras y espacios.",
+    "phoneFormat": "Debe ser un número de teléfono de Costa Rica válido (8 dígitos).",
+    "mode": "Debe ser PRESENTIAL, VIRTUAL o HYBRID.",
+    "noAllCaps": "No escriba todo el texto en mayúsculas.",
+    "pastDate": "No puede ser una fecha pasada.",
+    "hourlyRateMax": "No puede superar ₡100.000.",
+    "hourRange": "La hora debe estar entre 0 y 24.",
+    "endAfterStart": "La hora de fin debe ser posterior a la hora de inicio.",
     "email": {
       "required": "El correo es obligatorio.",
       "invalid": "Ingrese un correo válido."
@@ -265,6 +593,11 @@
     "breadcrumb": {
       "operator": "OPERADOR",
       "profile": "PERFIL"
+    },
+    "roles": {
+      "admin": "Administrador",
+      "client": "Cliente",
+      "fallback": "Usuario"
     },
     "status": {
       "active": "SESIÓN ACTIVA"
@@ -292,7 +625,260 @@
       "action": "Ir al inicio de sesión"
     }
   },
+  "professional": {
+    "form": {
+      "crumbRegistry": "REGISTRO_DE_PROFESIONALES",
+      "crumbEdit": "EDITAR_NODO",
+      "crumbCreate": "CREAR_NODO",
+      "statusEdit": "ACTUALIZANDO REGISTRO",
+      "statusCreate": "ESPERANDO DATOS",
+      "titleEdit": "Actualizar profesional",
+      "titleCreate": "Crear profesional",
+      "descEdit": "Modifique los parámetros de un nodo profesional existente en la red.",
+      "descCreate": "Registre un nuevo operador profesional en la red.",
+      "sectionIdentity": "Núcleo de identidad",
+      "sectionConfig": "Configuración profesional",
+      "sectionImage": "Imagen de perfil",
+      "fields": {
+        "fullName": "Nombre completo",
+        "email": "Correo electrónico",
+        "phone": "Teléfono",
+        "password": "Contraseña",
+        "title": "Título profesional",
+        "description": "Descripción",
+        "yearsExperience": "Años de experiencia",
+        "modality": "Modalidad",
+        "baseRate": "Tarifa base",
+        "available": "Disponible para citas"
+      },
+      "location": {
+        "coordinates": "Coordenadas de ubicación",
+        "province": "Provincia",
+        "canton": "Cantón",
+        "district": "Distrito",
+        "error": "No se ha seleccionado ninguna dirección.",
+        "finalAddress": "Dirección final",
+        "empty": "Aún no se ha seleccionado ninguna dirección"
+      },
+      "image": {
+        "upload": "Subir imagen",
+        "uploadError": "No se pudo subir la imagen."
+      },
+      "actions": {
+        "cancel": "Cancelar",
+        "uploading": "Subiendo imagen...",
+        "updating": "Actualizando...",
+        "creating": "Creando...",
+        "update": "Actualizar profesional",
+        "create": "Crear profesional"
+      }
+    },
+    "create": {
+      "loading": "Cargando datos del formulario...",
+      "submitError": "No se pudo registrar el perfil profesional. Inténtelo nuevamente."
+    },
+    "update": {
+      "loading": "Cargando información del perfil profesional...",
+      "invalidId": "El identificador del perfil profesional no es válido",
+      "loadError": "No se pudo cargar la información del perfil",
+      "saveFailed": "No se pudo actualizar el perfil profesional"
+    },
+    "list": {
+      "breadcrumb": {
+        "network": "Red",
+        "active": "Operadores"
+      },
+      "headline": {
+        "part1": "REGISTRO_DE_",
+        "part2": "OPERADORES"
+      },
+      "description": "Operadores de augmentación certificados disponibles en la red K3RNEL. Explore por especialidad, modalidad y estado de disponibilidad.",
+      "countLabel": "Operadores encontrados",
+      "addOperator": "+ Agregar operador",
+      "filters": {
+        "searchLabel": "// Buscar_Operador",
+        "searchPlaceholder": "Nombre del operador...",
+        "availabilityLabel": "// Filtrar_Disponibilidad",
+        "allOperators": "Todos los operadores",
+        "available": "Disponible",
+        "unavailable": "No disponible"
+      },
+      "loading": "Escaneando red de operadores...",
+      "empty": {
+        "title": "Ningún operador coincide con la búsqueda"
+      },
+      "card": {
+        "modality": "Modalidad",
+        "rateLabel": "Tarifa / hr",
+        "experience": "Experiencia",
+        "years": "{{n}} AÑOS",
+        "available": "DISPONIBLE",
+        "unavailable": "NO DISPONIBLE",
+        "viewProfile": "Ver perfil ↗",
+        "markAvailable": "Marcar como disponible",
+        "markUnavailable": "Marcar como no disponible"
+      },
+      "errors": {
+        "load": "No fue posible cargar los perfiles profesionales."
+      }
+    },
+    "detail": {
+      "backToRegistry": "Volver al registro de profesionales",
+      "loading": "Cargando perfil profesional...",
+      "breadcrumb": {
+        "registry": "Registro de profesionales",
+        "profile": "Perfil"
+      },
+      "status": {
+        "available": "DISPONIBLE",
+        "offline": "DESCONECTADO"
+      },
+      "badge": {
+        "yearsExp": "{{n}} AÑOS EXP",
+        "specialty": "{{count}} ESPECIALIDAD",
+        "specialties": "{{count}} ESPECIALIDADES"
+      },
+      "sections": {
+        "description": "Descripción profesional",
+        "specialtiesMatrix": "Matriz de especialidades",
+        "configuration": "Configuración del servicio",
+        "identity": "Identidad del usuario",
+        "stats": "Estadísticas profesionales"
+      },
+      "fields": {
+        "title": "Título",
+        "hourlyRate": "Tarifa por hora",
+        "location": "Ubicación",
+        "mode": "Modo de operación",
+        "email": "CORREO",
+        "phone": "TELÉFONO"
+      },
+      "statsLabels": {
+        "experience": "EXPERIENCIA",
+        "specialties": "ESPECIALIDADES"
+      },
+      "specialtiesEmpty": "No hay especialidades registradas para este nodo.",
+      "adminActionsDesc": "Modifique el perfil profesional, suspenda la cuenta o cambie los privilegios de acceso. Todas las acciones quedan registradas y auditadas.",
+      "footer": {
+        "node": "K3RNEL OS // NODO PROFESIONAL {{id}}"
+      },
+      "error": {
+        "accessDenied": "ACCESO AL PERFIL DENEGADO",
+        "invalidId": "El identificador del perfil profesional no es válido.",
+        "loadFailed": "No fue posible cargar el perfil profesional.",
+        "toggleFailed": "No fue posible cambiar el estado del perfil profesional."
+      }
+    }
+  },
   "appointment": {
+    "form": {
+      "crumb": "Registro de citas",
+      "crumbEdit": "Editar cita",
+      "crumbCreate": "Reservar cita",
+      "statusEdit": "Actualizando sesión",
+      "statusCreate": "Esperando reserva",
+      "titleEdit": "Actualizar cita",
+      "titleCreate": "Programar cita",
+      "descEdit": "Modifique una sesión de cita existente en la red K3RNEL.",
+      "descCreate": "Programe una nueva sesión de servicio con un profesional asignado.",
+      "sectionParameters": "Parámetros de la sesión",
+      "sectionOverview": "Resumen de la sesión",
+      "liveData": "DATOS EN VIVO",
+      "fields": {
+        "service": "Seleccionar servicio",
+        "selectFirst": "Seleccione primero un servicio",
+        "professionalAuto": "Profesional asignado (automático)",
+        "modalityAuto": "Modalidad (automática)",
+        "date": "Fecha de la cita",
+        "startTime": "Hora de inicio (24h)",
+        "endTime": "Hora de fin (automática)",
+        "notes": "Notas / observaciones del cliente"
+      },
+      "hints": {
+        "autoProfessional": "★ Se carga automáticamente desde la configuración del servicio seleccionado",
+        "autoMode": "★ Se carga desde la modalidad del servicio",
+        "endTime": "★ Calculada (+{{hours}}h de duración)"
+      },
+      "overview": {
+        "noServiceTitle": "Sin servicio seleccionado",
+        "noServiceDesc": "Seleccione un servicio en el formulario para cargar automáticamente el profesional y la modalidad asignados.",
+        "serviceLabel": "// Servicio",
+        "professionalLabel": "// Profesional asignado",
+        "scheduleLabel": "// Horario",
+        "modeLabel": "// Modalidad",
+        "implantsLabel": "// Implantes",
+        "servicePriceLabel": "// Precio del servicio",
+        "implantsPriceLabel": "// Subtotal implantes",
+        "totalLabel": "// Total",
+        "priceLabel": "// Precio base"
+      },
+      "info": {
+        "label": "// PLANIFICADOR K3RNEL",
+        "text": "La asignación del profesional y la modalidad de la sesión se derivan directamente de los parámetros del servicio seleccionado."
+      },
+      "actions": {
+        "fieldsRequired": "// Todos los campos marcados son obligatorios.",
+        "verifyNote": "Verifique el espacio del operador antes de reservar.",
+        "cancel": "Cancelar",
+        "updating": "Actualizando...",
+        "booking": "Reservando...",
+        "update": "Actualizar cita ↗",
+        "create": "Reservar cita ↗"
+      },
+      "implants": {
+        "title": "Implantes seleccionados",
+        "remove": "Quitar {{name}}"
+      }
+    },
+    "create": {
+      "loading": "Cargando datos del formulario...",
+      "loadError": "No se pudieron cargar los datos del formulario",
+      "submitError": "No se pudo registrar la cita. Inténtelo nuevamente.",
+      "hudTag": "Crear cita"
+    },
+    "listAdmin": {
+      "breadcrumb": {
+        "network": "Red",
+        "active": "Citas"
+      },
+      "syncActive": "Sincronización de agenda activa",
+      "headline": {
+        "part1": "LISTA_DE_",
+        "part2": "CITAS"
+      },
+      "description": "Sesiones cibernéticas y consultas neurales programadas en toda la red K3RNEL. Filtre por profesional, estado y fecha objetivo.",
+      "countLabel": "Citas encontradas",
+      "add": "+ Agregar cita",
+      "filters": {
+        "professionalLabel": "// Filtrar_Profesional",
+        "allProfessionals": "Todos los profesionales",
+        "statusLabel": "// Filtrar_Estado",
+        "allStatuses": "Todos los estados",
+        "fromDate": "// Fecha_Desde",
+        "toDate": "// Fecha_Hasta"
+      },
+      "loading": "Escaneando agenda de citas...",
+      "empty": {
+        "title": "Ninguna cita coincide con la búsqueda",
+        "desc": "Ajuste los filtros o limpie los parámetros para escanear la agenda completa."
+      },
+      "card": {
+        "operator": "Operador:",
+        "professionalFallback": "Prof. #{{id}}",
+        "service": "Servicio",
+        "serviceFallback": "Servicio #{{id}}",
+        "date": "Fecha",
+        "time": "Hora",
+        "viewRecord": "Ver registro ↗"
+      },
+      "pagination": {
+        "pageOf": "Página {{current}} de {{total}}",
+        "total": "Total: {{n}}"
+      },
+      "errors": {
+        "connection": "Error de conexión con la red"
+      }
+    },
     "agenda": {
       "breadcrumb": {
         "active": "AGENDA"
@@ -476,6 +1062,104 @@
         "toastOk": "Reseña publicada correctamente",
         "errorSend": "No fue posible publicar tu reseña"
       }
+    },
+    "detail": {
+      "breadcrumb": {
+        "appointments": "Citas"
+      },
+      "record": "Registro #{{id}}",
+      "headline": {
+        "part1": "CONSULTA_NEURAL",
+        "part2": "DETALLE"
+      },
+      "description": "Registro de la cita cibernética: requisitos del cliente, parámetros del servicio y lista de hardware.",
+      "price": {
+        "label": "Costo total de la sesión"
+      },
+      "loading": "Recuperando matriz de citas neurales...",
+      "status": {
+        "unknown": "DESCONOCIDO"
+      },
+      "labels": {
+        "sessionDate": "// Fecha de sesión",
+        "timeWindow": "// Ventana horaria",
+        "modality": "// Modalidad",
+        "status": "// Estado"
+      },
+      "section": {
+        "clientProfile": "// Perfil del cliente",
+        "operatorProfile": "// Perfil del operador",
+        "targetService": "// Servicio solicitado",
+        "sessionNotes": "// Notas de sesión y consulta del usuario",
+        "requiredImplants": "// Ciberware requerido",
+        "clientReview": "// Reseña del cliente",
+        "statusHistory": "// Historial de estados"
+      },
+      "tag": {
+        "available": "Disponible",
+        "assigned": "Asignado"
+      },
+      "service": {
+        "baseTag": "Base: ₡ {{price}}"
+      },
+      "professional": {
+        "experience": "{{count}} años de experiencia"
+      },
+      "meta": {
+        "modality": "Modalidad del servicio"
+      },
+      "comments": {
+        "userInquiry": "Consulta / Síntomas del usuario:",
+        "noUserComment": "No hay comentarios del usuario registrados para esta sesión.",
+        "operatorNotes": "Observaciones del operador:",
+        "pendingOperatorNotes": "Pendiente de evaluación y notas del operador."
+      },
+      "implants": {
+        "unitsAssigned": "{{count}} unidades asignadas",
+        "empty": "No hay implantes de hardware adicionales configurados para este procedimiento.",
+        "unitPrice": "Precio unitario"
+      },
+      "review": {
+        "ratingAria": "Calificación: {{rating}} de 5",
+        "empty": "Esta sesión completada aún no recibió una reseña del cliente."
+      },
+      "history": {
+        "eventsCount": "{{count}} eventos registrados",
+        "empty": "No se registraron transiciones de estado para esta cita.",
+        "by": "por",
+        "system": "Sistema"
+      },
+      "error": {
+        "title": "Protocolo de acceso denegado",
+        "returnToList": "Volver a la lista",
+        "invalidId": "El identificador de la cita no es válido.",
+        "loadFailed": "No fue posible cargar la cita."
+      }
+    },
+    "detailUser": {
+      "notOwner": "No tiene permisos para ver esta cita.",
+      "headline": {
+        "part1": "MI_SESION",
+        "part2": "DETALLE"
+      },
+      "description": "Su registro de cita cibernética: parámetros del servicio, notas del operador, lista de hardware y su propia reseña.",
+      "error": {
+        "returnToHistory": "Volver al historial"
+      },
+      "review": {
+        "tag": "Sesión completada",
+        "formIntro": "Califique el servicio recibido. Su opinión ayuda a mejorar la atención.",
+        "starsAria": "Calificación de 1 a 5 estrellas",
+        "starAria": "Calificar con {{n}} de 5 estrellas",
+        "noComment": "Esta reseña no incluye un comentario escrito.",
+        "commentLabel": "// Comentario (opcional)",
+        "commentPlaceholder": "Escriba su comentario...",
+        "send": "PUBLICAR RESEÑA",
+        "sending": "PUBLICANDO...",
+        "ratingRequired": "Debe seleccionar una calificación antes de publicar.",
+        "toastOk": "Reseña publicada correctamente",
+        "errorSend": "No fue posible publicar su reseña"
+      }
     }
   },
   "report": {
@@ -550,6 +1234,270 @@
         "pdf": "Exportar PDF",
         "generated": "Generado"
       }
+    },
+    "professional": {
+      "breadcrumb": {
+        "role": "PROFESIONAL",
+        "active": "MI REPORTE"
+      },
+      "headline": "MI_REPORTE_DE_CITAS",
+      "description": "Tu desempeño de citas en el período seleccionado. Los datos corresponden únicamente a tu perfil profesional.",
+      "countLabel": "CITAS TOTALES",
+      "completionRate": "Tasa de completado",
+      "income": {
+        "label": "INGRESO ESTIMADO",
+        "hint": "Suma de tus citas completadas en el período"
+      },
+      "chart": {
+        "title": "Distribución por Estado"
+      },
+      "error": {
+        "title": "NO SE PUDO CARGAR",
+        "loadFailed": "No se pudo cargar tu reporte. Intentalo nuevamente."
+      },
+      "empty": {
+        "title": "SIN CITAS EN ESTE PERÍODO",
+        "msg": "No tenés citas registradas con los filtros actuales."
+      }
+    }
+  },
+  "cyberware": {
+    "system": {
+      "breadcrumb": {
+        "base": "K3RNEL",
+        "active": "SISTEMA CIBERWARE"
+      },
+      "headline": "SISTEMA CIBERWARE",
+      "description": "Explora los implantes disponibles organizados por parte del cuerpo, elige cuál instalar y reserva tu cita de instalación.",
+      "countLabel": "IMPLANTES DISPONIBLES",
+      "skeleton": {
+        "groupLabel": "Elige una parte del cuerpo para filtrar implantes",
+        "hotspotAria": "{{name}} — {{count}} implantes disponibles"
+      },
+      "meta": {
+        "count": "{{shown}} opciones · {{total}} en el catálogo",
+        "selection": "{{count}}/{{total}} asignadas"
+      },
+      "loading": {
+        "ariaLabel": "Cargando catálogo"
+      },
+      "error": {
+        "title": "Error",
+        "retry": "Reintentar",
+        "loadFailed": "Error al cargar implantes"
+      },
+      "sectionTitle": "IMPLANTES DISPONIBLES",
+      "imageAlt": "Imagen del implante {{name}}",
+      "detail": {
+        "previewTag": "VISTA PREVIA DE INSTALACIÓN",
+        "hint": "Selecciona un implante del catálogo para revisar su perfil de instalación y reservar tu cita.",
+        "bodyPartLabel": "REGIÓN CORPORAL",
+        "categoryLabel": "CATEGORÍA",
+        "priceLabel": "COSTO ESTIMADO",
+        "book": "RESERVAR INSTALACIÓN",
+        "close": "CERRAR"
+      }
+    }
+  },
+  "implant": {
+    "listAdmin": {
+      "breadcrumb": {
+        "database": "BASE_DE_DATOS",
+        "active": "IMPLANTES"
+      },
+      "headline": {
+        "part1": "REGISTRO_DE_",
+        "part2": "IMPLANTES"
+      },
+      "description": "Implantes registrados en el catálogo de augmentación de K3RNEL. Administre su disponibilidad y estado en la red.",
+      "fields": {
+        "category": "CATEGORÍA",
+        "bodyPart": "REGIÓN CORPORAL"
+      },
+      "imageAlt": "Imagen del implante {{name}}",
+      "filters": {
+        "bodyRegionLabel": "REGIÓN CORPORAL",
+        "allBodyRegions": "Todas las regiones"
+      },
+      "pagination": {
+        "navAria": "Paginación del registro de implantes",
+        "pageOf": "Página {{current}} de {{total}}",
+        "total": "Total: {{n}}",
+        "goToPage": "Ir a la página {{n}}"
+      },
+      "errors": {
+        "load": "No fue posible cargar los implantes.",
+        "toggleFailed": "No fue posible cambiar el estado del implante."
+      },
+      "confirm": {
+        "warnTag": "CONFIRMACIÓN",
+        "ariaLabel": "Confirmar cambio de estado del implante",
+        "title": {
+          "deactivate": "DESHABILITAR IMPLANTE",
+          "reactivate": "HABILITAR IMPLANTE"
+        },
+        "question": {
+          "deactivate": "¿Confirma que desea DESHABILITAR este implante? Dejará de estar disponible en el catálogo público.",
+          "reactivate": "¿Confirma que desea HABILITAR este implante? Volverá a estar disponible en el catálogo público."
+        },
+        "keep": "NO, VOLVER",
+        "yes": {
+          "deactivate": "SÍ, DESHABILITAR",
+          "reactivate": "SÍ, HABILITAR"
+        },
+        "toast": {
+          "deactivate": "Implante deshabilitado correctamente",
+          "reactivate": "Implante habilitado correctamente"
+        }
+      }
+    }
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "<INICIAR_SECUENCIA_DE_AUGMENTACIÓN>",
+      "headline": {
+        "upgrade": "MEJORA.",
+        "augment": "AUGMENTA.",
+        "transcend": "TRANSCENDE."
+      },
+      "sub": "K3RNEL ES LA PLATAFORMA DE AUGMENTACIÓN MÁS CONFIADA DEL MERCADO NEGRO. CONECTA CON OPERADORES CERTIFICADOS. ELIGE TUS IMPLANTES. CONVIÉRTETE EN ALGO MÁS.",
+      "ctaBook": "RESERVA UN OPERADOR ↗",
+      "ctaBrowse": "EXPLORAR IMPLANTES",
+      "stats": {
+        "operatorsOnline": "OPERADORES EN LÍNEA",
+        "augmentationsToday": "AUGMENTACIONES HOY",
+        "survivalRate": "TASA DE SUPERVIVENCIA"
+      },
+      "feed": {
+        "title": "// OPERATOR_FEED // EN VIVO",
+        "uplinkLoad": "CARGA DE ENLACE NEURAL",
+        "role": {
+          "neurosurgeon": "NEUROCIRUJANO",
+          "prosthetics": "PRÓTESIS",
+          "nanotech": "NANOTECH"
+        },
+        "item1": {
+          "category": "AUGMENTACIÓN NEURAL"
+        },
+        "item2": {
+          "category": "PRÓTESIS BIÓNICA"
+        },
+        "item3": {
+          "category": "NANOTECNOLOGÍA"
+        },
+        "status": {
+          "available": "DISPONIBLE",
+          "offline": "DESCONECTADO"
+        }
+      },
+      "mobile": {
+        "eyebrow": "<INICIAR_AUGMENTACIÓN>",
+        "sub": "K3RNEL // EL MERCADO DE AUGMENTACIÓN. RESERVA OPERADORES CERTIFICADOS. SELECCIONA TUS IMPLANTES."
+      }
+    },
+    "services": {
+      "tag": "// PROCEDIMIENTOS_DISPONIBLES",
+      "heading": {
+        "pre": "LO QUE LOS OPERADORES ",
+        "accent": "EJECUTAN"
+      },
+      "viewAll": "VER TODOS LOS SERVICIOS →",
+      "card1": {
+        "title": "INSTALACIÓN DE IMPLANTES",
+        "description": "Procedimiento quirúrgico asistido por IA para cualquier implante del catálogo de K3RNEL. Incluye protocolo de recuperación de 48 h y verificación de enlace neural.",
+        "tag": "{{count}} OPERADORES"
+      },
+      "card2": {
+        "title": "AUDITORÍA DE FIRMWARE",
+        "description": "Escaneo profundo del firmware de implantes activos. Detecta puertas traseras corporativas, fugas de datos y telemetría no autorizada. Incluye parche de seguridad."
+      },
+      "card3": {
+        "title": "TERAPIA DE NANOBOTS",
+        "description": "Enjambre de nanobots activado por RF para reparación de tejidos, restauración del sellado de implantes y regeneración ósea. Se neutraliza automáticamente en 72 h."
+      },
+      "card4": {
+        "title": "CALIBRACIÓN DE IMPLANTES",
+        "description": "Ajuste fino de precisión para cualquier implante instalado. Umbrales sensoriales, latencia, filtros de señal y actualizaciones de firmware. Soporte para todo el catálogo.",
+        "tag": "SESIÓN DE 1 H"
+      }
+    },
+    "implants": {
+      "tag": "// DESTACADOS_DEL_CATÁLOGO",
+      "heading": {
+        "pre": "IMPLANTES DE ",
+        "accent": "PRIMERA LÍNEA"
+      },
+      "viewAll": "CATÁLOGO COMPLETO →",
+      "zone": {
+        "frontalCortex": "CORTEZA FRONTAL",
+        "ocular": "SISTEMA OCULAR",
+        "arms": "BRAZOS",
+        "operatingSys": "SISTEMA OPERATIVO"
+      },
+      "rarity": {
+        "rare": "RARO",
+        "legendary": "LEGENDARIO"
+      },
+      "category": {
+        "cognitive": "MEJORA COGNITIVA",
+        "optical": "SISTEMA ÓPTICO",
+        "combat": "MEJORA DE COMBATE"
+      },
+      "chip": {
+        "ocular": "OCULAR"
+      },
+      "items": {
+        "camilloRamManager": {
+          "name": "GESTOR DE RAM CAMILLO",
+          "description": "Redistribución de RAM neural para optimización multitarea simultánea."
+        },
+        "ocularSystemMk3": {
+          "name": "SISTEMA OCULAR MK3",
+          "description": "Visión cuántica, detección de amenazas a 800 m, cifrado AES-512 del feed visual."
+        },
+        "mantisBlades": {
+          "name": "CUCHILLAS MANTIS",
+          "description": "Hojas retráctiles de tungsteno. Despliegue en 40 ms. Filo monowire reemplazable."
+        },
+        "qiantSandevistan": {
+          "name": "QIANT SANDEVISTAN",
+          "description": "SO de dilatación temporal. Estiramiento de tiempo 5x. 8 segundos. El implante más codiciado del mercado."
+        }
+      }
+    },
+    "steps": {
+      "tag": "// SECUENCIA_DE_PROTOCOLO",
+      "heading": {
+        "pre": "ASÍ FUNCIONA EL ",
+        "accent": "PROCESO",
+        "post": ""
+      },
+      "step1": {
+        "title": "SELECCIONA OPERADOR",
+        "description": "Explora operadores certificados por especialidad, modalidad y disponibilidad. Consulta su perfil y valoraciones."
+      },
+      "step2": {
+        "title": "ELIGE IMPLANTES",
+        "description": "Selecciona implantes del catálogo de K3RNEL. Filtra por parte del cuerpo, categoría y especificaciones de rendimiento."
+      },
+      "step3": {
+        "title": "RESERVA SESIÓN",
+        "description": "Agenda tu cita. Define fecha, hora y modalidad. El sistema previene conflictos de agenda automáticamente."
+      },
+      "step4": {
+        "title": "TRANSCENDE",
+        "description": "Tu operador acepta, ejecuta el procedimiento y te conviertes en algo más. Deja una valoración."
+      }
+    },
+    "cta": {
+      "tag": "// LISTO_PARA_INICIALIZAR",
+      "line1": "TU CUERPO ES ",
+      "line1Accent": "HARDWARE.",
+      "line2": "NOSOTROS SUMINISTRAMOS LAS ",
+      "line2Accent": "ACTUALIZACIONES.",
+      "sub": "ÚNETE A LOS +2.300 OPERADORES Y CLIENTES QUE YA ESTÁN EN LA PLATAFORMA. SIN RESTRICCIONES CORPORATIVAS. SIN LISTAS DE ESPERA.",
+      "createAccount": "CREA TU CUENTA ↗",
+      "exploreCatalog": "EXPLORA EL CATÁLOGO"
     }
   }
 }

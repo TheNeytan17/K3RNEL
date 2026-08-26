@@ -1,6 +1,6 @@
 <section class="page-container">
     @if (loading()) {
-        <p>Cargando información del perfil profesional...</p>
+        <p>{{ 'professional.update.loading' | transloco }}</p>
     } @else {
         @if (error()) {
             <p class="error-message">

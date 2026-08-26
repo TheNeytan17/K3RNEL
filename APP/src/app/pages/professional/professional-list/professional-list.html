@@ -21,13 +21,13 @@
       <div class="flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.16em]">
         <span class="text-[#97A0AA]">K3RNEL</span>
         <span class="mx-1 text-[#2A3138]">//</span>
-        <span class="text-[#97A0AA]">Network</span>
+        <span class="text-[#97A0AA]">{{ 'professional.list.breadcrumb.network' | transloco }}</span>
         <span class="mx-1 text-[#2A3138]">//</span>
-        <span class="text-[#00E5FF]">Operators</span>
+        <span class="text-[#00E5FF]">{{ 'professional.list.breadcrumb.active' | transloco }}</span>
       </div>
       <div class="flex items-center gap-2">
         <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#00E5FF]"></span>
-        <span class="font-mono text-[10px] tracking-[0.14em] text-[#00E5FF] uppercase">Uplink Active</span>
+        <span class="font-mono text-[10px] tracking-[0.14em] text-[#00E5FF] uppercase">{{ 'common.uplinkActive' | transloco }}</span>
       </div>
     </div>
 
@@ -36,12 +36,11 @@
       <div>
         <h1 class="font-[Orbitron,sans-serif] text-4xl font-black uppercase tracking-wider
                    text-[#F5F7FA] leading-none md:text-5xl">
-          OPERATOR<span class="text-[#00E5FF] animate-pulse">_</span>REGISTRY
+          {{ 'professional.list.headline.part1' | transloco }}<span class="text-[#00E5FF] animate-pulse">_</span>{{ 'professional.list.headline.part2' | transloco }}
         </h1>
         <p class="mt-4 max-w-lg border-l-2 border-[#2A3138] pl-4 font-mono
                   text-[13px] leading-relaxed text-[#97A0AA]">
-          Certified augmentation operators available in the K3RNEL network.
-          Browse by specialty, modality, and availability status.
+          {{ 'professional.list.description' | transloco }}
         </p>
       </div>
 
@@ -49,13 +48,13 @@
         <!-- Live count (Alineado a la derecha) -->
         <div class="u-count-badge self-end">
           <span class="u-count-badge__num">{{ totalProfessionalProfiles() }}</span>
-          <span class="u-count-badge__label">Operators Found</span>
+          <span class="u-count-badge__label">{{ 'professional.list.countLabel' | transloco }}</span>
         </div>
 
         <!-- Acciones (Alineado a la izquierda por defecto) -->
         <div class="u-header__actions self-end">
           <a [routerLink]="['/professional', 'create']" class="u-btn u-btn--primary">
-            + Add Operator
+            {{ 'professional.list.addOperator' | transloco }}
           </a>
         </div>
       </div>
@@ -71,10 +70,10 @@
     <!-- Search by name -->
     <div class="flex flex-col gap-1.5">
       <label class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#97A0AA]">
-        // Search_Operator
+        {{ 'professional.list.filters.searchLabel' | transloco }}
       </label>
       <mat-form-field appearance="outline" class="w-full" class="u-mat-field">
-        <input class="mat-input" matInput placeholder="Operator name..." [ngModel]="search()"
+        <input class="mat-input" matInput [placeholder]="'professional.list.filters.searchPlaceholder' | transloco" [ngModel]="search()"
           (ngModelChange)="search.set($event)" />
         <mat-icon matSuffix class="!text-[#97A0AA]">search</mat-icon>
       </mat-form-field>
@@ -83,14 +82,14 @@
     <!-- Filter by modality -->
     <div class="flex flex-col gap-1.5">
       <label class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#97A0AA]">
-        // Filter_Modality
+        {{ 'service.list.filters.modalityLabel' | transloco }}
       </label>
       <mat-form-field appearance="outline" class="w-full" class="u-mat-field">
-        <mat-select class="mat-select" placeholder="All modalities" [ngModel]="mode()"
+        <mat-select class="mat-select" [placeholder]="'service.list.filters.allModalities' | transloco" [ngModel]="mode()"
           (ngModelChange)="mode.set($event)">
-          <mat-option class="mat-option" [value]="null">All modalities</mat-option>
+          <mat-option class="mat-option" [value]="null">{{ 'service.list.filters.allModalities' | transloco }}</mat-option>
           @for (m of ['PRESENTIAL', 'VIRTUAL', 'HYBRID']; track m) {
-          <mat-option class="mat-option" [value]="m">{{ m }}</mat-option>
+          <mat-option class="mat-option" [value]="m">{{ ('service.list.modalityOptions.' + m) | transloco }}</mat-option>
           }
         </mat-select>
       </mat-form-field>
@@ -99,14 +98,14 @@
     <!-- Filter by availability -->
     <div class="flex flex-col gap-1.5">
       <label class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#97A0AA]">
-        // Filter_Availability
+        {{ 'professional.list.filters.availabilityLabel' | transloco }}
       </label>
       <mat-form-field appearance="outline" class="w-full" class="u-mat-field">
-        <mat-select class="mat-select" placeholder="All operators" [ngModel]="state()"
+        <mat-select class="mat-select" [placeholder]="'professional.list.filters.allOperators' | transloco" [ngModel]="state()"
           (ngModelChange)="state.set($event)">
-          <mat-option class="mat-option" [value]="null">All operators</mat-option>
-          <mat-option class="mat-option" [value]="true">Available</mat-option>
-          <mat-option class="mat-option" [value]="false">Unavailable</mat-option>
+          <mat-option class="mat-option" [value]="null">{{ 'professional.list.filters.allOperators' | transloco }}</mat-option>
+          <mat-option class="mat-option" [value]="true">{{ 'professional.list.filters.available' | transloco }}</mat-option>
+          <mat-option class="mat-option" [value]="false">{{ 'professional.list.filters.unavailable' | transloco }}</mat-option>
         </mat-select>
       </mat-form-field>
     </div>
@@ -117,7 +116,7 @@
              text-[#00E5FF] transition-all duration-200
              hover:bg-[#00E5FF]/10 hover:shadow-[0_0_16px_rgba(0,229,255,0.2)]
              [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
-      ⌫ Clear
+      {{ 'common.filter.clear' | transloco }}
     </button>
 
   </div>
@@ -137,7 +136,7 @@
       </div>
     </div>
     <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-[#00E5FF]">
-      Scanning operator network...
+      {{ 'professional.list.loading' | transloco }}
     </span>
   </div>
   }
@@ -149,14 +148,14 @@
   <div class="flex flex-col items-center gap-4 border border-red-500/30 bg-red-500/6 p-16 text-center">
     <span class="text-5xl text-red-400">⚠</span>
     <p class="font-[Orbitron,sans-serif] text-lg font-black uppercase tracking-widest text-red-400">
-      Network Connection Failed
+      {{ 'common.error.connectionFailed' | transloco }}
     </p>
     <p class="max-w-sm font-mono text-[13px] leading-relaxed text-[#97A0AA]">{{ error() }}</p>
     <button (click)="loadProfessionalProfiles()" class="mt-2 cursor-pointer bg-[#C8FF17] px-6 py-3
                font-[Orbitron,sans-serif] text-[11px] font-bold uppercase tracking-[0.14em]
                text-[#08090B] transition-all hover:shadow-[0_0_24px_rgba(200,255,23,0.5)]
                [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
-      Retry Connection
+      {{ 'common.error.retry' | transloco }}
     </button>
   </div>
   }
@@ -168,10 +167,10 @@
   <div class="flex flex-col items-center justify-center gap-3 py-32 text-center">
     <span class="text-5xl text-[#2A3138]">◈</span>
     <p class="font-[Orbitron,sans-serif] text-base font-bold uppercase tracking-widest text-[#97A0AA]">
-      No Operators Match Query
+      {{ 'professional.list.empty.title' | transloco }}
     </p>
     <p class="font-mono text-[12px] text-[#97A0AA]">
-      Adjust filters or clear the search to scan the full network.
+      {{ 'common.empty.adjustFilters' | transloco }}
     </p>
   </div>
   }
@@ -245,16 +244,16 @@
 
         <!-- Modality -->
         <div class="bg-[#181C20] px-5 py-4">
-          <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#2A3138]">Modality</p>
+          <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#2A3138]">{{ 'professional.list.card.modality' | transloco }}</p>
           <p class="mt-1 font-mono text-[12px]" [class.text-[#C8FF17]]="profile.mode === 'PRESENTIAL'"
             [class.text-[#00E5FF]]="profile.mode === 'VIRTUAL'" [class.text-[#D600FF]]="profile.mode === 'HYBRID'">
-            {{ profile.mode }}
+            {{ ('service.list.modalityOptions.' + profile.mode) | transloco }}
           </p>
         </div>
 
         <!-- Hourly rate -->
         <div class="bg-[#181C20] px-5 py-4">
-          <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#2A3138]">Rate / hr</p>
+          <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#2A3138]">{{ 'professional.list.card.rateLabel' | transloco }}</p>
           <p class="mt-1 font-[Orbitron,sans-serif] text-[14px] font-bold text-[#C8FF17]
                          [text-shadow:0_0_10px_rgba(200,255,23,0.3)]">
             ₡ {{ profile.hourlyRate }}
@@ -263,20 +262,20 @@
 
         <!-- Experience -->
         <div class="bg-[#181C20] px-5 py-4">
-          <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#2A3138]">Experience</p>
+          <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#2A3138]">{{ 'professional.list.card.experience' | transloco }}</p>
           <p class="mt-1 font-mono text-[12px] text-[#F5F7FA]">
-            {{ profile.yearsOfExperience }} YRS
+            {{ 'professional.list.card.years' | transloco: { n: profile.yearsOfExperience } }}
           </p>
         </div>
 
         <!-- Availability -->
         <div class="bg-[#181C20] px-5 py-4">
-          <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#2A3138]">Status</p>
+          <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#2A3138]">{{ 'common.label.status' | transloco }}</p>
           <span class="mt-1 inline-flex items-center gap-1.5 font-mono text-[12px]"
             [class.text-[#C8FF17]]="profile.isAvailable" [class.text-[#97A0AA]]="!profile.isAvailable">
             <span class="inline-block h-1.5 w-1.5 rounded-full bg-current"
               [class.animate-pulse]="profile.isAvailable"></span>
-            {{ profile.isAvailable ? 'AVAILABLE' : 'UNAVAILABLE' }}
+            {{ profile.isAvailable ? ('professional.list.card.available' | transloco) : ('professional.list.card.unavailable' | transloco) }}
           </span>
         </div>
 
@@ -292,12 +291,12 @@
                       text-[#08090B] no-underline transition-all duration-200
                       hover:shadow-[0_0_20px_rgba(200,255,23,0.45)] hover:-translate-y-px
                       [clip-path:polygon(0_0,calc(100%-8px)_0,100%_8px,100%_100%,8px_100%,0_calc(100%-8px))]">
-          View Profile ↗
+          {{ 'professional.list.card.viewProfile' | transloco }}
         </a>
 
         <!-- Toggle availability -->
         <button (click)="toggleState(profile.id)"
-          [title]="profile.isAvailable ? 'Mark as unavailable' : 'Mark as available'" class="cursor-pointer border border-[#2A3138] bg-transparent px-3 py-2.5
+          [title]="profile.isAvailable ? ('professional.list.card.markUnavailable' | transloco) : ('professional.list.card.markAvailable' | transloco)" class="cursor-pointer border border-[#2A3138] bg-transparent px-3 py-2.5
                      font-mono text-[13px] text-[#97A0AA] transition-all duration-200
                      hover:border-[#C8FF17]/50 hover:bg-[#C8FF17]/6 hover:text-[#C8FF17]">
           {{ profile.isAvailable ? '⏸' : '▶' }}

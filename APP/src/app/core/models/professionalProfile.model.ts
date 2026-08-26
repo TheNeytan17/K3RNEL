@@ -1,4 +1,3 @@
-import { ProfessionalProfileService } from '../services/professionalProfile.service';
 import { MODE } from './mode.model';
 import { ProfessionalService } from './professionalService.model';
 import { ProfessionalSpecialty } from './professionalSpecialty.model';

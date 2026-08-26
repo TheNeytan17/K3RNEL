@@ -17,6 +17,7 @@ export class AppointmentRoutes {
         router.get('/:id', asyncHandler(controller.obtenerPorId))
         router.post(
             "/",
+            authenticateToken,
             validateRequest(createAppointmentSchema),
             asyncHandler(controller.crear)
         )
@@ -28,6 +29,7 @@ export class AppointmentRoutes {
         );
         router.put(
             "/:id",
+            authenticateToken,
             validateRequest(updateAppointmentSchema),
             asyncHandler(controller.actualizar)
         )

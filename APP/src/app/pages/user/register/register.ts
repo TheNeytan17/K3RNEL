@@ -5,7 +5,7 @@ import { finalize } from 'rxjs';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AuthService } from '../../../core/services/auth.service';
-import { TranslocoModule } from '@jsverse/transloco';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 interface RegisterModel {
   fullName: string;
@@ -31,6 +31,7 @@ interface RegisterModel {
 export class Register {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly transloco = inject(TranslocoService);
 
   readonly ocultarPassword = signal(true);
   readonly ocultarConfirm = signal(true);
@@ -46,22 +47,47 @@ export class Register {
     phone: '',
   });
 
+  // Validation messages are resolved lazily at validation time so they
+  // follow the active Transloco language. Common rules reuse the shared
+  // validation.* namespace; field-specific ones live in auth.register.validations.
   readonly registerForm = form(this.model, (path) => {
-    required(path.fullName, { message: 'El nombre completo es obligatorio.' });
-    minLength(path.fullName, 3, { message: 'El nombre debe tener al menos 3 caracteres.' });
-    maxLength(path.fullName, 120, { message: 'El nombre no puede superar 120 caracteres.' });
+    required(path.fullName, {
+      message: () => this.transloco.translate('auth.register.validations.fullNameRequired'),
+    });
+    minLength(path.fullName, 3, {
+      message: () => this.transloco.translate('auth.register.validations.fullNameMinLength'),
+    });
+    maxLength(path.fullName, 120, {
+      message: () => this.transloco.translate('auth.register.validations.fullNameMaxLength'),
+    });
 
-    required(path.email, { message: 'El correo es obligatorio.' });
-    email(path.email, { message: 'Ingresá un correo electrónico válido.' });
+    required(path.email, {
+      message: () => this.transloco.translate('validation.email.required'),
+    });
+    email(path.email, {
+      message: () => this.transloco.translate('validation.email.invalid'),
+    });
 
-    required(path.phone, { message: 'El teléfono es obligatorio.' });
-    minLength(path.phone, 8, { message: 'El teléfono debe tener al menos 8 caracteres.' });
+    required(path.phone, {
+      message: () => this.transloco.translate('auth.register.validations.phoneRequired'),
+    });
+    minLength(path.phone, 8, {
+      message: () => this.transloco.translate('auth.register.validations.phoneMinLength'),
+    });
 
-    required(path.password, { message: 'La contraseña es obligatoria.' });
-    minLength(path.password, 6, { message: 'La contraseña debe tener al menos 6 caracteres.' });
-    maxLength(path.password, 255, { message: 'La contraseña no puede superar 255 caracteres.' });
+    required(path.password, {
+      message: () => this.transloco.translate('validation.password.required'),
+    });
+    minLength(path.password, 6, {
+      message: () => this.transloco.translate('validation.password.min_length'),
+    });
+    maxLength(path.password, 255, {
+      message: () => this.transloco.translate('auth.register.validations.passwordMaxLength'),
+    });
 
-    required(path.confirmPassword, { message: 'Debes confirmar la contraseña.' });
+    required(path.confirmPassword, {
+      message: () => this.transloco.translate('auth.register.validations.confirmPasswordRequired'),
+    });
   });
 
   get passwordMismatch(): boolean {
@@ -97,7 +123,8 @@ export class Register {
         },
         error: (err) => {
           this.errorServidor.set(
-            err.error?.message ?? 'No fue posible completar el registro.'
+            err.error?.message ??
+              this.transloco.translate('auth.register.error.generic')
           );
         },
       });

@@ -1,5 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco';
 
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
@@ -28,6 +29,7 @@ import { Category } from '../../../core/models/category.model';
     MatFormFieldModule,
     MatInputModule,
     MatSelectModule,
+    TranslocoModule,
   ],
   templateUrl: './category-list.html',
   styleUrl: './category-list.scss',
@@ -35,6 +37,7 @@ import { Category } from '../../../core/models/category.model';
 
 export class CategoryList {
   private readonly categoryService = inject(CategoryService);
+  private readonly transloco = inject(TranslocoService);
   //Listado de categorias
   categories = signal<Category[]>([]);
   //Filtro de busqueda
@@ -62,7 +65,7 @@ export class CategoryList {
         console.log('Categories loaded:', response.data);
       },
       error: () => {
-        this.error.set('Categories cannot be loaded.');
+        this.error.set(this.transloco.translate('category.list.errors.load'));
         this.loading.set(false);
       },
     });
@@ -102,7 +105,7 @@ export class CategoryList {
         this.ngOnInit();
       },
       error: () => {
-        this.error.set('Categories cannot be loaded.');
+        this.error.set(this.transloco.translate('category.list.errors.load'));
         this.loading.set(false);
       },
     });

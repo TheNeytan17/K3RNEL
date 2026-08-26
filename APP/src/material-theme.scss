@@ -1,1 +1,81 @@
 @use 'tailwindcss';
+@use '@angular/material' as mat;
+
+// ════════════════════════════════════════════════════════════
+// K3RNEL — Angular Material M3 theme
+// Without a theme every --mat-sys-* token is undefined, so
+// overlay components (datepicker, select panels, menus) render
+// with transparent backgrounds. This provides the full token
+// set tuned to the K3RNEL cyberpunk palette:
+//   primary ≈ #C8FF17 (chartreuse/lime), tertiary = #00E5FF cyan
+// ════════════════════════════════════════════════════════════
+
+$surface: #111317;
+$panel: #181C20;
+$bg: #181C20;
+$white: #F5F7FA;
+$muted: #97A0AA;
+$border: #2A3138;
+$primary: #C8FF17;
+$secondary: #00E5FF;
+
+html {
+  color-scheme: dark;
+
+  @include mat.theme((
+    color: (
+      theme-type: dark,
+      primary: mat.$chartreuse-palette,
+      tertiary: mat.$cyan-palette,
+    ),
+    typography: (
+      plain-family: "'Share Tech Mono', monospace",
+      brand-family: "'Orbitron', sans-serif",
+    ),
+    density: 0,
+  ));
+}
+
+// ════════════════════════════════════════════════════════════
+// Datepicker overlay — solid cyberpunk surface.
+// Scoped to .mat-datepicker-content, which is rendered ONLY by
+// MatDatepicker inside its own CDK overlay pane; these rules
+// cannot leak into select panels, menus or other overlays
+// (they carry different classes and pick up the base theme).
+// Overlays live outside component encapsulation, so this must
+// stay in GLOBAL styles.
+// ════════════════════════════════════════════════════════════
+
+.mat-datepicker-content {
+  // Calendar container + text
+  --mat-datepicker-calendar-container-background-color: #{$surface};
+  --mat-datepicker-calendar-container-text-color: #{$white};
+
+  // Header controls
+  --mat-datepicker-calendar-header-text-color: #{$muted};
+  --mat-datepicker-calendar-navigation-button-icon-color: #{$secondary};
+  --mat-datepicker-calendar-period-button-text-color: #{$white};
+  --mat-datepicker-calendar-period-button-icon-color: #{$secondary};
+
+  // Date cells: readable text, lime hover, cyan today-ring
+  --mat-datepicker-calendar-date-text-color: #{$white};
+  --mat-datepicker-calendar-date-hover-state-background-color: #{rgba($primary, 0.14)};
+  --mat-datepicker-calendar-date-focus-state-background-color: #{rgba($secondary, 0.18)};
+  --mat-datepicker-calendar-date-today-outline-color: #{$secondary};
+  --mat-datepicker-calendar-date-selected-state-background-color: #{$primary};
+  --mat-datepicker-calendar-date-selected-state-text-color: #{$panel};
+  --mat-datepicker-calendar-date-disabled-state-text-color: #{rgba($muted, 0.45)};
+  --mat-datepicker-calendar-date-preview-state-outline-color: #{$primary};
+
+  // Solid panel treatment matching page cards
+  background-color: $surface;
+  border: 1px solid $border;
+  border-radius: 0;
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.55),
+    0 0 24px rgba($primary, 0.08);
+}
+
+.mat-datepicker-content .mat-calendar-table-header-divider::after {
+  background: rgba($border, 0.9);
+}

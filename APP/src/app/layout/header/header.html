@@ -18,7 +18,7 @@
             </div>
             <div>
                 <div class="brand-title">K3RNEL</div>
-                <div class="brand-subtitle">// AUGMENTATION MARKETPLACE</div>
+                <div class="brand-subtitle">{{ 'nav.brandSubtitle' | transloco }}</div>
             </div>
         </a>
 
@@ -33,8 +33,11 @@
                   <a routerLink="/reports" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.reports' | transloco }}</a>
                 } @else if (rol() === 'PROFESSIONAL') {
                   <a routerLink="/professional/agenda" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.appointments' | transloco }}</a>
+                  <a routerLink="/professional/report" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.myReports' | transloco }}</a>
+                  <a routerLink="/service" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.services' | transloco }}</a>
                 } @else if (rol() === 'USER') {
                   <a routerLink="/appointment/history" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.appointments' | transloco }}</a>
+                  <a routerLink="/cyberware-system" routerLinkActive="active" class="nav-link nav-link-spaced">{{ 'nav.cyberware' | transloco }}</a>
                 }
 
                 <!-- MANTENIMIENTOS: solo administradores con sesión activa -->
@@ -62,6 +65,9 @@
                         <a routerLink="/service" class="dropdown-item">
                             <span class="item-code">[04]</span> {{ 'nav.services' | transloco }}
                         </a>
+                        <a routerLink="/implant" class="dropdown-item">
+                            <span class="item-code">[05]</span> {{ 'nav.implants' | transloco }}
+                        </a>
                     </div>
                 </div>
                 }
@@ -71,12 +77,12 @@
         <div class="header-actions">
             <div class="status-inline hide-mobile">
                 <div class="status-dot"></div>
-                <span>SYS_ONLINE</span>
+                <span>{{ 'nav.sysOnline' | transloco }}</span>
             </div>
             @if (usuario()) {
             <!-- Avatar trigger -->
             <div class="avatar-trigger" (click)="toggleMenu()" [attr.aria-expanded]="menuAbierto()" aria-haspopup="true"
-                aria-label="Menú de usuario">
+                [attr.aria-label]="'nav.userMenuAria' | transloco">
                 <!-- Sweep animation -->
                 <div class="at-sweep" aria-hidden="true"></div>
 

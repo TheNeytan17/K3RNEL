@@ -1,0 +1,22 @@
+<figure class="holo" role="group" [attr.aria-label]="'cyberware.system.skeleton.groupLabel' | transloco">
+  <div class="holo__stage">
+    <img class="holo__img" src="BodyHologramTall.jpg" width="768" height="1536" alt="" aria-hidden="true" />
+
+    @for (h of hotspots(); track h.part.id) {
+    <button type="button" class="holo__spot" [class.holo__spot--left]="h.side === 'left'"
+      [class.holo__spot--selected]="h.selected" [style.left.%]="h.x" [style.top.%]="h.y"
+      [attr.aria-pressed]="h.selected"
+      [attr.aria-label]="'cyberware.system.skeleton.hotspotAria' | transloco: { name: h.part.name, count: h.count }"
+      (click)="elegir(h.part.id)">
+      <span class="holo__dot" aria-hidden="true"></span>
+      <span class="holo__line" aria-hidden="true"></span>
+      <span class="holo__label" aria-hidden="true">
+        <span class="holo__label-name">{{ h.part.name }}</span>
+        <span class="holo__label-count">{{ h.count }}</span>
+      </span>
+    </button>
+    }
+  </div>
+
+  <div class="holo__scan" aria-hidden="true"></div>
+</figure>

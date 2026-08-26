@@ -61,10 +61,21 @@ export const serviceService = {
         });
     },
 
+    /**
+     * Resuelve el ProfessionalProfile a partir del id del User autenticado (JWT).
+     * Es la única fuente de verdad para la propiedad de un servicio cuando
+     * el actor es PROFESSIONAL.
+     */
+    async obtenerPerfilPorUserId(idUser: number) {
+        return prisma.professionalProfile.findUnique({
+            where: { idUser },
+        });
+    },
+
     async crear(data: CreateServiceDto) {
         await this.validateCategory(data.categoryId);
 
-        await this.validateProfessional(data.idProfessional);
+        const professional = await this.validateProfessional(data.idProfessional);
 
         if (data.specialties?.length) {
             await this.validateSpecialtys(
@@ -86,7 +97,7 @@ export const serviceService = {
                     connect: { id: data.categoryId }
                 },
                 professionalProfile: {
-                    connect: { id: data.idProfessional }
+                    connect: { id: professional.id }
                 },
                 specialties: {
                     create: data.specialties?.map((s) => ({
@@ -168,7 +179,11 @@ export const serviceService = {
         }
     },
 
-    async validateProfessional(professionalId: number) {
+    async validateProfessional(professionalId?: number) {
+        if (professionalId === undefined || professionalId === null) {
+            throw AppError.badRequest("The indicated professional does not exist");
+        }
+
         const professional = await prisma.professionalProfile.findUnique({
             where: { id: professionalId },
         });
@@ -176,5 +191,7 @@ export const serviceService = {
         if (!professional) {
             throw AppError.badRequest("The indicated professional does not exist");
         }
+
+        return professional;
     },
 };

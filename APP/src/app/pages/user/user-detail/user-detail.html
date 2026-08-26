@@ -5,7 +5,7 @@
    class="group mb-8 inline-flex items-center gap-3 font-mono text-[11px] uppercase
           tracking-[0.2em] text-[#97A0AA] transition-all hover:text-[#C8FF17]">
   <mat-icon class="!text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</mat-icon>
-  Back To User Registry
+  {{ 'user.detail.backToRegistry' | transloco }}
 </a>
 
 <!-- ══════════════════════════════════════════════════════════
@@ -19,7 +19,7 @@
       <div class="absolute inset-4 animate-spin rounded-full border-2 border-transparent border-t-[#D600FF] [animation-delay:-0.5s]"></div>
     </div>
     <span class="font-mono text-[11px] tracking-[0.16em] text-[#C8FF17] uppercase">
-      Retrieving personnel file...
+      {{ 'user.detail.loading' | transloco }}
     </span>
   </div>
 }
@@ -31,7 +31,7 @@
   <div class="flex flex-col items-center gap-4 border border-red-500/30 bg-red-500/6 p-16 text-center">
     <span class="text-5xl text-red-400">⚠</span>
     <p class="font-[Orbitron,sans-serif] text-lg font-black tracking-widest text-red-400 uppercase">
-      File Access Denied
+      {{ 'user.detail.error.accessDenied' | transloco }}
     </p>
     <p class="max-w-sm font-mono text-[13px] leading-relaxed text-[#97A0AA]">{{ error() }}</p>
   </div>
@@ -64,11 +64,11 @@
       <div class="flex items-center gap-1 font-mono text-[10px] tracking-[0.16em] uppercase">
         <span class="text-[#97A0AA]">K3RNEL</span>
         <span class="mx-1 text-[#2A3138]">//</span>
-        <span class="text-[#97A0AA]">Database</span>
+        <span class="text-[#97A0AA]">{{ 'user.detail.breadcrumb.database' | transloco }}</span>
         <span class="mx-1 text-[#2A3138]">//</span>
-        <span class="text-[#97A0AA]">Users</span>
+        <span class="text-[#97A0AA]">{{ 'user.detail.breadcrumb.active' | transloco }}</span>
         <span class="mx-1 text-[#2A3138]">//</span>
-        <span class="text-[#C8FF17]">Personnel Profile</span>
+        <span class="text-[#C8FF17]">{{ 'user.detail.breadcrumb.profile' | transloco }}</span>
       </div>
       <div class="flex items-center gap-2">
         <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full"
@@ -77,7 +77,7 @@
         <span class="font-mono text-[10px] tracking-[0.14em] uppercase"
               [class.text-[#C8FF17]]="user.state"
               [class.text-[#97A0AA]]="!user.state">
-          {{ user.state ? 'NODE ONLINE' : 'NODE DISABLED' }}
+          {{ user.state ? ('common.state.nodeOnline' | transloco) : ('common.state.nodeDisabled' | transloco) }}
         </span>
       </div>
     </div>
@@ -127,7 +127,7 @@
                 [class.bg-[#00E5FF]/8]="user.role === 'PROFESSIONAL'"
                 [class.text-[#97A0AA]]="user.role === 'USER'"
                 [class.border-[#2A3138]]="user.role === 'USER'">
-            {{ user.role }}
+            {{ ('user.roles.' + user.role) | transloco }}
           </span>
 
           <!-- Phone -->
@@ -140,16 +140,16 @@
       <!-- Quick stats (top right) -->
       <div class="hidden shrink-0 flex-col gap-3 xl:flex">
         <div class="border border-[#2A3138] bg-[#08090B] px-5 py-3 text-right">
-          <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase">User ID</p>
+          <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase">{{ 'user.detail.labels.userId' | transloco }}</p>
           <p class="mt-1 font-[Orbitron,sans-serif] text-2xl font-black text-[#C8FF17]
                     [text-shadow:0_0_16px_rgba(200,255,23,0.4)]">#{{ user.id }}</p>
         </div>
         <div class="border border-[#2A3138] bg-[#08090B] px-5 py-3 text-right">
-          <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase">Status</p>
+          <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase">{{ 'common.label.status' | transloco }}</p>
           <p class="mt-1 font-[Orbitron,sans-serif] text-lg font-black"
              [class.text-[#C8FF17]]="user.state"
              [class.text-[#97A0AA]]="!user.state">
-            {{ user.state ? 'ACTIVE' : 'DISABLED' }}
+            {{ user.state ? ('common.state.active' | transloco) : ('common.state.disabled' | transloco) }}
           </p>
         </div>
       </div>
@@ -170,40 +170,40 @@
         <div class="mb-6 flex items-center justify-between">
           <h2 class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em]
                      uppercase text-[#F5F7FA]">
-            Personal Information
+            {{ 'profile.personal.title' | transloco }}
           </h2>
           <span class="font-mono text-[10px] tracking-[0.14em] text-[#C8FF17] uppercase">
-            ✓ Verified
+            {{ 'user.detail.tags.verified' | transloco }}
           </span>
         </div>
 
         <div class="grid gap-6 md:grid-cols-2">
 
           <div class="border-b border-[#2A3138] pb-5">
-            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">Full Name</p>
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">{{ 'profile.fields.full_name' | transloco }}</p>
             <p class="font-[Orbitron,sans-serif] text-[15px] font-bold text-[#F5F7FA] uppercase tracking-[0.04em]">
               {{ user.name }}
             </p>
           </div>
 
           <div class="border-b border-[#2A3138] pb-5">
-            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">Email Address</p>
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">{{ 'profile.fields.email' | transloco }}</p>
             <p class="font-mono text-[13px] text-[#F5F7FA] break-all">{{ user.email }}</p>
           </div>
 
           <div class="border-b border-[#2A3138] pb-5 md:border-b-0">
-            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">Phone Number</p>
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">{{ 'user.detail.fields.phone' | transloco }}</p>
             <p class="font-mono text-[13px] text-[#F5F7FA]">{{ user.phone }}</p>
           </div>
 
           <div>
-            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">Account Status</p>
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">{{ 'user.detail.fields.accountStatus' | transloco }}</p>
             <span class="inline-flex items-center gap-2 font-mono text-[13px]"
                   [class.text-[#C8FF17]]="user.state"
                   [class.text-[#97A0AA]]="!user.state">
               <span class="inline-block h-1.5 w-1.5 rounded-full bg-current"
                     [class.animate-pulse]="user.state"></span>
-              {{ user.state ? 'ONLINE' : 'DISABLED' }}
+              {{ user.state ? ('common.state.online' | transloco) : ('common.state.disabled' | transloco) }}
             </span>
           </div>
 
@@ -217,10 +217,10 @@
         <div class="mb-6 flex items-center justify-between">
           <h2 class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em]
                      uppercase text-[#F5F7FA]">
-            System Log
+            {{ 'user.detail.sections.systemLog' | transloco }}
           </h2>
           <span class="font-mono text-[10px] tracking-[0.14em] text-[#97A0AA] uppercase border border-[#2A3138] px-2 py-1">
-            Secure
+            {{ 'user.detail.tags.secure' | transloco }}
           </span>
         </div>
 
@@ -229,12 +229,12 @@
           <div class="relative h-px w-full overflow-hidden mb-4">
             <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#C8FF17]/40 to-transparent animate-pulse"></div>
           </div>
-          <p><span class="text-[#C8FF17]">[OK]&nbsp;&nbsp;</span> <span class="text-[#97A0AA]">User authentication completed.</span></p>
-          <p><span class="text-[#C8FF17]">[OK]&nbsp;&nbsp;</span> <span class="text-[#97A0AA]">Neural profile synchronized.</span></p>
-          <p><span class="text-[#C8FF17]">[OK]&nbsp;&nbsp;</span> <span class="text-[#97A0AA]">Access permissions validated.</span></p>
-          <p><span class="text-yellow-400">[WARN]</span> <span class="text-[#97A0AA]">Implant sync pending...</span></p>
-          <p><span class="text-[#00E5FF]">[SYS]&nbsp;</span> <span class="text-[#97A0AA]">Node: <span class="text-[#F5F7FA]">USER_{{ user.id }}.K3RNEL.NET</span></span></p>
-          <p><span class="text-[#97A0AA]">[SYS]&nbsp;</span> <span class="text-[#2A3138]">Role clearance: <span class="text-[#F5F7FA]">{{ user.role }}</span></span></p>
+          <p><span class="text-[#C8FF17]">[OK]&nbsp;&nbsp;</span> <span class="text-[#97A0AA]">{{ 'user.detail.log.authCompleted' | transloco }}</span></p>
+          <p><span class="text-[#C8FF17]">[OK]&nbsp;&nbsp;</span> <span class="text-[#97A0AA]">{{ 'user.detail.log.neuralSynced' | transloco }}</span></p>
+          <p><span class="text-[#C8FF17]">[OK]&nbsp;&nbsp;</span> <span class="text-[#97A0AA]">{{ 'user.detail.log.permissionsValidated' | transloco }}</span></p>
+          <p><span class="text-yellow-400">[WARN]</span> <span class="text-[#97A0AA]">{{ 'user.detail.log.implantSyncPending' | transloco }}</span></p>
+          <p><span class="text-[#00E5FF]">[SYS]&nbsp;</span> <span class="text-[#97A0AA]">{{ 'user.detail.log.node' | transloco }} <span class="text-[#F5F7FA]">USER_{{ user.id }}.K3RNEL.NET</span></span></p>
+          <p><span class="text-[#97A0AA]">[SYS]&nbsp;</span> <span class="text-[#2A3138]">{{ 'user.detail.log.roleClearance' | transloco }} <span class="text-[#F5F7FA]">{{ ('user.roles.' + user.role) | transloco }}</span></span></p>
           <!-- Blinking cursor -->
           <p class="text-[#C8FF17]">▶ <span class="animate-pulse">_</span></p>
         </div>
@@ -247,10 +247,10 @@
         <div class="mb-6 flex items-center justify-between">
           <h2 class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em]
                      uppercase text-[#F5F7FA]">
-            Active Augmentations
+            {{ 'user.detail.sections.augmentations' | transloco }}
           </h2>
           <span class="font-mono text-[10px] tracking-[0.14em] text-[#D600FF] uppercase">
-            Experimental
+            {{ 'user.detail.tags.experimental' | transloco }}
           </span>
         </div>
 
@@ -258,9 +258,9 @@
                     bg-[#08090B] py-12 text-center">
           <span class="text-5xl text-[#2A3138]">⬡</span>
           <p class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-widest
-                    text-[#97A0AA] uppercase">No Cyberware Registered</p>
+                    text-[#97A0AA] uppercase">{{ 'user.detail.augmentationsEmptyTitle' | transloco }}</p>
           <p class="max-w-sm font-mono text-[11px] leading-relaxed text-[#2A3138]">
-            This panel will display installed implants once the Cyberware module is connected to this node.
+            {{ 'user.detail.augmentationsEmptyDesc' | transloco }}
           </p>
         </div>
       </section>
@@ -275,12 +275,12 @@
         <div class="absolute inset-y-0 left-0 w-[2px] bg-[#D600FF]/30"></div>
 
         <h2 class="mb-6 font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em]
-                   uppercase text-[#F5F7FA]">Security</h2>
+                   uppercase text-[#F5F7FA]">{{ 'user.detail.sections.security' | transloco }}</h2>
 
         <div class="space-y-5">
 
           <div class="border-b border-[#2A3138] pb-5">
-            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">Role</p>
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">{{ 'user.detail.fields.role' | transloco }}</p>
             <span class="font-[Orbitron,sans-serif] text-[9px] font-bold tracking-[0.14em]
                          uppercase px-3 py-1.5 border"
                   [class.text-[#D600FF]]="user.role === 'ADMIN'"
@@ -291,25 +291,25 @@
                   [class.bg-[#00E5FF]/8]="user.role === 'PROFESSIONAL'"
                   [class.text-[#97A0AA]]="user.role === 'USER'"
                   [class.border-[#2A3138]]="user.role === 'USER'">
-              {{ user.role }}
+              {{ ('user.roles.' + user.role) | transloco }}
             </span>
           </div>
 
           <div class="border-b border-[#2A3138] pb-5">
-            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">Access Level</p>
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">{{ 'user.detail.fields.accessLevel' | transloco }}</p>
             <p class="font-[Orbitron,sans-serif] text-base font-bold text-[#D600FF]">
               {{ user.role === 'ADMIN' ? 'LEVEL 07' : user.role === 'PROFESSIONAL' ? 'LEVEL 04' : 'LEVEL 01' }}
             </p>
           </div>
 
           <div class="border-b border-[#2A3138] pb-5">
-            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">User Identifier</p>
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">{{ 'user.detail.fields.identifier' | transloco }}</p>
             <p class="font-[Orbitron,sans-serif] text-xl font-black text-[#C8FF17]
                       [text-shadow:0_0_12px_rgba(200,255,23,0.4)]">#{{ user.id }}</p>
           </div>
 
           <div>
-            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">Encryption</p>
+            <p class="font-mono text-[9px] tracking-[0.2em] text-[#2A3138] uppercase mb-2">{{ 'user.detail.fields.encryption' | transloco }}</p>
             <p class="font-mono text-[12px] text-[#00E5FF]">AES-512 ● ACTIVE</p>
           </div>
 
@@ -321,13 +321,13 @@
         <div class="absolute inset-y-0 left-0 w-[2px] bg-[#C8FF17]/30"></div>
 
         <h2 class="mb-6 font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em]
-                   uppercase text-[#F5F7FA]">Statistics</h2>
+                   uppercase text-[#F5F7FA]">{{ 'user.detail.sections.statistics' | transloco }}</h2>
 
         <div class="space-y-5">
 
           <div>
             <div class="mb-2 flex items-center justify-between">
-              <span class="font-mono text-[9px] tracking-[0.16em] text-[#97A0AA] uppercase">Network Trust</span>
+              <span class="font-mono text-[9px] tracking-[0.16em] text-[#97A0AA] uppercase">{{ 'user.detail.metrics.trust' | transloco }}</span>
               <span class="font-[Orbitron,sans-serif] text-[11px] font-bold text-[#C8FF17]">96%</span>
             </div>
             <div class="h-[3px] w-full bg-[#2A3138]">
@@ -338,7 +338,7 @@
 
           <div>
             <div class="mb-2 flex items-center justify-between">
-              <span class="font-mono text-[9px] tracking-[0.16em] text-[#97A0AA] uppercase">Profile Completion</span>
+              <span class="font-mono text-[9px] tracking-[0.16em] text-[#97A0AA] uppercase">{{ 'user.detail.metrics.completion' | transloco }}</span>
               <span class="font-[Orbitron,sans-serif] text-[11px] font-bold text-[#00E5FF]">82%</span>
             </div>
             <div class="h-[3px] w-full bg-[#2A3138]">
@@ -349,7 +349,7 @@
 
           <div>
             <div class="mb-2 flex items-center justify-between">
-              <span class="font-mono text-[9px] tracking-[0.16em] text-[#97A0AA] uppercase">Security Score</span>
+              <span class="font-mono text-[9px] tracking-[0.16em] text-[#97A0AA] uppercase">{{ 'user.detail.metrics.security' | transloco }}</span>
               <span class="font-[Orbitron,sans-serif] text-[11px] font-bold text-[#D600FF]">100%</span>
             </div>
             <div class="h-[3px] w-full bg-[#2A3138]">
@@ -367,10 +367,10 @@
 
         <div class="mb-6 flex items-center justify-between">
           <h2 class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em]
-                     uppercase text-[#F5F7FA]">Recent Activity</h2>
+                     uppercase text-[#F5F7FA]">{{ 'user.detail.sections.activity' | transloco }}</h2>
           <div class="flex items-center gap-1.5">
             <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#C8FF17]"></span>
-            <span class="font-mono text-[10px] tracking-[0.12em] text-[#C8FF17] uppercase">Live</span>
+            <span class="font-mono text-[10px] tracking-[0.12em] text-[#C8FF17] uppercase">{{ 'user.detail.tags.live' | transloco }}</span>
           </div>
         </div>
 
@@ -380,8 +380,8 @@
                       transition-colors hover:border-[#C8FF17]/30">
             <span class="mt-0.5 shrink-0 text-[#C8FF17]">●</span>
             <div>
-              <p class="text-[#F5F7FA]">User profile loaded.</p>
-              <p class="mt-1 text-[10px] tracking-[0.1em] text-[#2A3138]">JUST NOW</p>
+              <p class="text-[#F5F7FA]">{{ 'user.detail.activity.profileLoaded' | transloco }}</p>
+              <p class="mt-1 text-[10px] tracking-[0.1em] text-[#2A3138]">{{ 'user.detail.time.justNow' | transloco }}</p>
             </div>
           </div>
 
@@ -389,8 +389,8 @@
                       transition-colors hover:border-[#00E5FF]/30">
             <span class="mt-0.5 shrink-0 text-[#00E5FF]">●</span>
             <div>
-              <p class="text-[#F5F7FA]">Authentication verified.</p>
-              <p class="mt-1 text-[10px] tracking-[0.1em] text-[#2A3138]">4 MIN AGO</p>
+              <p class="text-[#F5F7FA]">{{ 'user.detail.activity.authVerified' | transloco }}</p>
+              <p class="mt-1 text-[10px] tracking-[0.1em] text-[#2A3138]">{{ 'user.detail.time.minsAgo' | transloco: { n: 4 } }}</p>
             </div>
           </div>
 
@@ -398,8 +398,8 @@
                       transition-colors hover:border-[#D600FF]/30">
             <span class="mt-0.5 shrink-0 text-[#D600FF]">●</span>
             <div>
-              <p class="text-[#F5F7FA]">Database synchronized.</p>
-              <p class="mt-1 text-[10px] tracking-[0.1em] text-[#2A3138]">18 MIN AGO</p>
+              <p class="text-[#F5F7FA]">{{ 'user.detail.activity.dbSynced' | transloco }}</p>
+              <p class="mt-1 text-[10px] tracking-[0.1em] text-[#2A3138]">{{ 'user.detail.time.minsAgo' | transloco: { n: 18 } }}</p>
             </div>
           </div>
 
@@ -407,8 +407,8 @@
                       transition-colors hover:border-yellow-400/30">
             <span class="mt-0.5 shrink-0 text-yellow-400">●</span>
             <div>
-              <p class="text-[#F5F7FA]">Security audit completed.</p>
-              <p class="mt-1 text-[10px] tracking-[0.1em] text-[#2A3138]">TODAY</p>
+              <p class="text-[#F5F7FA]">{{ 'user.detail.activity.auditCompleted' | transloco }}</p>
+              <p class="mt-1 text-[10px] tracking-[0.1em] text-[#2A3138]">{{ 'user.detail.time.today' | transloco }}</p>
             </div>
           </div>
 
@@ -427,10 +427,9 @@
     <div class="flex flex-wrap items-center justify-between gap-6">
       <div>
         <h2 class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em]
-                   uppercase text-[#F5F7FA]">Administrator Actions</h2>
+                   uppercase text-[#F5F7FA]">{{ 'common.admin.actionsTitle' | transloco }}</h2>
         <p class="mt-2 max-w-md font-mono text-[12px] leading-relaxed text-[#97A0AA]">
-          Modify the user profile, suspend the account, or change access privileges.
-          All actions are logged and audited.
+          {{ 'user.detail.adminActionsDesc' | transloco }}
         </p>
       </div>
 
@@ -444,7 +443,7 @@
                  uppercase text-[#08090B] transition-all duration-200
                  hover:shadow-[0_0_24px_rgba(200,255,23,0.45)] hover:-translate-y-px
                  [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
-          <mat-icon class="!text-[16px]">edit</mat-icon> Edit Profile
+          <mat-icon class="!text-[16px]">edit</mat-icon> {{ 'common.action.editProfile' | transloco }}
         </button>
 
         <!-- Toggle state -->
@@ -461,7 +460,7 @@
           [class.border-[#C8FF17]/40]="!user.state"
           [class.hover:bg-[#C8FF17]/8]="!user.state">
           <mat-icon class="!text-[16px]">{{ user.state ? 'block' : 'check_circle' }}</mat-icon>
-          {{ user.state ? 'Disable Node' : 'Enable Node' }}
+          {{ user.state ? ('common.action.disableNode' | transloco) : ('common.action.enableNode' | transloco) }}
         </button>
 
       </div>
@@ -475,9 +474,9 @@
     <span>K3RNEL OS v4.1.0-ALPHA</span>
     <span class="flex items-center gap-2">
       <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#C8FF17]"></span>
-      <span class="text-[#97A0AA]">Connection Secure</span>
+      <span class="text-[#97A0AA]">{{ 'common.footer.connectionSecure' | transloco }}</span>
     </span>
-    <span>Personnel Database // Node {{ user.id }}</span>
+    <span>{{ 'user.detail.footer.database' | transloco: { id: user.id } }}</span>
   </footer>
 </div>
 }

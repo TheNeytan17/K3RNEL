@@ -47,8 +47,6 @@ export interface AppointmentFormModel {
     mode: MODE;
     userComment: string;
     professionalComment?: string;
-
-    appointmentImplants?: AppointmentImplant[];
 }
 
 export interface AppointmentCreateDto {
@@ -62,7 +60,8 @@ export interface AppointmentCreateDto {
     userComment?: string;
     professionalComment?: string;
 
-    appointmentImplants: AppointmentImplant[];
+    // Espeja el zod dto del API: implants: [{ id, quantity }]
+    implants: { id: number; quantity: number }[];
 
     createdAt: Date;
     updatedAt: Date;
@@ -83,4 +82,15 @@ export interface AppointmentUpdateDto {
 
     createdAt: Date;
     updatedAt: Date;
+}
+
+export interface AppointmentListResponse {
+  success: boolean;
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    pages: number;
+  };
+  data: Appointment[];
 }

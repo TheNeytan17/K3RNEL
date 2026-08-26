@@ -1,0 +1,587 @@
+// ────────────────────────────────────────────────────────────
+// K3RNEL — Cyberware System page
+// ────────────────────────────────────────────────────────────
+$primary:   #C8FF17;
+$secondary: #00E5FF;
+$tertiary:  #D600FF;
+$bg:        #08090B;
+$surface:   #111317;
+$panel:     #181C20;
+$white:     #F5F7FA;
+$muted:     #97A0AA;
+$border:    #2A3138;
+
+.cyberware-page {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% -20%, rgba($primary, 0.05), transparent 55%),
+    $bg;
+  min-height: 100vh;
+
+  // Technical grid over the whole page
+  &::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(42, 49, 56, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(42, 49, 56, 0.16) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+    -webkit-mask-image: radial-gradient(ellipse at center, #000 30%, transparent 78%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  > * {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ── Design system: page shell ────────────────────────────────
+.u-page {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 48px 24px 96px;
+}
+
+.u-tag {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: $muted;
+  text-transform: uppercase;
+
+  &--sep { color: $border; margin: 0 4px; }
+  &--active { color: $primary; }
+}
+
+.u-header {
+  position: relative;
+  background: $surface;
+  border: 1px solid $border;
+  padding: 28px 32px;
+  margin-bottom: 20px;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, transparent, $primary 40%, $secondary, transparent);
+  }
+}
+
+.u-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: rgba($primary, 0.6);
+  border-style: solid;
+
+  &--tl { top: 10px; left: 10px; border-width: 1px 0 0 1px; }
+  &--br { bottom: 10px; right: 10px; border-width: 0 1px 1px 0; }
+}
+
+.u-header__inner { position: relative; z-index: 1; }
+
+.u-header__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.u-headline {
+  font-family: 'Orbitron', sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 900;
+  color: $white;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 16px;
+
+  &__accent {
+    color: $primary;
+    animation: blink 1s step-end infinite;
+  }
+}
+
+@keyframes blink {
+
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.u-header__foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  padding-top: 20px;
+  border-top: 1px solid $border;
+}
+
+.u-desc {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  color: $muted;
+  line-height: 1.7;
+  max-width: 520px;
+  margin: 0;
+}
+
+.u-count-badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+
+  &__num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: $primary;
+    line-height: 1;
+    text-shadow: 0 0 20px rgba($primary, 0.4);
+  }
+
+  &__label {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    color: $muted;
+  }
+}
+
+// ── Catalog meta line ────────────────────────────────────────
+.meta-line {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $muted;
+  margin: 0 0 28px;
+
+  &__accent { color: $primary; margin-right: 6px; }
+  &__separator { margin: 0 8px; color: $border; }
+  &__selection { color: $secondary; }
+}
+
+.section-title {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: $white;
+  margin: 0 0 16px;
+
+  &::after {
+    content: '_';
+    color: $primary;
+    animation: blink 1s step-end infinite;
+  }
+}
+
+// ── 3-column layout: cards | hologram (center) | detail ──────
+// Proportional tracks (no fixed px): the hologram is aspect-constrained,
+// so an oversized center track leaves phantom voids on both sides.
+.catalog-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 0.9fr) minmax(340px, 1fr) minmax(290px, 1.1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+.catalog-items {
+  display: flex;
+  flex-direction: column;
+}
+
+.catalog-center {
+  position: relative;
+  // Fixed height: the hologram must NEVER resize when the selection changes
+  // (a part with many implants used to stretch this column 480 → 640px).
+  height: 640px;
+}
+
+.skeleton-stage {
+  position: absolute;
+  inset: 0;
+}
+
+.items-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+
+  // 5+ implants: two columns so the page doesn't grow too tall
+  &--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+// ── Implant card (compact: image + name + price) ─────────────
+.implant-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background:
+    linear-gradient($panel, $panel) padding-box,
+    linear-gradient(135deg, $border, rgba($secondary, 0.25)) border-box;
+  border: 1px solid transparent;
+  padding: 8px 10px;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.25s ease,
+              border-color 0.2s ease, background 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid $secondary;
+    outline-offset: 2px;
+  }
+
+  &--selected {
+    border-color: $primary;
+    background:
+      linear-gradient(rgba($primary, 0.08), rgba($primary, 0.08)) padding-box,
+      linear-gradient(135deg, rgba($primary, 0.8), rgba($primary, 0.3)) border-box;
+    box-shadow:
+      inset 0 0 0 1px rgba($primary, 0.35),
+      0 0 24px rgba($primary, 0.25);
+
+    .implant-card__name { color: $primary; }
+  }
+}
+
+.implant-card__check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 1;
+  color: $primary;
+  display: flex;
+
+  mat-icon {
+    font-size: 22px;
+    width: 22px;
+    height: 22px;
+    filter: drop-shadow(0 0 8px rgba($primary, 0.6));
+  }
+}
+
+.card-lift:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55), 0 0 18px rgba($secondary, 0.12);
+}
+
+.implant-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.implant-card__tier {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  padding: 3px 8px;
+  border: 1px solid currentColor;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+// Tier escalation: dim lime → lime → cyan → magenta → animated dual glow
+.cw-tier--1 { color: #B9CC66; }
+.cw-tier--2 { color: $primary; }
+.cw-tier--3 { color: $secondary; }
+.cw-tier--4 { color: #E879FF; }
+.cw-tier--5 {
+  color: $white;
+  background: linear-gradient(100deg, rgba($primary, 0.25), rgba($secondary, 0.25));
+  border-style: double;
+  border-width: 3px;
+  animation: tier-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes tier-glow {
+
+  0%, 100% { box-shadow: 0 0 6px rgba($primary, 0.25); }
+  50% { box-shadow: 0 0 16px rgba($secondary, 0.45); }
+}
+
+.implant-card__price {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: $primary;
+  white-space: nowrap;
+}
+
+.implant-card__img {
+  width: 100%;
+  height: 92px;
+  // `contain` (not cover): the catalog mixes small square product icons
+  // (~160x170, transparent bg) with large 16:9 screenshots — cover cropped and
+  // upscaled the icons. Contain + a dark stage keeps both types intact.
+  object-fit: contain;
+  padding: 6px;
+  box-sizing: border-box;
+  background:
+    radial-gradient(ellipse at center, rgba($secondary, 0.07), transparent 70%),
+    $panel;
+  border: 1px solid $border;
+}
+
+// Shown via inline onerror swap when the implant image is missing or fails to
+// load (same mechanism as professional-list). No display property here: the
+// Tailwind `hidden` class hides it and the inline error handler flips it to flex.
+.implant-card__fallback {
+  height: 92px; // occupies the same slot as __img
+  align-items: center;
+  justify-content: center;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: $secondary;
+  background: $surface;
+  border: 1px solid $border;
+}
+
+.implant-card__name {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $white;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+
+// ── Installation preview / booking panel ─────────────────────
+.detail-panel {
+  position: sticky;
+  top: 24px;
+  background:
+    linear-gradient($surface, $surface) padding-box,
+    linear-gradient(160deg, rgba($primary, 0.55), rgba($secondary, 0.35), $border) border-box;
+  border: 2px solid transparent;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 220px;
+
+  &__tag { margin: 0; }
+
+  &__img {
+    width: 100%;
+    // Cap the height so 16:9 screenshots don't dominate the panel and small
+    // square icons render near their native size instead of stretching to
+    // full panel width. Same "product stage" treatment as the card images.
+    max-height: 220px;
+    object-fit: contain;
+    padding: 12px;
+    box-sizing: border-box;
+    background:
+      radial-gradient(ellipse at center, rgba($secondary, 0.07), transparent 70%),
+      $panel;
+    border: 1px solid $border;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  // Shown via inline onerror swap when the selected implant image fails to
+  // load (same mechanism as professional-list). Same clip-path as __img.
+  &__img-fallback {
+    height: 180px;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 48px;
+    font-weight: 900;
+    color: $secondary;
+    background: $panel;
+    border: 1px solid $border;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+
+  &__name {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 19px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: $primary;
+    margin: 0;
+    text-shadow: 0 0 16px rgba($primary, 0.3);
+  }
+
+  &__specs {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-top: 1px solid $border;
+    border-bottom: 1px solid $border;
+    padding: 14px 0;
+  }
+
+  &__row {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  dt {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  dd {
+    margin: 0;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 13px;
+    color: $white;
+    line-height: 1.5;
+  }
+
+  dd.detail-panel__price {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: $primary;
+  }
+
+  &__desc {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $muted;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  &__hint {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 12px;
+    color: $muted;
+    line-height: 1.8;
+    margin: auto 0;
+  }
+
+  &__close { align-self: center; }
+}
+
+// ── Design system: buttons ───────────────────────────────────
+.u-btn {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: box-shadow 0.25s, transform 0.15s, background 0.2s, color 0.2s;
+
+  &--primary {
+    background: $primary;
+    color: $bg;
+    padding: 12px 24px;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+
+    &:hover {
+      box-shadow: 0 0 22px rgba($primary, 0.5);
+      transform: translateY(-1px);
+    }
+
+    &:active { transform: translateY(0) scale(0.97); }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba($secondary, 0.6), 0 0 16px rgba($primary, 0.35);
+    }
+  }
+
+  &--ghost {
+    background: transparent;
+    color: $secondary;
+    padding: 10px 23px;
+    border: 1px solid $secondary;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+
+    &:hover {
+      background: rgba($secondary, 0.07);
+      box-shadow: 0 0 16px rgba($secondary, 0.2);
+    }
+
+    &:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba($secondary, 0.6);
+    }
+  }
+
+  &--sm {
+    font-size: 10px;
+    padding: 8px 16px;
+  }
+}
+
+// ── Responsive ───────────────────────────────────────────────
+// Base layout is proportional; it scales down to ~1025px untouched
+// (track minimums + gaps total ≈ 908px).
+@media (max-width: 1024px) {
+  .catalog-layout {
+    grid-template-columns: 1fr;
+
+    .catalog-center { order: -1; height: 480px; }
+
+    .detail-panel { position: static; }
+  }
+}
+
+@media (max-width: 600px) {
+  .u-header { padding: 20px; }
+
+  .u-count-badge { align-items: flex-start; }
+
+  .catalog-center { height: 320px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .implant-card,
+  .card-lift,
+  .u-btn {
+    transition: none;
+  }
+
+  .u-headline__accent,
+  .section-title::after,
+  .cw-tier--5,
+  .blink {
+    animation: none;
+  }
+
+  .card-lift:hover,
+  .u-btn:hover {
+    transform: none;
+  }
+}

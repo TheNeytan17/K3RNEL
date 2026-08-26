@@ -629,7 +629,7 @@
                 <!-- Eyebrow -->
                 <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
                     <div style="width:40px;height:1px;background:var(--primary);"></div>
-                    <span class="tag" style="animation:flicker 5s infinite;">&lt;INIT_AUGMENTATION_SEQUENCE&gt;</span>
+                    <span class="tag" style="animation:flicker 5s infinite;">{{ 'home.hero.eyebrow' | transloco }}</span>
                     <span
                         style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--primary);animation:blink 1s infinite;">█</span>
                 </div>
@@ -637,22 +637,22 @@
                 <!-- Main headline -->
                 <h1 class="hero-headline"
                     style="font-size:clamp(3rem,5.5vw,6rem);margin-bottom:16px;color:var(--white);">
-                    UPGRADE.<br />
-                    <span class="glitch-wrap text-primary" data-text="AUGMENT.">AUGMENT.</span><br />
-                    TRANSCEND.
+                    {{ 'home.hero.headline.upgrade' | transloco }}<br />
+                    <span class="glitch-wrap text-primary"
+                        [attr.data-text]="'home.hero.headline.augment' | transloco">{{ 'home.hero.headline.augment' | transloco }}</span><br />
+                    {{ 'home.hero.headline.transcend' | transloco }}
                 </h1>
 
                 <!-- Sub -->
                 <p
                     style="font-family:'Share Tech Mono',monospace;font-size:14px;color:var(--muted);line-height:1.8;max-width:420px;margin-bottom:40px;border-left:2px solid var(--border);padding-left:16px;">
-                    K3RNEL IS THE BLACK MARKET'S MOST TRUSTED AUGMENTATION PLATFORM. CONNECT WITH CERTIFIED OPERATORS.
-                    CHOOSE YOUR IMPLANTS. BECOME SOMETHING ELSE.
+                    {{ 'home.hero.sub' | transloco }}
                 </p>
 
                 <!-- CTA row -->
                 <div style="display:flex;gap:16px;align-items:center;margin-bottom:48px;flex-wrap:wrap;">
-                    <button class="btn-primary">BOOK AN OPERATOR ↗</button>
-                    <button class="btn-ghost">BROWSE IMPLANTS</button>
+                    <button class="btn-primary">{{ 'home.hero.ctaBook' | transloco }}</button>
+                    <button class="btn-ghost">{{ 'home.hero.ctaBrowse' | transloco }}</button>
                 </div>
 
                 <!-- Stats row -->
@@ -661,19 +661,19 @@
                         <div
                             style="font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--primary);animation:neonPulse 3s ease-in-out infinite;">
                             847</div>
-                        <div class="tag">OPERATORS ONLINE</div>
+                        <div class="tag">{{ 'home.hero.stats.operatorsOnline' | transloco }}</div>
                     </div>
                     <div>
                         <div
                             style="font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--secondary);">
                             2,341</div>
-                        <div class="tag">AUGMENTATIONS TODAY</div>
+                        <div class="tag">{{ 'home.hero.stats.augmentationsToday' | transloco }}</div>
                     </div>
                     <div>
                         <div
                             style="font-family:'Orbitron',sans-serif;font-size:28px;font-weight:900;color:var(--tertiary);">
                             99.1%</div>
-                        <div class="tag">SURVIVAL RATE</div>
+                        <div class="tag">{{ 'home.hero.stats.survivalRate' | transloco }}</div>
                     </div>
                 </div>
             </div>
@@ -688,7 +688,7 @@
                         style="position:absolute;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--primary),transparent);animation:scanH 3s linear infinite;pointer-events:none;">
                     </div>
 
-                    <div class="tag" style="margin-bottom:20px;">//&nbsp;OPERATOR_FEED&nbsp;// LIVE</div>
+                    <div class="tag" style="margin-bottom:20px;">{{ 'home.hero.feed.title' | transloco }}</div>
 
                     <!-- Live ops list -->
                     <div style="display:flex;flex-direction:column;gap:12px;">
@@ -699,12 +699,12 @@
                             </div>
                             <div style="flex:1;">
                                 <div style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--white);">
-                                    IGNACIO_S &nbsp;//&nbsp; <span style="color:var(--primary);">NEUROSURGEON</span>
+                                    IGNACIO_S &nbsp;//&nbsp; <span style="color:var(--primary);">{{ 'home.hero.feed.role.neurosurgeon' | transloco }}</span>
                                 </div>
-                                <div class="tag" style="font-size:10px;margin-top:2px;">NEURAL AUGMENTATION · PRESENTIAL
+                                <div class="tag" style="font-size:10px;margin-top:2px;">{{ 'home.hero.feed.item1.category' | transloco }} · {{ 'service.list.modalityOptions.PRESENTIAL' | transloco }}
                                     · ₡350/hr</div>
                             </div>
-                            <div style="font-family:'Orbitron',monospace;font-size:10px;color:var(--primary);">AVAILABLE
+                            <div style="font-family:'Orbitron',monospace;font-size:10px;color:var(--primary);">{{ 'home.hero.feed.status.available' | transloco }}
                             </div>
                         </div>
 
@@ -715,13 +715,13 @@
                             </div>
                             <div style="flex:1;">
                                 <div style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--white);">
-                                    ALFONSO_P &nbsp;//&nbsp; <span style="color:var(--secondary);">PROSTHETICS</span>
+                                    ALFONSO_P &nbsp;//&nbsp; <span style="color:var(--secondary);">{{ 'home.hero.feed.role.prosthetics' | transloco }}</span>
                                 </div>
-                                <div class="tag" style="font-size:10px;margin-top:2px;">BIONIC PROSTHETICS · HYBRID ·
+                                <div class="tag" style="font-size:10px;margin-top:2px;">{{ 'home.hero.feed.item2.category' | transloco }} · {{ 'service.list.modalityOptions.HYBRID' | transloco }} ·
                                     ₡420/hr</div>
                             </div>
                             <div style="font-family:'Orbitron',monospace;font-size:10px;color:var(--secondary);">
-                                AVAILABLE</div>
+                                {{ 'home.hero.feed.status.available' | transloco }}</div>
                         </div>
 
                         <div
@@ -730,11 +730,11 @@
                             </div>
                             <div style="flex:1;">
                                 <div style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--white);">
-                                    RYX_C &nbsp;//&nbsp; <span style="color:var(--muted);">NANOTECH</span></div>
-                                <div class="tag" style="font-size:10px;margin-top:2px;">NANOTECHNOLOGY · VIRTUAL ·
+                                    RYX_C &nbsp;//&nbsp; <span style="color:var(--muted);">{{ 'home.hero.feed.role.nanotech' | transloco }}</span></div>
+                                <div class="tag" style="font-size:10px;margin-top:2px;">{{ 'home.hero.feed.item3.category' | transloco }} · {{ 'service.list.modalityOptions.VIRTUAL' | transloco }} ·
                                     ₡310/hr</div>
                             </div>
-                            <div style="font-family:'Orbitron',monospace;font-size:10px;color:var(--muted);">OFFLINE
+                            <div style="font-family:'Orbitron',monospace;font-size:10px;color:var(--muted);">{{ 'home.hero.feed.status.offline' | transloco }}
                             </div>
                         </div>
                     </div>
@@ -742,7 +742,7 @@
                     <!-- System load bar -->
                     <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--border);">
                         <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
-                            <span class="tag" style="font-size:10px;">NEURAL UPLINK LOAD</span>
+                            <span class="tag" style="font-size:10px;">{{ 'home.hero.feed.uplinkLoad' | transloco }}</span>
                             <span
                                 style="font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--primary);">73%</span>
                         </div>
@@ -768,17 +768,17 @@
             style="display:none;">
             <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;">
                 <div style="width:32px;height:1px;background:var(--primary);"></div>
-                <span class="tag">&lt;INIT_AUGMENTATION&gt;</span>
+                <span class="tag">{{ 'home.hero.mobile.eyebrow' | transloco }}</span>
             </div>
             <h1 class="hero-headline" style="font-size:clamp(2.5rem,12vw,4rem);margin-bottom:24px;color:var(--white);">
-                UPGRADE.<br /><span style="color:var(--primary);">AUGMENT.</span><br />TRANSCEND.
+                {{ 'home.hero.headline.upgrade' | transloco }}<br /><span style="color:var(--primary);">{{ 'home.hero.headline.augment' | transloco }}</span><br />{{ 'home.hero.headline.transcend' | transloco }}
             </h1>
             <p
                 style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--muted);line-height:1.8;margin-bottom:32px;">
-                K3RNEL // THE AUGMENTATION MARKETPLACE. BOOK CERTIFIED OPERATORS. SELECT YOUR IMPLANTS.</p>
+                {{ 'home.hero.mobile.sub' | transloco }}</p>
             <div style="display:flex;flex-direction:column;gap:12px;">
-                <button class="btn-primary" style="width:100%;text-align:center;">BOOK AN OPERATOR ↗</button>
-                <button class="btn-ghost" style="width:100%;text-align:center;">BROWSE IMPLANTS</button>
+                <button class="btn-primary" style="width:100%;text-align:center;">{{ 'home.hero.ctaBook' | transloco }}</button>
+                <button class="btn-ghost" style="width:100%;text-align:center;">{{ 'home.hero.ctaBrowse' | transloco }}</button>
             </div>
         </div>
     </section>
@@ -795,16 +795,15 @@
                 <div>
                     <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
                         <div style="width:24px;height:1px;background:var(--primary);"></div>
-                        <span class="tag">// AVAILABLE_PROCEDURES</span>
+                        <span class="tag">{{ 'home.services.tag' | transloco }}</span>
                     </div>
                     <h2
                         style="font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.04em;">
-                        WHAT OPERATORS <span style="color:var(--primary);">PERFORM</span>
+                        {{ 'home.services.heading.pre' | transloco }}<span style="color:var(--primary);">{{ 'home.services.heading.accent' | transloco }}</span>
                     </h2>
                 </div>
                 <a href="#"
-                    style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--secondary);letter-spacing:0.1em;text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:4px;">VIEW
-                    ALL SERVICES →</a>
+                    style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--secondary);letter-spacing:0.1em;text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:4px;">{{ 'home.services.viewAll' | transloco }}</a>
             </div>
 
             <!-- Service cards grid -->
@@ -821,17 +820,16 @@
                     </div>
                     <h3
                         style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">
-                        IMPLANT INSTALLATION</h3>
+                        {{ 'home.services.card1.title' | transloco }}</h3>
                     <p
                         style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:24px;">
-                        AI-guided surgical procedure for any implant in the K3RNEL catalog. Includes 48h recovery
-                        protocol and neural bonding verification.</p>
+                        {{ 'home.services.card1.description' | transloco }}</p>
                     <div
                         style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border);">
                         <span
                             style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--primary);">₡
                             400+</span>
-                        <span class="tag" style="font-size:10px;">3 OPERATORS</span>
+                        <span class="tag" style="font-size:10px;">{{ 'home.services.card1.tag' | transloco: { count: 3 } }}</span>
                     </div>
                 </div>
 
@@ -845,17 +843,16 @@
                     </div>
                     <h3
                         style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">
-                        FIRMWARE AUDIT</h3>
+                        {{ 'home.services.card2.title' | transloco }}</h3>
                     <p
                         style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:24px;">
-                        Deep-scan active implant firmware. Detects corporate backdoors, data leaks, and unauthorized
-                        telemetry. Security patch included.</p>
+                        {{ 'home.services.card2.description' | transloco }}</p>
                     <div
                         style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border);">
                         <span
                             style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--secondary);">₡
                             1,200</span>
-                        <span class="tag" style="font-size:10px;">HYBRID</span>
+                        <span class="tag" style="font-size:10px;">{{ 'service.list.modalityOptions.HYBRID' | transloco }}</span>
                     </div>
                 </div>
 
@@ -869,17 +866,16 @@
                     </div>
                     <h3
                         style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">
-                        NANOBOT THERAPY</h3>
+                        {{ 'home.services.card3.title' | transloco }}</h3>
                     <p
                         style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:24px;">
-                        RF-activated nanobot swarm for tissue repair, implant seal restoration, and bone regeneration.
-                        Neutralized automatically in 72h.</p>
+                        {{ 'home.services.card3.description' | transloco }}</p>
                     <div
                         style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border);">
                         <span
                             style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--tertiary);">₡
                             2,100</span>
-                        <span class="tag" style="font-size:10px;">PRESENTIAL</span>
+                        <span class="tag" style="font-size:10px;">{{ 'service.list.modalityOptions.PRESENTIAL' | transloco }}</span>
                     </div>
                 </div>
 
@@ -893,17 +889,16 @@
                     </div>
                     <h3
                         style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:12px;">
-                        IMPLANT CALIBRATION</h3>
+                        {{ 'home.services.card4.title' | transloco }}</h3>
                     <p
                         style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:24px;">
-                        Precision fine-tuning of any installed implant. Sensory thresholds, latency, signal filters, and
-                        firmware updates. Full catalog support.</p>
+                        {{ 'home.services.card4.description' | transloco }}</p>
                     <div
                         style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid var(--border);">
                         <span
                             style="font-family:'Orbitron',sans-serif;font-size:16px;font-weight:700;color:var(--white);">₡
                             750</span>
-                        <span class="tag" style="font-size:10px;">1HR SESSION</span>
+                        <span class="tag" style="font-size:10px;">{{ 'home.services.card4.tag' | transloco }}</span>
                     </div>
                 </div>
 
@@ -928,16 +923,15 @@
                 <div>
                     <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
                         <div style="width:24px;height:1px;background:var(--tertiary);"></div>
-                        <span class="tag">// CATALOG_HIGHLIGHTS</span>
+                        <span class="tag">{{ 'home.implants.tag' | transloco }}</span>
                     </div>
                     <h2
                         style="font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.04em;">
-                        TOP-TIER <span style="color:var(--tertiary);">IMPLANTS</span>
+                        {{ 'home.implants.heading.pre' | transloco }}<span style="color:var(--tertiary);">{{ 'home.implants.heading.accent' | transloco }}</span>
                     </h2>
                 </div>
                 <a href="#"
-                    style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--tertiary);letter-spacing:0.1em;text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:4px;">FULL
-                    CATALOG →</a>
+                    style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--tertiary);letter-spacing:0.1em;text-decoration:none;border-bottom:1px solid var(--border);padding-bottom:4px;">{{ 'home.implants.viewAll' | transloco }}</a>
             </div>
 
             <!-- Implant cards -->
@@ -951,26 +945,25 @@
                         <div
                             style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--primary);text-align:center;position:relative;z-index:1;letter-spacing:0.1em;">
                             <div style="font-size:32px;margin-bottom:4px;">🧠</div>
-                            FRONTAL CORTEX
+                            {{ 'home.implants.zone.frontalCortex' | transloco }}
                         </div>
                         <div
                             style="position:absolute;top:8px;right:8px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--primary);background:rgba(200,255,23,0.1);padding:2px 6px;border:1px solid rgba(200,255,23,0.3);">
                             MK4</div>
                     </div>
                     <div style="padding:20px;">
-                        <div class="tag" style="font-size:10px;color:var(--primary);margin-bottom:8px;">COGNITIVE
-                            ENHANCEMENT</div>
+                        <div class="tag" style="font-size:10px;color:var(--primary);margin-bottom:8px;">{{ 'home.implants.category.cognitive' | transloco }}</div>
                         <h4
                             style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
-                            CAMILLO RAM MANAGER</h4>
+                            {{ 'home.implants.items.camilloRamManager.name' | transloco }}</h4>
                         <p
                             style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:16px;">
-                            Neural RAM redistribution for simultaneous multi-task optimization.</p>
+                            {{ 'home.implants.items.camilloRamManager.description' | transloco }}</p>
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                             <span
                                 style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--primary);">₡
                                 1,200</span>
-                            <span class="tag" style="font-size:10px;">FRONTAL CORTEX</span>
+                            <span class="tag" style="font-size:10px;">{{ 'home.implants.zone.frontalCortex' | transloco }}</span>
                         </div>
                     </div>
                 </div>
@@ -982,26 +975,26 @@
                         <div
                             style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--secondary);text-align:center;position:relative;z-index:1;letter-spacing:0.1em;">
                             <div style="font-size:32px;margin-bottom:4px;">👁</div>
-                            OCULAR SYSTEM
+                            {{ 'home.implants.zone.ocular' | transloco }}
                         </div>
                         <div
                             style="position:absolute;top:8px;right:8px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--secondary);background:rgba(0,229,255,0.1);padding:2px 6px;border:1px solid rgba(0,229,255,0.3);">
                             MK3</div>
                     </div>
                     <div style="padding:20px;">
-                        <div class="tag" style="font-size:10px;color:var(--secondary);margin-bottom:8px;">OPTICAL SYSTEM
+                        <div class="tag" style="font-size:10px;color:var(--secondary);margin-bottom:8px;">{{ 'home.implants.category.optical' | transloco }}
                         </div>
                         <h4
                             style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
-                            OCULAR SYSTEM MK3</h4>
+                            {{ 'home.implants.items.ocularSystemMk3.name' | transloco }}</h4>
                         <p
                             style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:16px;">
-                            Quantum vision, 800m threat detection, AES-512 visual feed encryption.</p>
+                            {{ 'home.implants.items.ocularSystemMk3.description' | transloco }}</p>
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                             <span
                                 style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--secondary);">₡
                                 4,800</span>
-                            <span class="tag" style="font-size:10px;">OCULAR</span>
+                            <span class="tag" style="font-size:10px;">{{ 'home.implants.chip.ocular' | transloco }}</span>
                         </div>
                     </div>
                 </div>
@@ -1013,26 +1006,26 @@
                         <div
                             style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--tertiary);text-align:center;position:relative;z-index:1;letter-spacing:0.1em;">
                             <div style="font-size:32px;margin-bottom:4px;">⚔</div>
-                            ARMS
+                            {{ 'home.implants.zone.arms' | transloco }}
                         </div>
                         <div
                             style="position:absolute;top:8px;left:8px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--tertiary);background:rgba(214,0,255,0.1);padding:2px 6px;border:1px solid rgba(214,0,255,0.3);">
-                            RARE</div>
+                            {{ 'home.implants.rarity.rare' | transloco }}</div>
                     </div>
                     <div style="padding:20px;">
-                        <div class="tag" style="font-size:10px;color:var(--tertiary);margin-bottom:8px;">COMBAT
-                            ENHANCEMENT</div>
+                        <div class="tag" style="font-size:10px;color:var(--tertiary);margin-bottom:8px;">{{ 'home.implants.category.combat' | transloco }}
+                        </div>
                         <h4
                             style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
-                            MANTIS BLADES</h4>
+                            {{ 'home.implants.items.mantisBlades.name' | transloco }}</h4>
                         <p
                             style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:16px;">
-                            Tungsten retractable blades. 40ms deploy. Monowire edge replaceable.</p>
+                            {{ 'home.implants.items.mantisBlades.description' | transloco }}</p>
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                             <span
                                 style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--tertiary);">₡
                                 4,700</span>
-                            <span class="tag" style="font-size:10px;">ARMS</span>
+                            <span class="tag" style="font-size:10px;">{{ 'home.implants.zone.arms' | transloco }}</span>
                         </div>
                     </div>
                 </div>
@@ -1047,26 +1040,26 @@
                         <div
                             style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--primary);text-align:center;position:relative;z-index:1;letter-spacing:0.1em;">
                             <div style="font-size:32px;margin-bottom:4px;">⚡</div>
-                            OPERATING SYS
+                            {{ 'home.implants.zone.operatingSys' | transloco }}
                         </div>
                         <div
                             style="position:absolute;top:8px;left:8px;font-family:'Share Tech Mono',monospace;font-size:10px;color:var(--white);background:rgba(200,255,23,0.8);padding:2px 6px;color:#08090B;">
-                            LEGENDARY</div>
+                            {{ 'home.implants.rarity.legendary' | transloco }}</div>
                     </div>
                     <div style="padding:20px;">
-                        <div class="tag" style="font-size:10px;color:var(--primary);margin-bottom:8px;">COGNITIVE
-                            ENHANCEMENT</div>
+                        <div class="tag" style="font-size:10px;color:var(--primary);margin-bottom:8px;">{{ 'home.implants.category.cognitive' | transloco }}
+                        </div>
                         <h4
                             style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px;">
-                            QIANT SANDEVISTAN</h4>
+                            {{ 'home.implants.items.qiantSandevistan.name' | transloco }}</h4>
                         <p
                             style="font-family:'Share Tech Mono',monospace;font-size:11px;color:var(--muted);line-height:1.6;margin-bottom:16px;">
-                            Temporal dilation OS. 5x time stretch. 8 seconds. Most coveted implant on the market.</p>
+                            {{ 'home.implants.items.qiantSandevistan.description' | transloco }}</p>
                         <div style="display:flex;justify-content:space-between;align-items:center;">
                             <span
                                 style="font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:var(--primary);">₡
                                 8,500</span>
-                            <span class="tag" style="font-size:10px;">OPERATING SYS</span>
+                            <span class="tag" style="font-size:10px;">{{ 'home.implants.zone.operatingSys' | transloco }}</span>
                         </div>
                     </div>
                 </div>
@@ -1084,12 +1077,12 @@
             <div style="text-align:center;margin-bottom:72px;">
                 <div style="display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:12px;">
                     <div style="width:40px;height:1px;background:var(--border);"></div>
-                    <span class="tag">// PROTOCOL_SEQUENCE</span>
+                    <span class="tag">{{ 'home.steps.tag' | transloco }}</span>
                     <div style="width:40px;height:1px;background:var(--border);"></div>
                 </div>
                 <h2
                     style="font-family:'Orbitron',sans-serif;font-size:clamp(1.5rem,3vw,2.5rem);font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.04em;">
-                    HOW THE <span style="color:var(--primary);">PROCESS</span> WORKS
+                    {{ 'home.steps.heading.pre' | transloco }}<span style="color:var(--primary);">{{ 'home.steps.heading.accent' | transloco }}</span>{{ 'home.steps.heading.post' | transloco }}
                 </h2>
             </div>
 
@@ -1108,11 +1101,10 @@
                     </div>
                     <h4
                         style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">
-                        SELECT OPERATOR</h4>
+                        {{ 'home.steps.step1.title' | transloco }}</h4>
                     <p
                         style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;">
-                        Browse certified operators by specialty, modality, and availability. Check their profile and
-                        ratings.</p>
+                        {{ 'home.steps.step1.description' | transloco }}</p>
                 </div>
 
                 <div style="padding:32px 24px;text-align:center;position:relative;">
@@ -1123,10 +1115,10 @@
                     </div>
                     <h4
                         style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">
-                        CHOOSE IMPLANTS</h4>
+                        {{ 'home.steps.step2.title' | transloco }}</h4>
                     <p
                         style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;">
-                        Select implants from the K3RNEL catalog. Filter by body part, category, and performance specs.
+                        {{ 'home.steps.step2.description' | transloco }}
                     </p>
                 </div>
 
@@ -1138,11 +1130,10 @@
                     </div>
                     <h4
                         style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">
-                        BOOK SESSION</h4>
+                        {{ 'home.steps.step3.title' | transloco }}</h4>
                     <p
                         style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;">
-                        Schedule your appointment. Set date, time, and modality. System prevents scheduling conflicts
-                        automatically.</p>
+                        {{ 'home.steps.step3.description' | transloco }}</p>
                 </div>
 
                 <div style="padding:32px 24px;text-align:center;position:relative;">
@@ -1153,10 +1144,10 @@
                     </div>
                     <h4
                         style="font-family:'Orbitron',sans-serif;font-size:13px;font-weight:700;color:var(--white);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:12px;">
-                        TRANSCEND</h4>
+                        {{ 'home.steps.step4.title' | transloco }}</h4>
                     <p
                         style="font-family:'Share Tech Mono',monospace;font-size:12px;color:var(--muted);line-height:1.7;">
-                        Your operator accepts, performs the procedure, and you become something more. Leave a rating.
+                        {{ 'home.steps.step4.description' | transloco }}
                     </p>
                 </div>
 
@@ -1180,18 +1171,18 @@
         </div>
 
         <div style="max-width:900px;margin:0 auto;padding:0 24px;text-align:center;position:relative;z-index:1;">
-            <div class="tag" style="margin-bottom:16px;">// READY_TO_INITIALIZE</div>
+            <div class="tag" style="margin-bottom:16px;">{{ 'home.cta.tag' | transloco }}</div>
             <h2
                 style="font-family:'Orbitron',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:900;color:var(--white);text-transform:uppercase;letter-spacing:0.04em;margin-bottom:16px;">
-                YOUR BODY IS <span style="color:var(--primary);">HARDWARE.</span><br />
-                WE PROVIDE THE <span style="color:var(--secondary);">UPGRADES.</span>
+                {{ 'home.cta.line1' | transloco }}<span style="color:var(--primary);">{{ 'home.cta.line1Accent' | transloco }}</span><br />
+                {{ 'home.cta.line2' | transloco }}<span style="color:var(--secondary);">{{ 'home.cta.line2Accent' | transloco }}</span>
             </h2>
             <p
                 style="font-family:'Share Tech Mono',monospace;font-size:13px;color:var(--muted);margin-bottom:40px;line-height:1.8;">
-                JOIN 2,300+ OPERATORS AND CLIENTS ALREADY ON THE PLATFORM. NO CORPORATE RESTRICTIONS. NO WAITLISTS.</p>
+                {{ 'home.cta.sub' | transloco }}</p>
             <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;">
-                <button class="btn-primary">CREATE YOUR ACCOUNT ↗</button>
-                <button class="btn-ghost">EXPLORE THE CATALOG</button>
+                <button class="btn-primary">{{ 'home.cta.createAccount' | transloco }}</button>
+                <button class="btn-ghost">{{ 'home.cta.exploreCatalog' | transloco }}</button>
             </div>
         </div>
     </section>

@@ -14,11 +14,12 @@ import { forkJoin } from 'rxjs/internal/observable/forkJoin'
 import { Category } from '../../../core/models/category.model'
 import { Specialty } from '../../../core/models/specialty.model'
 import { ProfessionalProfile } from '../../../core/models/professionalProfile.model'
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 
 @Component({
   selector: 'app-service-create-page',
   standalone: true,
-  imports: [ServiceForm],
+  imports: [ServiceForm, TranslocoModule],
   templateUrl: './service-create.html',
   styleUrl: './service-create.scss',
 })
@@ -29,6 +30,7 @@ export class ServiceCreatePage {
   private readonly categoryService = inject(CategoryService)
   private readonly specialtyService = inject(SpecialtyService)
   private readonly professionalProfileService = inject(ProfessionalProfileService)
+  private readonly transloco = inject(TranslocoService)
 
   categories =  signal<Category[]>([])
   specialties = signal<Specialty[]>([])
@@ -56,7 +58,7 @@ export class ServiceCreatePage {
         this.professionals.set(professionalProfile.data ?? [])
       },
       error: () => {
-        this.error.set('No se pudieron cargar los datos del formulario')
+        this.error.set(this.transloco.translate('service.create.loadError'))
       },
       complete: () => {
         this.loading.set(false)
@@ -77,7 +79,7 @@ export class ServiceCreatePage {
           this.router.navigate(['service'])
         },
         error: () => {
-          this.error.set('Could not register the service. Please try again.')
+          this.error.set(this.transloco.translate('notifications.service.createError'))
           this.saving.set(false)
         },
         complete: () => {

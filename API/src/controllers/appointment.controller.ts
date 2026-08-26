@@ -3,6 +3,7 @@ import { StatusCodes } from "http-status-codes";
 import { appointmentService } from '../services/appointment.service';
 import { parseId } from '../utils/parse-id';
 import { sendSuccess } from '../utils/http-response';
+import { AuthRequest } from '../middlewares/auth.middleware';
 
 export class AppointmentController {
     listar = async (request: Request, response: Response, next: NextFunction) => {
@@ -71,7 +72,13 @@ export class AppointmentController {
         return response.status(StatusCodes.OK).json({ success: true, data: appointment });
     };
 
-    crear = async (request: Request, response: Response, next: NextFunction) => {
+    crear = async (request: AuthRequest, response: Response, next: NextFunction) => {
+        // El idUser del token manda: un usuario solo puede crear citas para sí mismo,
+        // salvo ADMIN que puede crear en nombre de otros.
+        if (request.user && request.user.role !== 'ADMIN') {
+            request.body.idUser = request.user.id;
+        }
+
         const user = await appointmentService.crear(request.body);
         return sendSuccess(
             response,

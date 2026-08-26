@@ -36,6 +36,9 @@ import {
 
 import { User } from '../../../core/models/user.model'
 import { Service } from '../../../core/models/service.model'
+import { Implant } from '../../../core/models/Implant.model'
+import { ImplantService } from '../../../core/services/implant.service'
+import { TranslocoModule, TranslocoService } from '@jsverse/transloco'
 
 @Component({
   selector: 'app-appointment-form',
@@ -52,7 +55,8 @@ import { Service } from '../../../core/models/service.model'
     MatIconModule,
     MatProgressSpinnerModule,
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    TranslocoModule
   ],
   templateUrl: './appointment-form.html',
   styleUrl: './appointment-form.scss',
@@ -60,13 +64,22 @@ import { Service } from '../../../core/models/service.model'
 // ... imports intactos ...
 
 export class AppointmentForm {
+  private readonly transloco = inject(TranslocoService)
+  private readonly implantService = inject(ImplantService)
+
   services = input<Service[]>([], { alias: 'service' })
   appointment = input<Appointment | null>(null)
   user = input<User | null>(null)
   saving = input<boolean>(false)
 
+  /** Ids de implantes heredados del loadout de cyberware (?implants=...). */
+  implantIds = input<number[]>([])
+
   guardar = output<AppointmentCreateDto | AppointmentUpdateDto>()
   cancelar = output<void>()
+
+  /** Chips del handoff: implantes seleccionados en la página de cyberware. */
+  implants = signal<Implant[]>([])
 
   AppointmentModel = signal<AppointmentFormModel>({
     idUser: 0,
@@ -78,14 +91,25 @@ export class AppointmentForm {
     mode: 'PRESENTIAL',
     userComment: '',
     professionalComment: '',
-    appointmentImplants: [],
   })
 
+  // Validation messages are resolved lazily at validation time so they
+  // follow the active Transloco language.
   AppointmentForm = form(this.AppointmentModel, (path) => {
-    required(path.idUser, { message: 'The user ID is required' })
-    required(path.idService, { message: 'The service ID is required' })
-    required(path.idProfessional, { message: 'The professional ID is required' })
-    required(path.appointmentDate, { message: 'The appointment date is required' })
+    const requiredMessage = () => this.transloco.translate('validation.required')
+
+    // ── Service / professional ────────────────────────────────────
+    // required() alone is NOT enough for numeric selects: signal forms only
+    // treat NaN as an "empty" number, so the initial 0 would pass silently.
+    // A positive-selection rule is layered on top to force a real pick.
+    required(path.idService, { message: requiredMessage })
+    validate(path.idService, ({ value }) => this.notSelectedError(value()))
+
+    required(path.idProfessional, { message: requiredMessage })
+    validate(path.idProfessional, ({ value }) => this.notSelectedError(value()))
+
+    // ── Appointment date: required + not in the past ──────────────
+    required(path.appointmentDate, { message: requiredMessage })
     validate(path.appointmentDate, ({ value }) => {
       const selected = value()
       if (!selected) return undefined
@@ -94,13 +118,55 @@ export class AppointmentForm {
       startOfToday.setHours(0, 0, 0, 0)
 
       return selected.getTime() < startOfToday.getTime()
-        ? { kind: 'pastDate', message: 'The appointment date cannot be in the past' }
+        ? { kind: 'pastDate', message: this.transloco.translate('validation.pastDate') }
         : undefined
     })
-    required(path.startTime, { message: 'The start time is required' })
-    required(path.endTime, { message: 'The end time is required' })
-    required(path.mode, { message: 'The mode is required' })
+
+    // ── Start time: required + strict range (0 < start < 24) ──────
+    required(path.startTime, { message: requiredMessage })
+    validate(path.startTime, ({ value }) => this.hourRangeError(value()))
+
+    // ── End time: required + range + strictly after start ─────────
+    // Cross-field rule: reads the sibling startTime field state inside the
+    // validation computation so it re-runs reactively when start changes.
+    required(path.endTime, { message: requiredMessage })
+    validate(path.endTime, ({ value }) => this.endTimeError(value()))
+
+    // ── Modality: auto-filled from service, kept required as guard ─
+    required(path.mode, { message: requiredMessage })
   })
+
+  /** Error for numeric selectors stuck at their 0 "nothing picked" value. */
+  private notSelectedError(value: unknown) {
+    if (typeof value === 'number' && !Number.isNaN(value) && value > 0) return undefined
+    return { kind: 'required' as const, message: this.transloco.translate('validation.required') }
+  }
+
+  /** Strict hour-range error: value must be within (0, 24), fractions allowed. */
+  private hourRangeError(value: unknown) {
+    if (typeof value !== 'number' || Number.isNaN(value)) return undefined
+    if (value <= 0 || value >= 24) {
+      return { kind: 'hourRange' as const, message: this.transloco.translate('validation.hourRange') }
+    }
+    return undefined
+  }
+
+  /** End-time error chain: range first, then strictly-after-start. */
+  private endTimeError(value: unknown) {
+    const rangeError = this.hourRangeError(value)
+    if (rangeError) return rangeError
+
+    // Sibling read happens at validation time (inside the reactive
+    // computation), so endTime re-validates whenever startTime changes.
+    const start = this.AppointmentForm?.startTime()?.value()
+    if (typeof value === 'number' && typeof start === 'number' && !Number.isNaN(start) && value <= start) {
+      return {
+        kind: 'endAfterStart' as const,
+        message: this.transloco.translate('validation.endAfterStart'),
+      }
+    }
+    return undefined
+  }
 
   /** Earliest selectable date for the datepicker (today). */
   protected readonly minDate = new Date()
@@ -113,12 +179,63 @@ export class AppointmentForm {
     return this.services().find(s => s.id === serviceId) ?? null
   })
 
+  /** Con chips del handoff solo se ofrecen los servicios que instalan implantes. */
+  serviciosDisponibles = computed(() =>
+    this.implants().length === 0
+      ? this.services()
+      : this.services().filter(s => s.allowsImplants)
+  )
+
+  /** Subtotal de implantes del loadout (quantity 1 c/u). */
+  implantesSubtotal = computed(() =>
+    this.implants().reduce((acc, implant) => acc + Number(implant.basePrice ?? 0), 0)
+  )
+
+  /** Total estimado de la sesión: precio del servicio + implantes. */
+  precioTotal = computed(
+    () => Number(this.selectedService()?.basePrice ?? 0) + this.implantesSubtotal()
+  )
+
   constructor() {
     effect(() => {
       const currentUser = this.user()
       if (currentUser && !this.appointment()) {
         this.AppointmentModel.update(m => ({ ...m, idUser: currentUser.id }))
       }
+    })
+
+    // Handoff desde cyberware: carga los chips con los implantes pedidos.
+    effect(() => {
+      const ids = this.implantIds()
+      if (ids.length === 0) return
+
+      untracked(() =>
+        this.implantService.listarActivos().subscribe({
+          next: ({ data }) => {
+            const porId = new Map((data ?? []).map(implant => [implant.id, implant]))
+            // Preserva el orden de selección del usuario (no el del API).
+            const chips = ids
+              .map(id => porId.get(id))
+              .filter((implant): implant is Implant => implant !== undefined)
+            this.implants.set(chips)
+          },
+          error: () => {
+            // Fallo silencioso: los chips simplemente quedan vacíos.
+          },
+        })
+      )
+    })
+
+    // Con chips activos, si el servicio elegido no es de instalación de
+    // implantes, resetea el servicio y sus campos auto-rellenados.
+    effect(() => {
+      if (this.implants().length === 0) return
+
+      const currentServiceId = this.AppointmentModel().idService
+      if (currentServiceId === 0) return
+      if (this.serviciosDisponibles().some(s => s.id === currentServiceId)) return
+
+      untracked(() => this.onServiceChange(0))
     })
 
     effect(() => {
@@ -141,7 +258,6 @@ export class AppointmentForm {
         mode: currentAppointment.mode,
         userComment: currentAppointment.userComment ?? '',
         professionalComment: currentAppointment.professionalComment ?? '',
-        appointmentImplants: currentAppointment.appointmentImplants ?? [],
       })
     })
   }
@@ -173,6 +289,20 @@ export class AppointmentForm {
       mode: foundService?.mode ?? 'PRESENTIAL',
       endTime: currentStartTime + duration
     }))
+
+    // Chips activos + servicio elegido que no instala implantes → limpia el handoff.
+    if (
+      this.implants().length > 0 &&
+      foundService !== undefined &&
+      !foundService.allowsImplants
+    ) {
+      this.implants.set([])
+    }
+  }
+
+  /** Quita un chip del handoff (el servicio vuelve a la lista completa). */
+  quitarImplante(implantId: number) {
+    this.implants.update(lista => lista.filter(implant => implant.id !== implantId))
   }
 
   /**
@@ -201,7 +331,6 @@ export class AppointmentForm {
       mode: 'PRESENTIAL',
       userComment: '',
       professionalComment: '',
-      appointmentImplants: [],
     })
   }
 
@@ -236,7 +365,6 @@ export class AppointmentForm {
 
   private emitirGuardar() {
     const dto = this.buildDto()
-    console.log('Emitting guardar with DTO:', dto)
     this.guardar.emit(dto)
   }
 
@@ -253,7 +381,8 @@ export class AppointmentForm {
       userComment: value.userComment ?? '',
       professionalComment: value.professionalComment ?? '',
 
-      appointmentImplants: value.appointmentImplants ?? [],
+      // Espeja el zod dto del API: implants: [{ id, quantity }]
+      implants: this.implants().map(i => ({ id: i.id, quantity: 1 })),
 
       createdAt: new Date(),
       updatedAt: new Date(),

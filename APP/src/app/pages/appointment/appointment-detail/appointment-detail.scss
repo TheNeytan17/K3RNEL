@@ -12,6 +12,7 @@ $white: #F5F7FA;
 $muted: #97A0AA;
 $border: #2A3138;
 $danger: #EF4444;
+$success: #22C55E;
 
 
 
@@ -821,4 +822,311 @@ $danger: #EF4444;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: $muted;
+}
+
+// ── Header status actions (same visual language as the agenda modals) ──
+.u-header__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.u-action-btn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid $border;
+    padding: 10px 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    color: $muted;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+
+    mat-icon { font-size: 16px; width: 16px; height: 16px; }
+
+    &:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    &:focus-visible {
+        outline: none;
+        box-shadow: 0 0 0 2px rgba($secondary, 0.55);
+    }
+
+    &--accept {
+        color: $success;
+        border-color: rgba($success, 0.4);
+        background: rgba($success, 0.06);
+        &:not(:disabled):hover { background: rgba($success, 0.14); box-shadow: 0 0 12px rgba($success, 0.2); }
+    }
+
+    &--reject {
+        color: $danger;
+        border-color: rgba($danger, 0.4);
+        background: rgba($danger, 0.06);
+        &:not(:disabled):hover { background: rgba($danger, 0.14); box-shadow: 0 0 12px rgba($danger, 0.2); }
+    }
+
+    &--complete {
+        color: $secondary;
+        border-color: rgba($secondary, 0.4);
+        background: rgba($secondary, 0.06);
+        &:not(:disabled):hover { background: rgba($secondary, 0.14); box-shadow: 0 0 12px rgba($secondary, 0.2); }
+    }
+
+    &--cancel {
+        color: #ef4444;
+        border-color: rgba(239, 68, 68, 0.55);
+        &:not(:disabled):hover {
+            color: #ff6b6b;
+            border-color: rgba(239, 68, 68, 0.85);
+            background: rgba(239, 68, 68, 0.1);
+        }
+    }
+}
+
+// ═══ Action confirmation modal (cx-*) — ported from the agenda pages ═══
+// ════════════════════════════════════════════════════════════════════
+
+.cx-overlay {
+	position: fixed;
+	inset: 0;
+	z-index: 9500;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 24px;
+	background: rgba(8, 9, 11, 0.88);
+	backdrop-filter: blur(6px);
+	animation: cx-fade 0.2s ease both;
+}
+
+@keyframes cx-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+.cx-modal {
+	position: relative;
+	width: 100%;
+	max-width: 460px;
+	background: #111317;
+	border: 1px solid rgba($border, 1);
+	padding: 22px 26px;
+	overflow: hidden;
+	animation: cx-shake-in 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+	// accent arrives inline via [style.--cx-accent]
+	--cx-accent: #{$primary};
+
+	// top bar in the action color
+	&::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3px;
+		background: var(--cx-accent, #{$primary});
+		box-shadow: 0 0 14px var(--cx-accent, #{$primary});
+	}
+}
+
+@keyframes cx-shake-in {
+
+	0% {
+		opacity: 0;
+		transform: translateY(14px);
+	}
+
+	35% { transform: translateX(-6px); }
+
+	55% { transform: translateX(5px); }
+
+	75% { transform: translateX(-2px); }
+
+	100% {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+.cx-topbar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin-bottom: 10px;
+}
+
+.cx-warn-icon {
+	color: var(--cx-accent, #{$primary});
+	font-size: 20px !important;
+	width: 20px !important;
+	height: 20px !important;
+	filter: drop-shadow(0 0 8px var(--cx-accent, #{$primary}));
+}
+
+.cx-tag {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 10px;
+	letter-spacing: 0.24em;
+	color: var(--cx-accent, #{$muted});
+	text-transform: uppercase;
+}
+
+.cx-title {
+	font-family: 'Orbitron', sans-serif;
+	font-size: 1.15rem;
+	font-weight: 900;
+	letter-spacing: 0.05em;
+	color: $white;
+	margin: 0 0 8px;
+	text-transform: uppercase;
+}
+
+.cx-question {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 12px;
+	line-height: 1.7;
+	color: $muted;
+	margin: 0 0 14px;
+}
+
+.cx-cita {
+	border: 1px solid $border;
+	background: rgba(13, 15, 19, 0.8);
+	padding: 12px 16px;
+	margin-bottom: 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+
+	&__servicio {
+		font-family: 'Orbitron', sans-serif;
+		font-size: 13px;
+		font-weight: 700;
+		color: $white;
+	}
+
+	&__detalle {
+		font-family: 'Share Tech Mono', monospace;
+		font-size: 11px;
+		color: $muted;
+	}
+}
+
+.cx-motivo-label {
+	display: block;
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 9px;
+	letter-spacing: 0.18em;
+	color: $muted;
+	text-transform: uppercase;
+	margin-bottom: 5px;
+}
+
+.cx-motivo {
+	width: 100%;
+	background: rgba(13, 15, 19, 0.8);
+	border: 1px solid $border;
+	color: $white;
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 12px;
+	padding: 10px 12px;
+	outline: none;
+	box-sizing: border-box;
+
+	&:focus {
+		border-color: var(--cx-accent, #{$primary});
+		box-shadow: 0 0 0 1px rgba($primary, 0.25);
+	}
+}
+
+.cx-error {
+	font-family: 'Share Tech Mono', monospace;
+	font-size: 11px;
+	color: $danger;
+	margin: 0 0 10px;
+}
+
+.cx-actions {
+	display: flex;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.cx-btn {
+	flex: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	font-family: 'Orbitron', sans-serif;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	padding: 11px 14px;
+	cursor: pointer;
+	background: transparent;
+	border: 1px solid $border;
+	color: $muted;
+	transition: all 0.18s ease;
+	clip-path: polygon(
+		0 0, calc(100% - 9px) 0, 100% 9px,
+		100% 100%, 9px 100%, 0 calc(100% - 9px)
+	);
+
+	mat-icon { font-size: 15px; width: 15px; height: 15px; }
+
+	&:disabled {
+		opacity: 0.5;
+		cursor: wait;
+	}
+
+	&:focus-visible {
+		outline: none;
+		box-shadow: 0 0 0 2px rgba($secondary, 0.55);
+	}
+
+	&--ghost:hover:not(:disabled) {
+		color: $white;
+		border-color: rgba(#f5f7fa, 0.4);
+	}
+
+	&--accept {
+		color: #22c55e;
+		border-color: rgba(34, 197, 94, 0.65);
+		background: rgba(34, 197, 94, 0.12);
+	}
+
+	&--reject,
+	&--cancel {
+		color: #ef4444;
+		border-color: rgba(239, 68, 68, 0.65);
+		background: rgba(239, 68, 68, 0.12);
+	}
+
+	&--complete {
+		color: #00e5ff;
+		border-color: rgba(0, 229, 255, 0.65);
+		background: rgba(0, 229, 255, 0.1);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.cx-overlay,
+	.cx-modal {
+		animation: none;
+	}
 }

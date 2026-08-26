@@ -1,21 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { toast } from 'ngx-sonner';
-
-export enum ToastType {
-    Success = 'success',
-    Info = 'info',
-    Warning = 'warning',
-    Error = 'error',
-}
-
-export interface ToastOptions {
-    title?: string | null;
-    message: string;
-    type?: ToastType;
-    duration?: number;
-    redirectTo?: string;
-}
+import { ToastType, ToastOptions } from '../models/notification.model';
 
 @Injectable({
     providedIn: 'root',

@@ -2,7 +2,7 @@
 <a routerLink="/admin/categories"
    class="group mb-8 inline-flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.2em] text-[#97A0AA] transition-all hover:text-[#C8FF17]">
   <mat-icon class="!text-[18px] transition-transform group-hover:-translate-x-1">arrow_back</mat-icon>
-  Back To Categories
+  {{ 'category.detail.backToCategories' | transloco }}
 </a>
 
 @if(loading()){
@@ -12,13 +12,13 @@
       <div class="absolute inset-2 animate-spin rounded-full border-2 border-transparent border-t-[#00E5FF] [animation-delay:-0.25s]"></div>
       <div class="absolute inset-4 animate-spin rounded-full border-2 border-transparent border-t-[#D600FF] [animation-delay:-0.5s]"></div>
     </div>
-    <span class="font-mono text-[11px] tracking-[0.16em] text-[#C8FF17] uppercase">Retrieving category file...</span>
+    <span class="font-mono text-[11px] tracking-[0.16em] text-[#C8FF17] uppercase">{{ 'category.detail.loading' | transloco }}</span>
   </div>
 }
 @else if(error()){
   <div class="flex flex-col items-center gap-4 border border-red-500/30 bg-red-500/6 p-16 text-center">
     <span class="text-5xl text-red-400">⚠</span>
-    <p class="font-[Orbitron,sans-serif] text-lg font-black tracking-widest text-red-400 uppercase">Category Access Denied</p>
+    <p class="font-[Orbitron,sans-serif] text-lg font-black tracking-widest text-red-400 uppercase">{{ 'category.detail.error.accessDenied' | transloco }}</p>
     <p class="max-w-sm font-mono text-[13px] leading-relaxed text-[#97A0AA]">{{ error() }}</p>
   </div>
 }
@@ -39,11 +39,11 @@
       <div class="flex items-center gap-1 font-mono text-[10px] tracking-[0.16em] uppercase">
         <span class="text-[#97A0AA]">K3RNEL</span>
         <span class="mx-1 text-[#2A3138]">//</span>
-        <span class="text-[#97A0AA]">Database</span>
+        <span class="text-[#97A0AA]">{{ 'category.detail.breadcrumb.database' | transloco }}</span>
         <span class="mx-1 text-[#2A3138]">//</span>
-        <span class="text-[#97A0AA]">Categories</span>
+        <span class="text-[#97A0AA]">{{ 'category.detail.breadcrumb.active' | transloco }}</span>
         <span class="mx-1 text-[#2A3138]">//</span>
-        <span class="text-[#C8FF17]">Category Profile</span>
+        <span class="text-[#C8FF17]">{{ 'category.detail.breadcrumb.profile' | transloco }}</span>
       </div>
       <div class="flex items-center gap-2">
         <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full"
@@ -52,7 +52,7 @@
         <span class="font-mono text-[10px] tracking-[0.14em] uppercase"
               [class.text-[#C8FF17]]="category.state"
               [class.text-[#97A0AA]]="!category.state">
-          {{ category.state ? 'NODE ONLINE' : 'NODE DISABLED' }}
+          {{ category.state ? ('common.state.nodeOnline' | transloco) : ('common.state.nodeDisabled' | transloco) }}
         </span>
       </div>
     </div>
@@ -76,15 +76,15 @@
 
       <div class="hidden shrink-0 flex-col gap-3 xl:flex">
         <div class="border border-[#2A3138] bg-[#08090B] px-5 py-3 text-right">
-          <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase">Category ID</p>
+          <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase">{{ 'category.detail.labels.categoryId' | transloco }}</p>
           <p class="mt-1 font-[Orbitron,sans-serif] text-2xl font-black text-[#C8FF17] [text-shadow:0_0_16px_rgba(200,255,23,0.4)]">#{{ category.id }}</p>
         </div>
         <div class="border border-[#2A3138] bg-[#08090B] px-5 py-3 text-right">
-          <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase">Status</p>
+          <p class="font-mono text-[9px] tracking-[0.2em] text-[#97A0AA] uppercase">{{ 'common.label.status' | transloco }}</p>
           <p class="mt-1 font-[Orbitron,sans-serif] text-lg font-black"
              [class.text-[#C8FF17]]="category.state"
              [class.text-[#97A0AA]]="!category.state">
-            {{ category.state ? 'ACTIVE' : 'DISABLED' }}
+            {{ category.state ? ('common.state.active' | transloco) : ('common.state.disabled' | transloco) }}
           </p>
         </div>
       </div>
@@ -96,14 +96,14 @@
     <div class="absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-[#C8FF17]/40 to-transparent"></div>
     <div class="flex flex-wrap items-center justify-between gap-6">
       <div>
-        <h2 class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em] uppercase text-[#F5F7FA]">Administrator Actions</h2>
+        <h2 class="font-[Orbitron,sans-serif] text-[13px] font-bold tracking-[0.12em] uppercase text-[#F5F7FA]">{{ 'common.admin.actionsTitle' | transloco }}</h2>
         <p class="mt-2 max-w-md font-mono text-[12px] leading-relaxed text-[#97A0AA]">
-          Edit category details, toggle its active state, or permanently delete it from the database.
+          {{ 'category.detail.adminActionsDesc' | transloco }}
         </p>
       </div>
       <div class="flex flex-wrap gap-3">
         <button class="inline-flex cursor-pointer items-center gap-2 bg-[#C8FF17] px-5 py-3 font-[Orbitron,sans-serif] text-[11px] font-bold tracking-[0.14em] uppercase text-[#08090B] transition-all duration-200 hover:shadow-[0_0_24px_rgba(200,255,23,0.45)] hover:-translate-y-px [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]">
-          <mat-icon class="!text-[16px]">edit</mat-icon> Edit Category
+          <mat-icon class="!text-[16px]">edit</mat-icon> {{ 'category.detail.actions.edit' | transloco }}
         </button>
         <button (click)="toggleState(category.id)"
                 class="inline-flex cursor-pointer items-center gap-2 border bg-transparent px-5 py-3 font-[Orbitron,sans-serif] text-[11px] font-bold tracking-[0.14em] uppercase transition-all duration-200 [clip-path:polygon(0_0,calc(100%-10px)_0,100%_10px,100%_100%,10px_100%,0_calc(100%-10px))]"
@@ -114,7 +114,7 @@
                 [class.border-[#C8FF17]/40]="!category.state"
                 [class.hover:bg-[#C8FF17]/8]="!category.state">
           <mat-icon class="!text-[16px]">{{ category.state ? 'block' : 'check_circle' }}</mat-icon>
-          {{ category.state ? 'Disable Node' : 'Enable Node' }}
+          {{ category.state ? ('common.action.disableNode' | transloco) : ('common.action.enableNode' | transloco) }}
         </button>
       </div>
     </div>
@@ -125,9 +125,9 @@
     <span>K3RNEL OS v4.1.0-ALPHA</span>
     <span class="flex items-center gap-2">
       <span class="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#C8FF17]"></span>
-      <span class="text-[#97A0AA]">Connection Secure</span>
+      <span class="text-[#97A0AA]">{{ 'common.footer.connectionSecure' | transloco }}</span>
     </span>
-    <span>Category Database // Node {{ category.id }}</span>
+    <span>{{ 'category.detail.footer.database' | transloco: { id: category.id } }}</span>
   </footer>
 </div>
 }

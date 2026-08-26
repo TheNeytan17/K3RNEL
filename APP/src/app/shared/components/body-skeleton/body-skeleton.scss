@@ -1,0 +1,239 @@
+// ────────────────────────────────────────────────────────────
+// K3RNEL — Interactive body hologram (ripperdoc-style picker)
+// ────────────────────────────────────────────────────────────
+$primary:   #C8FF17;
+$secondary: #00E5FF;
+$panel:     #181C20;
+$white:     #F5F7FA;
+$border:    #2A3138;
+
+:host { display: block; height: 100%; }
+
+.holo {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  // Matches the JPEG's own background (rgb(1,1,1)) so the image edges
+  // are invisible — no "cropped patch" seam against the panel.
+  background: #010101;
+  border: 1px solid $border;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  overflow: hidden;
+
+  // Resplandor del proyector detrás del cuerpo
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 62%, rgba(0, 229, 255, 0.08), transparent 55%);
+    pointer-events: none;
+    z-index: 1;
+  }
+}
+
+// Escenario interior anclado a la proporción 1:2 de la imagen: los hotspots
+// se posicionan en % de ESTE contenedor para no desalinearse de la anatomía.
+// Las etiquetas pueden desbordarlo hacia los costados del panel sin cortarse.
+.holo__stage {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 1 / 2;
+  margin: 0 auto;
+}
+
+.holo__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+// Scanlines estáticas + barrido vertical tipo holograma
+.holo__scan {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.025) 0 1px, transparent 1px 4px),
+    linear-gradient(180deg, transparent 0%, rgba($secondary, 0.12) 50%, transparent 100%);
+  background-size: 100% 100%, 100% 260px;
+  background-repeat: no-repeat;
+  animation: holo-sweep 7s linear infinite;
+}
+
+@keyframes holo-sweep {
+
+  0% { background-position: 0 0, 0 -260px; }
+  100% { background-position: 0 0, 0 720px; }
+}
+
+// ── Hotspot clickeable: punto + línea + etiqueta ─────────────
+// Un solo <button> por parte del cuerpo: el círculo se ancla a la coordenada
+// anatómica y la línea + etiqueta salen hacia el lado definido. Todo el
+// conjunto es clicable.
+.holo__spot {
+  position: absolute;
+  z-index: 3;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid $secondary;
+    outline-offset: 3px;
+    border-radius: 50%;
+  }
+}
+
+.holo__dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: rgba($secondary, 0.18);
+  border: 2px solid $secondary;
+  box-shadow: 0 0 10px rgba($secondary, 0.55);
+  transition: transform 0.15s ease, box-shadow 0.25s ease,
+              background 0.2s ease, border-color 0.2s ease;
+
+  // Anillo de puntería pulsante
+  &::after {
+    content: '';
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    border: 1px solid rgba($secondary, 0.55);
+    animation: dot-pulse 2.2s ease-out infinite;
+  }
+}
+
+// Línea conectora hacia la etiqueta
+.holo__line {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 8px);
+  width: 14px;
+  height: 1px;
+  background: rgba($secondary, 0.55);
+  transition: background 0.2s ease;
+}
+
+// Etiqueta HUD flotante (parte del botón, también clicable)
+.holo__label {
+  position: absolute;
+  top: 50%;
+  left: calc(50% + 22px);
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 3px 7px;
+  background: rgba($panel, 0.92);
+  border: 1px solid $border;
+  clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+  font-family: 'Share Tech Mono', monospace;
+  white-space: nowrap;
+  opacity: 0.78;
+  transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+// Espejo para el lado izquierdo
+.holo__spot--left {
+  .holo__line { left: auto; right: calc(50% + 8px); }
+
+  .holo__label { left: auto; right: calc(50% + 22px); }
+}
+
+// Estados hover / seleccionado sobre TODO el hotspot
+.holo__spot:hover {
+  .holo__dot {
+    background: rgba($secondary, 0.45);
+    box-shadow: 0 0 16px rgba($secondary, 0.8);
+    transform: translate(-50%, -50%) scale(1.15);
+  }
+
+  .holo__line { background: rgba($secondary, 0.9); }
+
+  .holo__label {
+    opacity: 1;
+    border-color: rgba($secondary, 0.65);
+    box-shadow: 0 0 12px rgba($secondary, 0.3);
+  }
+}
+
+.holo__spot--selected {
+  .holo__dot {
+    background: $primary;
+    border-color: $primary;
+    box-shadow: 0 0 18px rgba($primary, 0.85);
+
+    &::after {
+      border-color: rgba($primary, 0.8);
+      animation-duration: 1.4s;
+    }
+  }
+
+  .holo__line { background: rgba($primary, 0.8); }
+
+  .holo__label {
+    opacity: 1;
+    border-color: rgba($primary, 0.65);
+    box-shadow: 0 0 12px rgba($primary, 0.25);
+  }
+}
+
+@keyframes dot-pulse {
+
+  0% { transform: scale(0.6); opacity: 1; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+
+.holo__label-name {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $white;
+}
+
+.holo__label-count {
+  font-size: 10px;
+  color: $secondary;
+}
+
+.holo__spot--selected .holo__label-name,
+.holo__spot--selected .holo__label-count { color: $primary; }
+
+// ── Responsive ───────────────────────────────────────────────
+@media (max-width: 600px) {
+  .holo__spot { width: 20px; height: 20px; }
+
+  .holo__dot {
+    width: 11px;
+    height: 11px;
+  }
+
+  .holo__label { padding: 2px 5px; }
+
+  .holo__label-name,
+  .holo__label-count { font-size: 8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .holo__scan { animation: none; }
+
+  .holo__dot,
+  .holo__line,
+  .holo__label { transition: none; }
+
+  .holo__dot::after { animation: none; }
+}

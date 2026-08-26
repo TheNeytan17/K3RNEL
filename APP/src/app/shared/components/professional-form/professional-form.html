@@ -12,31 +12,31 @@
         <div class="u-header__breadcrumb">
           <span class="u-tag">K3RNEL</span>
           <span class="u-tag u-tag--sep">//</span>
-          <span class="u-tag">PROFESSIONAL_REGISTRY</span>
+          <span class="u-tag">{{ 'professional.form.crumbRegistry' | transloco }}</span>
           <span class="u-tag u-tag--sep">//</span>
           <span class="u-tag u-tag--active">
-            {{ isEdit() ? 'EDIT_NODE' : 'CREATE_NODE' }}
+            {{ isEdit() ? ('professional.form.crumbEdit' | transloco) : ('professional.form.crumbCreate' | transloco) }}
           </span>
         </div>
 
         <div class="u-header__status">
           <span class="u-pulse-dot"></span>
           <span class="u-tag">
-            {{ isEdit() ? 'PATCHING RECORD' : 'AWAITING INPUT' }}
+            {{ isEdit() ? ('professional.form.statusEdit' | transloco) : ('professional.form.statusCreate' | transloco) }}
           </span>
         </div>
       </div>
 
       <h1 class="u-headline">
-        {{ isEdit() ? 'Update Professional' : 'Create Professional' }}
+        {{ isEdit() ? ('professional.form.titleEdit' | transloco) : ('professional.form.titleCreate' | transloco) }}
         <span class="u-headline__accent">_</span>
       </h1>
 
       <div class="u-header__foot">
         <p class="u-desc">
           {{ isEdit()
-          ? 'Modify the parameters of an existing professional node in the network.'
-          : 'Register a new professional operator into the network.' }}
+          ? ('professional.form.descEdit' | transloco)
+          : ('professional.form.descCreate' | transloco) }}
         </p>
       </div>
 
@@ -50,14 +50,14 @@
     <div class="absolute inset-y-0 left-0 w-[2px] bg-[#00E5FF]/40"></div>
 
     <h2 class="mb-8 font-[Orbitron,sans-serif] text-sm uppercase tracking-widest text-[#00E5FF]">
-      Identity Core
+      {{ 'professional.form.sectionIdentity' | transloco }}
     </h2>
 
     <div class="grid gap-6 md:grid-cols-2">
 
       <!-- NAME -->
       <mat-form-field appearance="outline" class="u-mat-field">
-        <mat-label>Full Name</mat-label>
+        <mat-label>{{ 'professional.form.fields.fullName' | transloco }}</mat-label>
         <mat-icon matPrefix>person</mat-icon>
         <input matInput [formField]="professionalProfileForm.user.name">
 
@@ -71,7 +71,7 @@
 
       <!-- EMAIL -->
       <mat-form-field appearance="outline" class="u-mat-field">
-        <mat-label>Email</mat-label>
+        <mat-label>{{ 'professional.form.fields.email' | transloco }}</mat-label>
         <mat-icon matPrefix>alternate_email</mat-icon>
         <input matInput type="email" [formField]="professionalProfileForm.user.email">
 
@@ -85,7 +85,7 @@
 
       <!-- PHONE -->
       <mat-form-field appearance="outline" class="u-mat-field">
-        <mat-label>Phone</mat-label>
+        <mat-label>{{ 'professional.form.fields.phone' | transloco }}</mat-label>
         <mat-icon matPrefix>call</mat-icon>
         <input matInput [formField]="professionalProfileForm.user.phone">
 
@@ -99,7 +99,7 @@
 
       <!-- PASSWORD -->
       <mat-form-field appearance="outline" class="u-mat-field">
-        <mat-label>Password</mat-label>
+        <mat-label>{{ 'professional.form.fields.password' | transloco }}</mat-label>
         <mat-icon matPrefix>lock</mat-icon>
         <input matInput type="password" [formField]="professionalProfileForm.user.password">
 
@@ -121,14 +121,14 @@
     <div class="absolute inset-y-0 left-0 w-[2px] bg-[#C8FF17]/40"></div>
 
     <h2 class="mb-8 font-[Orbitron,sans-serif] text-sm uppercase tracking-widest text-[#C8FF17]">
-      Professional Configuration
+      {{ 'professional.form.sectionConfig' | transloco }}
     </h2>
 
     <div class="grid gap-6 md:grid-cols-2">
 
       <!-- TITLE -->
       <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
-        <mat-label>Professional Title</mat-label>
+        <mat-label>{{ 'professional.form.fields.title' | transloco }}</mat-label>
         <mat-icon matPrefix>badge</mat-icon>
         <input matInput [formField]="professionalProfileForm.title">
 
@@ -142,7 +142,7 @@
 
       <!-- DESCRIPTION -->
       <mat-form-field appearance="outline" class="u-mat-field md:col-span-2">
-        <mat-label>Description</mat-label>
+        <mat-label>{{ 'professional.form.fields.description' | transloco }}</mat-label>
         <mat-icon matPrefix>description</mat-icon>
         <textarea matInput rows="5" [formField]="professionalProfileForm.description">
         </textarea>
@@ -157,7 +157,7 @@
 
       <!-- YEARS OF EXPERIENCE -->
       <mat-form-field appearance="outline" class="u-mat-field">
-        <mat-label>Years Experience</mat-label>
+        <mat-label>{{ 'professional.form.fields.yearsExperience' | transloco }}</mat-label>
         <mat-icon matPrefix>schedule</mat-icon>
         <input matInput type="number" [formField]="professionalProfileForm.yearsOfExperience">
 
@@ -171,12 +171,12 @@
 
       <!-- MODE -->
       <mat-form-field appearance="outline" class="u-mat-field">
-        <mat-label>Modality</mat-label>
+        <mat-label>{{ 'professional.form.fields.modality' | transloco }}</mat-label>
         <mat-icon matPrefix>tune</mat-icon>
         <mat-select [formField]="professionalProfileForm.mode">
-          <mat-option class="mat-option" value="PRESENTIAL">PRESENTIAL</mat-option>
-          <mat-option class="mat-option" value="VIRTUAL">VIRTUAL</mat-option>
-          <mat-option class="mat-option" value="HYBRID">HYBRID</mat-option>
+          <mat-option class="mat-option" value="PRESENTIAL">{{ 'service.list.modalityOptions.PRESENTIAL' | transloco }}</mat-option>
+          <mat-option class="mat-option" value="VIRTUAL">{{ 'service.list.modalityOptions.VIRTUAL' | transloco }}</mat-option>
+          <mat-option class="mat-option" value="HYBRID">{{ 'service.list.modalityOptions.HYBRID' | transloco }}</mat-option>
         </mat-select>
 
         @if (professionalProfileForm.mode().touched()
@@ -193,7 +193,7 @@
         <div class="flex items-center gap-2">
           <mat-icon class="!text-[16px] text-[#C8FF17]">travel_explore</mat-icon>
           <p class="font-mono text-[10px] uppercase tracking-[0.16em] text-[#97A0AA]">
-            Location Coordinates
+            {{ 'professional.form.location.coordinates' | transloco }}
           </p>
         </div>
 
@@ -201,7 +201,7 @@
 
           <!-- PROVINCIA -->
           <mat-form-field appearance="outline" class="u-mat-field">
-            <mat-label>Provincia</mat-label>
+            <mat-label>{{ 'professional.form.location.province' | transloco }}</mat-label>
             <mat-icon matPrefix>public</mat-icon>
             <mat-select [value]="selectedProvinciaId()" (selectionChange)="onProvinciaChange($event.value)">
               @for (p of provincias(); track p.id) {
@@ -212,7 +212,7 @@
 
           <!-- CANTON -->
           <mat-form-field appearance="outline" class="u-mat-field">
-            <mat-label>Cantón</mat-label>
+            <mat-label>{{ 'professional.form.location.canton' | transloco }}</mat-label>
             <mat-icon matPrefix>map</mat-icon>
             <mat-select [value]="selectedCantonId()" [disabled]="!selectedProvinciaId() || loadingCantones()"
               (selectionChange)="onCantonChange($event.value)">
@@ -228,7 +228,7 @@
 
           <!-- DISTRITO -->
           <mat-form-field appearance="outline" class="u-mat-field">
-            <mat-label>Distrito</mat-label>
+            <mat-label>{{ 'professional.form.location.district' | transloco }}</mat-label>
             <mat-icon matPrefix>my_location</mat-icon>
             <mat-select [value]="selectedDistritoId()" [disabled]="!selectedCantonId() || loadingDistritos()"
               (selectionChange)="onDistritoChange($event.value)">
@@ -247,7 +247,7 @@
         @if (locationTouched() && locationInvalid()) {
         <span class="flex items-center gap-2 font-mono text-[10px] text-[#EF4444]">
           <mat-icon class="!text-[14px]">error_outline</mat-icon>
-          No address selected.
+          {{ 'professional.form.location.error' | transloco }}
         </span>
         }
 
@@ -262,10 +262,10 @@
 
           <div class="min-w-0">
             <p class="font-mono text-[9px] uppercase tracking-[0.18em] text-[#97A0AA]">
-              Final Address
+              {{ 'professional.form.location.finalAddress' | transloco }}
             </p>
             <p class="mt-1 truncate font-mono text-sm text-[#F5F7FA]">
-              {{ professionalProfileForm.address().value() || 'No address selected yet' }}
+              {{ professionalProfileForm.address().value() || ('professional.form.location.empty' | transloco) }}
             </p>
           </div>
 
@@ -281,7 +281,7 @@
 
       <!-- HOURLY RATE -->
       <mat-form-field appearance="outline" class="u-mat-field">
-        <mat-label>Base Rate</mat-label>
+        <mat-label>{{ 'professional.form.fields.baseRate' | transloco }}</mat-label>
         <span class="pl-6" matTextPrefix>$&nbsp;</span>
         <input matInput type="number" [formField]="professionalProfileForm.hourlyRate">
 
@@ -297,7 +297,7 @@
       <div class="flex items-center">
         <mat-checkbox [formField]="professionalProfileForm.isAvailable"
           class="font-mono text-xs uppercase tracking-widest text-[#97A0AA]">
-          Available for appointments
+          {{ 'professional.form.fields.available' | transloco }}
         </mat-checkbox>
       </div>
 
@@ -311,13 +311,14 @@
     <div class="absolute inset-y-0 left-0 w-[2px] bg-[#D600FF]/40"></div>
 
     <h2 class="mb-6 font-[Orbitron,sans-serif] text-sm uppercase tracking-widest text-[#D600FF]">
-      Profile Image
+      {{ 'professional.form.sectionImage' | transloco }}
     </h2>
 
     <div class="flex flex-wrap items-center gap-8">
-        
+
       @if (imagePreview()) {
       <img [src]="imagePreview()"
+        [alt]="'professional.form.sectionImage' | transloco"
         class="h-32 w-32 object-cover border border-[#D600FF]/50 shadow-[0_0_20px_rgba(214,0,255,0.15)]">
       }
 
@@ -326,7 +327,7 @@
                transition-colors hover:border-[#C8FF17] hover:text-[#C8FF17]">
 
         <mat-icon>cloud_upload</mat-icon>
-        Upload Image
+        {{ 'professional.form.image.upload' | transloco }}
 
         <input hidden type="file" accept="image/*" (change)="onImageSelected($event)">
       </label>
@@ -346,7 +347,7 @@
   <div class="flex justify-end gap-4">
 
     <button type="button" class="u-btn u-btn--ghost" (click)="cancelar.emit()">
-      Cancel
+      {{ 'professional.form.actions.cancel' | transloco }}
     </button>
 
     <button type="button" class="u-btn u-btn--primary" (click)="submit()" [disabled]="isSubmitting()">
@@ -356,11 +357,11 @@
       }
 
       @if (uploadingImage()) {
-      Uploading Image...
+      {{ 'professional.form.actions.uploading' | transloco }}
       } @else if (saving()) {
-      {{ isEdit() ? 'Updating...' : 'Creating...' }}
+      {{ isEdit() ? ('professional.form.actions.updating' | transloco) : ('professional.form.actions.creating' | transloco) }}
       } @else {
-      {{ isEdit() ? 'Update Professional' : 'Create Professional' }}
+      {{ isEdit() ? ('professional.form.actions.update' | transloco) : ('professional.form.actions.create' | transloco) }}
       }
     </button>
   </div>
