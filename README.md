@@ -300,6 +300,4 @@ Reglas destacadas del dominio:
 
 ## Licencia
 
-Copyright © 2026 Neitan Morales. Todos los derechos reservados.
-
-Este proyecto es privado. Si deseas utilizarlo como base para distribución open source, agrega una licencia explícita (por ejemplo MIT).
+Distribuido bajo la licencia MIT. Ver [LICENSE](./LICENSE).
